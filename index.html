@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Omega | Learning Platform</title>
+<meta name="description" content="Omega: a learning platform where specialist teachers explain university courses clearly. منصة Omega التعليمية: شروحات جامعية واضحة من معلمين متخصصين.">
+<meta name="theme-color" content="#05040d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Omega | Learning Platform">
+<meta property="og:description" content="Specialist teachers, clear lessons, and practice questions for university courses.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;800&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05040d;--ink:#f6f3ff;--mute:#a7a1c8;--v:#7c4dff;--m:#ff2e93;--c:#00e5ff;--y:#ffc53d;--glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.14)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f5f2ff;--ink:#150e3a;--mute:#5c5686;--glass:rgba(255,255,255,.7);--line:rgba(21,14,58,.14)}}
+:root[data-theme="light"]{--bg:#f5f2ff;--ink:#150e3a;--mute:#5c5686;--glass:rgba(255,255,255,.7);--line:rgba(21,14,58,.14)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Readex Pro",Tahoma,sans-serif;font-weight:300;line-height:1.75;overflow-x:hidden}
+h1,h2,h3{font-family:"Unbounded","Readex Pro",Tahoma,sans-serif;font-weight:800;margin:0;line-height:1.15}
+:lang(ar) h2,:lang(ar) h3{font-family:"Readex Pro",sans-serif;font-weight:600}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+svg.lg{display:block}
+#glow{position:fixed;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(124,77,255,.28),transparent 65%);pointer-events:none;z-index:0;left:-999px;top:-999px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;position:relative;z-index:5}
+.logo{font:800 22px "Unbounded",sans-serif;display:flex;gap:10px;align-items:center;color:var(--ink);text-decoration:none}
+.nav nav{display:flex;gap:22px;align-items:center}
+.nav a:not(.logo){color:var(--mute);text-decoration:none;font-size:15px}
+.lang{border:1px solid var(--line);background:var(--glass);color:var(--ink);border-radius:999px;padding:8px 18px;font:600 14px "Readex Pro",sans-serif;cursor:pointer;backdrop-filter:blur(10px)}
+/* HERO */
+.hero{position:relative;display:flex;flex-direction:column;align-items:center;overflow:hidden;margin-top:-82px;padding-top:150px}
+#pc{position:absolute;inset:0;width:100%;height:100%}
+.bigw{position:absolute;top:100px;left:0;right:0;text-align:center;font:800 clamp(80px,19vw,280px)/1 "Unbounded",sans-serif;letter-spacing:-.04em;direction:ltr;background:linear-gradient(100deg,var(--c),var(--v) 38%,var(--m) 72%,var(--y));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 8s linear infinite;opacity:.95;will-change:transform}
+.stage{position:relative;width:min(430px,76vw);z-index:2}.duo{position:relative;display:flex;justify-content:center;align-items:flex-end}.duo .me{width:100%}
+.aura{position:absolute;left:50%;top:44%;width:130%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none}
+.aura.a1{background:conic-gradient(from 0deg,transparent,var(--v),transparent 30%,var(--c),transparent 60%,var(--m),transparent);filter:blur(46px);opacity:.75;animation:rot 12s linear infinite}
+.aura.a2{background:radial-gradient(circle,rgba(255,46,147,.5),rgba(124,77,255,.3) 40%,transparent 65%);animation:pu 4s ease-in-out infinite}
+.ring{position:absolute;left:50%;top:44%;translate:-50% -50%;border-radius:50%;border:1px solid var(--line);pointer-events:none}
+.r1{width:92%;aspect-ratio:1;animation:pu 5s ease-in-out infinite}.r2{width:118%;aspect-ratio:1;border-style:dashed;animation:rot 40s linear infinite}
+.me{position:relative;display:block;width:100%;aspect-ratio:7/8;object-fit:cover;-webkit-mask-image:linear-gradient(#000 42%,transparent 92%),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 42%,transparent 92%),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-composite:intersect;filter:drop-shadow(0 0 28px rgba(124,77,255,.8)) drop-shadow(0 0 60px rgba(0,229,255,.35))}
+.orb{position:absolute;left:50%;top:44%;width:0;height:0;animation:rot 22s linear infinite}
+.chip{position:absolute;padding:9px 16px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font:600 13px "Readex Pro",sans-serif;white-space:nowrap;display:flex;gap:8px;align-items:center;animation:rot 22s linear infinite reverse}
+.chip svg{width:20px;height:20px}
+.o1 .chip{translate:calc(-50% + 270px) -50%}.o2{animation-delay:-7s}.o2 .chip{translate:calc(-50% - 270px) -50%;animation-delay:-7s}.o3{animation-delay:-14s}.o3 .chip{translate:-50% calc(-50% - 250px);animation-delay:-14s}
+.o2,.o3{animation-duration:22s}
+.cap{position:relative;z-index:3;text-align:center;padding:0 22px 64px;margin-top:-56px}
+.nms{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.nm{display:inline-block;padding:14px 26px;border-radius:22px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.nm b{display:block;font:800 20px "Unbounded",sans-serif;direction:ltr}
+.nm span{font-weight:600;font-size:15px;background:linear-gradient(90deg,var(--c),var(--m));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tl{max-width:44ch;margin:18px auto 0;color:var(--mute);font-size:17px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.btn{padding:14px 28px;border-radius:999px;text-decoration:none;font-weight:600;color:var(--ink);border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px)}
+.btn.p{background:linear-gradient(110deg,var(--v),var(--m));border:0;color:#fff;box-shadow:0 18px 40px -12px var(--m)}
+@keyframes rot{to{transform:rotate(360deg)}}@keyframes sh{to{background-position:220% 0}}@keyframes pu{50%{scale:1.07;opacity:.7}}
+/* marquee */
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:18px 0;direction:ltr;background:var(--glass);position:relative;z-index:3}
+.mq div{display:flex;gap:46px;width:max-content;animation:mq 32s linear infinite;font:800 28px "Unbounded",sans-serif;white-space:nowrap}
+.mq span{color:transparent;-webkit-text-stroke:1px var(--mute)}.mq span:nth-child(3n){color:var(--ink);-webkit-text-stroke:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:110px 0 0;position:relative;z-index:1}
+h2{font-size:clamp(28px,4.6vw,54px);margin-bottom:14px}
+.sub{color:var(--mute);max-width:58ch;margin:0 0 44px;font-size:18px}
+.rv{opacity:0;transform:translateY(44px) scale(.98);transition:opacity .8s,transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;perspective:1200px}
+.card{position:relative;border-radius:32px;padding:32px;min-height:260px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);overflow:hidden;transition:transform .25s ease-out;transform-style:preserve-3d}
+.card::before{content:"";position:absolute;inset:auto -20% -45% auto;width:260px;height:260px;border-radius:50%;background:var(--g);filter:blur(55px);opacity:.75}
+.card .n{font:800 56px "Unbounded",sans-serif;color:transparent;-webkit-text-stroke:1.5px var(--ink);opacity:.5;display:block;margin-bottom:28px;direction:ltr;text-align:start}
+.card h3{font-size:23px;margin-bottom:8px;position:relative}.card p{margin:0;color:var(--mute);position:relative;max-width:34ch}
+.k1{grid-column:span 4}.k2{grid-column:span 2}.k3{grid-column:span 2}.k4{grid-column:span 4}
+.lgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.lgc{border-radius:28px;border:1px solid var(--line);background:var(--glass);padding:34px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;transition:transform .3s}
+.lgc:hover{transform:translateY(-8px)}
+.lgc svg{width:74px;height:74px;filter:drop-shadow(0 0 18px rgba(124,77,255,.6))}
+.lgc b{font:800 22px "Unbounded",sans-serif;direction:ltr}.lgc span{color:var(--mute);font-size:15px}
+.team{display:grid;grid-template-columns:minmax(0,380px);justify-content:center;perspective:1200px}
+.m{transition:transform .25s ease-out;transform-style:preserve-3d}
+.fr{border-radius:34px;padding:3px;background:linear-gradient(150deg,var(--c),var(--v),var(--m));box-shadow:0 30px 60px -30px var(--v)}
+.fr>div{border-radius:32px;overflow:hidden;background:linear-gradient(160deg,#2a1a6e,#140c38);aspect-ratio:4/5}
+.fr img{width:100%;height:100%;object-fit:cover;display:block}
+.fr img.cut{object-position:50% 100%;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
+.m h3{font-size:19px;margin-top:18px;direction:ltr;text-align:start}.m span{color:var(--mute);font-size:15px}
+.cta{margin:110px 0 0;text-align:center;padding:clamp(44px,7vw,96px) 22px;border-radius:44px;background:linear-gradient(120deg,var(--v),var(--m));color:#fff}
+.cta h2{margin-bottom:26px}.cta .btn{background:#fff;color:#4a1fc0;border:0;display:inline-block}
+footer{text-align:center;padding:44px 0;color:var(--mute);font-size:14px;position:relative;z-index:1}
+@media(max-width:860px){.nav nav a:not(.lang){display:none}.hero{padding-top:120px}.bigw{top:84px}.cap{margin-top:-44px}.chip{display:none}.bento{grid-template-columns:1fr}.k1,.k2,.k3,.k4{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+button.btn{font:600 16px "Readex Pro",sans-serif;cursor:pointer}
+body[data-view="dash"] .hero,body[data-view="dash"] .mq,body[data-view="dash"] main{display:none}
+#dash[hidden]{display:none}
+#dash{padding-top:30px;position:relative;z-index:1}
+.dh{display:flex;gap:18px;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;margin-bottom:28px}
+.dh h2{margin:0 0 6px;font-size:clamp(26px,4vw,44px)}.dh p{margin:0;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:34px}
+.stat{border-radius:24px;padding:20px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px)}
+.stat b{display:block;font:800 34px "Unbounded",sans-serif;background:linear-gradient(100deg,var(--c),var(--m));-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr;text-align:start}
+.stat span{color:var(--mute);font-size:14px}
+.dh3{font-size:22px;margin:30px 0 14px}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.cc{border-radius:26px;padding:24px;background:var(--glass);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.cc small{color:var(--c);font-weight:600}.cc h4{margin:0;font:600 19px "Readex Pro",sans-serif}
+.pb{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.pb i{display:block;height:100%;background:linear-gradient(90deg,var(--v),var(--m));border-radius:9px;transition:width .5s}
+.cc .btn{padding:10px 20px;font-size:14px;align-self:flex-start}
+.empty{color:var(--mute);padding:20px;border:1px dashed var(--line);border-radius:20px}
+dialog{border:1px solid var(--line);border-radius:28px;background:var(--bg);color:var(--ink);padding:30px;width:min(420px,92vw);box-shadow:0 40px 90px -20px rgba(124,77,255,.6)}
+dialog::backdrop{background:rgba(5,4,13,.72);backdrop-filter:blur(6px)}
+.tabs{display:flex;gap:6px;background:var(--glass);border-radius:999px;padding:4px;margin-bottom:18px}
+.tabs button{flex:1;border:0;background:transparent;color:var(--mute);padding:9px;border-radius:999px;font:600 14px "Readex Pro",sans-serif;cursor:pointer}
+.tabs button[aria-selected="true"]{background:linear-gradient(110deg,var(--v),var(--m));color:#fff}
+dialog label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
+dialog input{width:100%;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:400 15px "Readex Pro",sans-serif}
+dialog input:focus-visible{outline:2px solid var(--c)}
+.note{font-size:12px;color:var(--mute);margin:14px 0 0;line-height:1.6}
+.err{color:var(--m);font-size:13px;min-height:20px;margin-top:8px}
+dialog .btn.p{width:100%;margin-top:6px}
+.x{position:absolute;top:12px;inset-inline-end:14px;background:none;border:0;color:var(--mute);font-size:22px;cursor:pointer}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr 1fr}.stat b{font-size:22px}}
+
+.syms{position:absolute;inset:0;z-index:1;pointer-events:none}
+.sy{position:absolute;font:800 clamp(48px,7vw,104px)/1 "Unbounded",sans-serif;color:transparent;-webkit-text-stroke:1.5px var(--mute);animation:sf 7s ease-in-out infinite;transition:transform .25s ease-out;filter:drop-shadow(0 0 18px rgba(0,229,255,.55))}
+.sy.f{background:linear-gradient(135deg,var(--c),var(--m));-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:0}
+@keyframes sf{50%{translate:0 -20px}}
+.tl{position:relative;display:grid;gap:22px;padding-inline-start:34px;max-width:760px}
+.tl::before{content:"";position:absolute;inset-block:8px;inset-inline-start:9px;width:2px;background:linear-gradient(var(--c),var(--v),var(--m))}
+.tn{position:relative;border-radius:24px;padding:22px 26px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px)}
+.tn::before{content:"";position:absolute;inset-inline-start:-34px;top:26px;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--c),var(--m));box-shadow:0 0 18px var(--c)}
+.tn h3{font-size:20px;margin-bottom:4px}.tn p{margin:0;color:var(--mute)}
+.by{margin-top:26px;font:600 15px "Readex Pro",sans-serif;color:var(--mute)}
+@media(max-width:860px){.sy{font-size:44px}.sy:nth-child(n+6){display:none}}
+@media(prefers-reduced-motion:reduce){.sy{animation:none}}
+
+#ld{position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;animation:ldo .7s ease 2.5s forwards}
+@keyframes ldo{to{opacity:0;visibility:hidden}}
+.ldl{width:150px;height:150px;filter:drop-shadow(0 0 26px rgba(124,77,255,.8))}
+.ldl path{stroke-dasharray:1;stroke-dashoffset:1;animation:ldw 1.3s cubic-bezier(.6,0,.2,1) .2s forwards}
+@keyframes ldw{to{stroke-dashoffset:0}}
+.ldn{display:flex;font:800 44px "Unbounded",sans-serif;letter-spacing:.08em;direction:ltr}
+.ldn span{background:linear-gradient(100deg,var(--c),var(--v) 45%,var(--m));background-size:500% 100%;background-position:calc(var(--i)*25%) 0;-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:translateY(14px);animation:ldr .5s ease forwards;animation-delay:calc(1s + var(--i)*.1s)}
+@keyframes ldr{to{opacity:1;transform:none}}
+.ldb{width:180px;height:3px;border-radius:9px;background:var(--line);overflow:hidden}.ldb i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--m));transform-origin:left;transform:scaleX(0);animation:ldp 2.2s ease forwards}
+@keyframes ldp{to{transform:scaleX(1)}}
+#wv{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.fc{display:block;position:relative;overflow:hidden;border-radius:34px;padding:42px;text-decoration:none;color:#fff;background:linear-gradient(120deg,var(--v),var(--m));max-width:780px;transition:transform .25s}
+.fc:hover{transform:translateY(-6px)}
+.fc::after{content:"∫";position:absolute;inset-inline-end:26px;top:-10px;font:800 220px/1 "Unbounded",sans-serif;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.4)}
+.fc .bd{font:600 13px "Readex Pro",sans-serif;letter-spacing:.2em;opacity:.9}
+.fc h3{font:800 clamp(36px,6vw,60px) "Unbounded",sans-serif;margin:10px 0;direction:ltr;text-align:start}
+.fc p{margin:0 0 22px;max-width:38ch;opacity:.95}
+.fc .go{display:inline-block;background:#fff;color:#4a1fc0;border-radius:99px;padding:12px 28px;font-weight:600}
+body[data-view="course"] .hero,body[data-view="course"] .mq,body[data-view="course"] main{display:none}
+#course[hidden]{display:none}
+#course{padding-top:30px;position:relative;z-index:1}
+.cg.lsl{grid-template-columns:minmax(0,1fr);max-width:780px}
+.ls{display:flex;align-items:center;gap:16px;padding:18px 22px;border-radius:22px;background:var(--glass);border:1px solid var(--line);text-decoration:none;color:var(--ink);transition:transform .2s;backdrop-filter:blur(10px)}
+.ls:hover{transform:translateY(-3px)}
+.ln{font:800 20px "Unbounded",sans-serif;color:var(--c);min-width:38px;direction:ltr}
+.lt{flex:1}
+.pl{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--v),var(--m));display:grid;place-items:center;color:#fff;font-size:13px}
+@media(prefers-reduced-motion:reduce){#ld{display:none!important}}
+
+.lab{margin-bottom:46px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.qq,.ls{min-width:0}
+.lh{font-size:22px;margin:6px 0 4px}
+.qh{margin:18px 0 2px;font:600 16px "Readex Pro",sans-serif;color:var(--c);letter-spacing:.04em}
+.qq{border-radius:22px;padding:20px 22px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.qt{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.qn{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--v),var(--m));display:grid;place-items:center;font:800 13px "Unbounded",sans-serif;color:#fff}
+.qk{font-size:13px;color:var(--mute);letter-spacing:.06em}
+.qp{margin:4px 0 10px}
+pre.cd{max-width:100%;direction:ltr;text-align:left;margin:8px 0;padding:14px 16px;border-radius:14px;background:#17112f;border:1px solid var(--line);font:400 14px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#e9e6ff;overflow-x:auto;white-space:pre}
+pre.cd.ok{border-color:rgba(0,229,255,.5)}
+details.an summary{cursor:pointer;display:inline-block;margin-top:6px;padding:8px 18px;border-radius:99px;background:linear-gradient(110deg,var(--v),var(--m));color:#fff;font:600 14px "Readex Pro",sans-serif;list-style:none}
+details.an summary::-webkit-details-marker{display:none}
+details.an[open] summary{opacity:.75}
+.ab{margin-top:10px}.qa{margin:6px 0 0;color:var(--mute)}
+body[data-view="quiz"] .hero,body[data-view="quiz"] .mq,body[data-view="quiz"] main{display:none}
+#quizv[hidden]{display:none}
+#quizv{padding:30px 22px 20px;position:relative;z-index:1;max-width:820px}
+.qbadge{display:inline-block;padding:5px 16px;border-radius:99px;border:1px solid var(--line);background:var(--glass);font:600 12px "Readex Pro",sans-serif;letter-spacing:.3em;color:var(--c);margin-bottom:14px}
+.qi h2{font-size:clamp(28px,5vw,46px);margin-bottom:10px}
+.rules{margin:0 0 20px;padding-inline-start:22px;color:var(--mute)}
+.bestl{color:var(--y);font-weight:600;margin:0 0 18px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ql{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.qc{font:800 18px "Unbounded",sans-serif;direction:ltr}
+.qsc{padding:5px 14px;border-radius:99px;background:var(--glass);border:1px solid var(--line);font-weight:600;font-size:14px}
+.qstk{padding:5px 14px;border-radius:99px;background:linear-gradient(110deg,var(--m),var(--y));color:#1a1030;font-weight:700;font-size:14px}
+.tm{--p:100;width:62px;height:62px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.tm span{width:50px;height:50px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:800 18px "Unbounded",sans-serif}
+.tm.low{background:conic-gradient(var(--m) calc(var(--p)*1%),var(--line) 0)}
+.tm.low span{color:var(--m)}
+.pbq{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:14px 0 22px}.pbq i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--m));transition:width .4s}
+.qq2{font-size:clamp(20px,3.4vw,28px);margin-bottom:12px;line-height:1.4}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:start;padding:14px 18px;border-radius:18px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:400 16px "Readex Pro",sans-serif;cursor:pointer;transition:transform .15s,border-color .15s;backdrop-filter:blur(10px)}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--c)}
+.opt:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.kb{min-width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--v),var(--m));display:grid;place-items:center;font:800 13px "Unbounded",sans-serif;color:#fff}
+.ot{flex:1;min-width:0;unicode-bidi:plaintext}
+.ot.mono{font:400 14px/1.5 ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left;white-space:pre;overflow-x:auto}
+.opt.good{border-color:#2ee6a0;background:rgba(46,230,160,.18)}
+.opt.bad{border-color:var(--m);background:rgba(255,46,147,.16)}
+.opt.dim{opacity:.5}
+.fb{margin-top:18px;padding:18px 22px;border-radius:22px;border:1px solid var(--line);background:var(--glass)}
+.fb.yes{border-color:#2ee6a0}.fb.no{border-color:var(--m)}
+.fb b{font-size:18px}.fb p{margin:6px 0 14px;color:var(--mute)}
+.bigsc{font:800 clamp(64px,16vw,120px)/1 "Unbounded",sans-serif;background:linear-gradient(100deg,var(--c),var(--v) 45%,var(--m));-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr;text-align:start;margin:6px 0}
+.chips2{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 22px}
+.chips2 span{padding:8px 18px;border-radius:99px;border:1px solid var(--line);background:var(--glass);font-weight:600;font-size:14px}
+.rv2{display:grid;gap:8px;margin-bottom:24px}
+.rrow{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;border-radius:16px;border:1px solid var(--line);background:var(--glass)}
+.rrow.yes{border-inline-start:4px solid #2ee6a0}.rrow.no{border-inline-start:4px solid var(--m)}
+.rm{font-weight:800;font-size:18px}.rrow.yes .rm{color:#2ee6a0}.rrow.no .rm{color:var(--m)}
+.codeans{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;unicode-bidi:isolate}.rt{min-width:0}.rt b{display:block;font-size:15px;font-weight:600}.rt span{color:var(--mute);font-size:13px;word-break:break-word}
+.qb{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 0 28px;padding:22px 26px;border-radius:26px;text-decoration:none;color:#fff;background:linear-gradient(120deg,var(--m),var(--v));max-width:780px}
+.qb small{font:600 12px "Readex Pro",sans-serif;letter-spacing:.28em;opacity:.9;display:block}
+.qb b{font-size:19px;display:block}.qb div{flex:1;min-width:200px}
+.qb .go{background:#fff;color:#4a1fc0;border-radius:99px;padding:10px 24px;font-weight:600}
+.cf{position:fixed;inset:0;pointer-events:none;z-index:500;overflow:hidden}
+.cf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:cfa 3s linear forwards}
+@keyframes cfa{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset=".5" stop-color="#7c4dff"/><stop offset="1" stop-color="#ff2e93"/></linearGradient>
+<symbol id="om" viewBox="0 0 40 40"><path d="M7 33H15C9 28.5 7 24 7 19a13 13 0 1 1 26 0c0 5-2 9.500-8 14H33" fill="none" stroke="url(#gg)" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ze" viewBox="0 0 40 40"><path d="M9 9H31L9 31H31" fill="none" stroke="url(#gg)" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="20" r="18" fill="none" stroke="url(#gg)" stroke-width="1.200" opacity=".5"/></symbol>
+</defs></svg>
+<div id="ld" aria-hidden="true"><svg class="ldl" viewBox="0 0 40 40"><defs><linearGradient id="ldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00e5ff"/><stop offset=".5" stop-color="#7c4dff"/><stop offset="1" stop-color="#ff2e93"/></linearGradient></defs><path pathLength="1" d="M7 33H15C9 28.5 7 24 7 19a13 13 0 1 1 26 0c0 5-2 9.500-8 14H33" fill="none" stroke="url(#ldg)" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ldn"><span style="--i:0">O</span><span style="--i:1">M</span><span style="--i:2">E</span><span style="--i:3">G</span><span style="--i:4">A</span></div><div class="ldb"><i></i></div></div>
+<div id="glow" aria-hidden="true"></div>
+
+<div class="wrap">
+  <div class="nav">
+    <a class="logo" href="#"><svg class="lg" width="38" height="38"><use href="#om"/></svg>Omega</a>
+    <nav><a href="#courses" data-en="Courses">المساقات</a><a href="#work" data-en="What we do">شو بنقدم</a><a href="#team" data-en="Team">الفريق</a><button class="lang" id="authBtn" type="button"></button><button class="lang" id="lang" type="button">English</button></nav>
+  </div>
+</div>
+
+<header class="hero" id="hero">
+  <canvas id="pc" aria-hidden="true"></canvas>
+  <div class="syms" aria-hidden="true"><span class="sy" style="top:20%;inset-inline-start:7%">∫</span><span class="sy f" style="top:52%;inset-inline-start:13%;animation-delay:-2s">∑</span><span class="sy" style="top:26%;inset-inline-end:9%;animation-delay:-4s">π</span><span class="sy f" style="top:58%;inset-inline-end:7%;animation-delay:-1s">√</span><span class="sy" style="top:8%;inset-inline-start:27%;animation-delay:-3s">∞</span><span class="sy f" style="top:10%;inset-inline-end:26%;animation-delay:-5s">Δ</span><span class="sy" style="top:76%;inset-inline-start:24%;animation-delay:-6s">θ</span></div>
+  <div class="bigw" id="bw" aria-hidden="true">OMEGA</div>
+  <div class="stage" id="stg">
+    <div class="aura a1"></div><div class="aura a2"></div><div class="ring r1"></div><div class="ring r2"></div>
+    <div class="orb o1"><div class="chip"><svg><use href="#om"/></svg>Omega</div></div>
+    <div class="orb o2"><div class="chip"><svg><use href="#ze"/></svg>Zeta</div></div>
+    <div class="orb o3"><div class="chip" data-en="🎓 University courses">🎓 مساقات جامعية</div></div>
+    <div class="duo"><img class="me" src="assets/bahaa.webp" alt="Bahaa Ghnimat"></div>
+  </div>
+  <div class="cap">
+    <div class="nms"><div class="nm"><b>Bahaa Ghnimat</b><span data-en="Founder & CEO">المؤسس والمدير التنفيذي</span></div></div>
+    <p class="tl" data-en="Specialist teachers explain university courses clearly, in partnership with the Zeta team.">معلمون متخصصون بيشرحوا المساقات الجامعية بوضوح، بالتعاون مع فريق Zeta.</p>
+    <div class="btns"><button class="btn p" type="button" data-auth="up" data-en="Join as a student">سجّل كطالب</button><a class="btn" href="#work" data-en="Explore the platform">استكشف المنصة</a></div>
+  </div>
+</header>
+
+<div class="mq" aria-hidden="true"><div><span>CALCULUS</span><span>PHYSICS</span><span>PROGRAMMING</span><span>ACCOUNTING</span><span>CIRCUITS</span><span>STATISTICS</span><span>CHEMISTRY</span><span>ALGORITHMS</span><span>CALCULUS</span><span>PHYSICS</span><span>PROGRAMMING</span><span>ACCOUNTING</span><span>CIRCUITS</span><span>STATISTICS</span><span>CHEMISTRY</span><span>ALGORITHMS</span></div></div>
+
+<main class="wrap">
+<section id="work">
+  <h2 class="rv" data-en="How Omega works">كيف بتشتغل Omega</h2>
+  <p class="sub rv" data-en="Teachers present structured explanations of university courses. Students watch, replay and practice at their own pace.">المعلمون بيقدموا شروحات مرتبة للمساقات الجامعية، والطالب بيشاهد ويعيد ويتدرب بالسرعة اللي تناسبه.</p>
+  <div class="bento">
+    <div class="card k1 rv" style="--g:var(--v)"><span class="n">01</span><h3 data-en="Clear explanations">شروحات واضحة</h3><p data-en="Each lesson follows the real course syllabus, step by step.">كل درس بيتبع منهج المساق الفعلي خطوة بخطوة.</p></div>
+    <div class="card k2 rv" style="--g:var(--m)"><span class="n">02</span><h3 data-en="Specialist teachers">معلمون متخصصون</h3><p data-en="Each subject taught by someone who knows it.">كل مادة بيشرحها شخص بيتقنها.</p></div>
+    <div class="card k3 rv" style="--g:var(--c)"><span class="n">03</span><h3 data-en="Replay anytime">أعد بأي وقت</h3><p data-en="Short parts you can revisit.">أجزاء قصيرة بترجع لها.</p></div>
+    <div class="card k4 rv" style="--g:var(--y)"><span class="n">04</span><h3 data-en="Practice & progress">تدرّب وتابع تقدمك</h3><p data-en="Solved examples after each lesson to lock in understanding.">أمثلة محلولة بعد كل درس لتثبيت الفهم.</p></div>
+  </div>
+</section>
+
+<section id="courses">
+  <h2 class="rv" data-en="Featured course">مساق مميز</h2>
+  <p class="sub rv" data-en="Start with a full video course.">ابدأ بمساق فيديو كامل.</p>
+  <a class="fc rv" href="#math291"><span class="bd" data-en="VIDEO COURSE">مساق فيديو</span><h3>Math 291</h3><p data-en="5 video labs with practice questions and answers.">5 فيديوهات لاب مع أسئلة تدريبية وإجاباتها.</p><span class="go" data-en="Open course">افتح المساق</span></a>
+</section>
+
+<section id="logos">
+  <h2 class="rv" data-en="Brands">العلامات</h2>
+  <p class="sub rv" data-en="The marks behind the platform.">الهويات اللي ورا المنصة.</p>
+  <div class="lgs">
+    <div class="lgc rv"><svg><use href="#om"/></svg><b>Omega</b><span data-en="The learning platform">المنصة التعليمية</span></div>
+    <div class="lgc rv"><svg><use href="#ze"/></svg><b>Zeta</b><span data-en="Our content partner team">فريق الشراكة بالمحتوى</span></div>
+    <div class="lgc rv"><svg viewBox="0 0 40 40" style="width:74px;height:74px"><use href="#om" x="-6" y="0" width="30" height="30"/><use href="#ze" x="14" y="10" width="30" height="30"/></svg><b>Omega × Zeta</b><span data-en="Together">مع بعض</span></div>
+  </div>
+</section>
+
+<section id="story">
+  <h2 class="rv" data-en="The story">القصة</h2>
+  <p class="sub rv" data-en="How Omega is taking shape.">كيف عم بتتشكل Omega.</p>
+  <div class="tl">
+    <div class="tn rv"><h3 data-en="The spark">الشرارة</h3><p data-en="Students deserve university explanations that are actually clear.">الطالب بيستاهل شرح جامعي واضح فعلاً.</p></div>
+    <div class="tn rv"><h3 data-en="Building Omega">بناء Omega</h3><p data-en="A platform where specialist teachers present structured, syllabus-based lessons.">منصة فيها معلمون متخصصون بيقدموا دروساً مرتبة حسب المنهج.</p></div>
+    <div class="tn rv"><h3 data-en="Teaming up with Zeta">الشراكة مع Zeta</h3><p data-en="Zeta joins to make the content more accurate and the experience smoother.">فريق Zeta بينضم لجعل المحتوى أدق والتجربة أسهل.</p></div>
+    <div class="tn rv"><h3 data-en="Opening the doors">فتح الأبواب</h3><p data-en="Student accounts, courses and the first launch. Coming soon.">حسابات الطلاب والمساقات والإطلاق الأول. قريباً.</p></div>
+  </div>
+  <p class="by rv">— Bahaa Ghnimat, <span data-en="Founder & CEO">المؤسس والمدير التنفيذي</span></p>
+</section>
+
+<section id="team">
+  <h2 class="rv" data-en="The founder">المؤسس</h2>
+  <p class="sub rv" data-en="The vision behind the platform.">الرؤية اللي ورا المنصة.</p>
+  <div class="team">
+    <div class="m rv"><div class="fr"><div><img class="cut" src="assets/bahaa.webp" alt="Bahaa Ghnimat"></div></div><h3>Bahaa Ghnimat</h3><span data-en="Founder & CEO">المؤسس والمدير التنفيذي</span></div>
+    </div>
+</section>
+
+<div class="cta rv"><h2 data-en="Learn it the clear way.">تعلّمها بالطريقة الواضحة.</h2><a class="btn" href="#work" data-en="Explore the platform">استكشف المنصة</a></div>
+</main>
+<div id="dash" class="wrap" hidden>
+  <div class="dh"><div><h2 id="dHi"></h2><p id="dUni"></p></div><button class="btn" type="button" id="dOut"></button></div>
+  <div class="stats"><div class="stat"><b id="sC">0</b><span id="sCl"></span></div><div class="stat"><b id="sL">0</b><span id="sLl"></span></div><div class="stat"><b id="sS">0</b><span id="sSl"></span></div></div>
+  <h3 class="dh3" id="hMy"></h3><div class="cg" id="myC"></div>
+  <h3 class="dh3" id="hEx"></h3><div class="cg" id="exC"></div>
+</div>
+<div id="course" class="wrap" hidden>
+  <a class="btn" href="#" data-en="Back">رجوع</a>
+  <div class="dh" style="margin-top:26px"><div><h2>Math 291</h2><p data-en="Mathematical Software Packages (Maple): 5 video labs with practice questions.">حزم برمجية رياضية (Maple): 5 فيديوهات لاب مع أسئلة تدريبية.</p><a class="btn" style="margin-top:14px;display:inline-block" href="https://www.youtube.com/playlist?list=PLJ_jgME9gw-w" target="_blank" rel="noopener noreferrer" data-en="Full playlist on YouTube">القائمة كاملة على يوتيوب</a></div></div>
+  <a class="qb" href="#quiz"><div><small>MIDTERM QUIZ</small><b data-en="Test yourself: 10 questions, points and streaks">اختبر نفسك: 10 أسئلة، نقاط وسلاسل</b></div><span class="go" data-en="Start">ابدأ</span></a>
+  <div class="cg lsl" id="lessons"></div>
+  <div class="empty" id="noLs" data-en="Lessons are being added. Check back soon.">عم بنضيف الدروس. ارجع قريباً.</div>
+</div>
+<div id="quizv" class="wrap" hidden><div id="qz"></div></div>
+<dialog id="dlg" aria-labelledby="dT">
+  <button class="x" type="button" id="dX" aria-label="Close">×</button>
+  <div class="tabs" role="tablist"><button type="button" role="tab" id="tIn"></button><button type="button" role="tab" id="tUp"></button></div>
+  <form id="af" novalidate>
+    <div id="fName"><label for="iN" id="lN"></label><input id="iN" autocomplete="name"></div>
+    <label for="iE" id="lE"></label><input id="iE" type="email" autocomplete="email" required>
+    <div id="fUni"><label for="iU" id="lU"></label><input id="iU"></div>
+    <label for="iP" id="lP"></label><input id="iP" type="password" autocomplete="off">
+    <div class="err" id="aE" role="alert"></div>
+    <button class="btn p" type="submit" id="aS"></button>
+    <p class="note" id="aNote"></p>
+  </form>
+</dialog>
+<footer>© 2026 Omega × Zeta</footer>
+
+<script>
+(function(){
+  var nodes=document.querySelectorAll('[data-en]');
+  nodes.forEach(function(n){n.setAttribute('data-ar',n.textContent)});
+  var b=document.getElementById('lang'),en=false;
+  b.classList.add('lang');
+  b.addEventListener('click',function(){
+    en=!en;
+    document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';
+    nodes.forEach(function(n){n.textContent=n.getAttribute(en?'data-en':'data-ar')});
+    b.textContent=en?'العربية':'English';
+  });
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%4)*90+'ms';io.observe(el)});
+  document.querySelectorAll('.card,.m').forEach(function(el){
+    el.addEventListener('pointermove',function(e){var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform='rotateY('+(x*14)+'deg) rotateX('+(-y*14)+'deg) translateZ(8px)'});
+    el.addEventListener('pointerleave',function(){el.style.transform=''});
+  });
+  var g=document.getElementById('glow'),h=document.getElementById('hero'),bw=document.getElementById('bw'),st=document.getElementById('stg');
+  window.addEventListener('pointermove',function(e){g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
+  h.addEventListener('pointermove',function(e){var r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    bw.style.transform='translate('+(x*40)+'px,'+(y*20)+'px)';st.style.transform='translate('+(x*-18)+'px,'+(y*-8)+'px)';h.querySelectorAll('.sy').forEach(function(s,i){s.style.transform='translate('+(x*(i%2?-1:1)*(28+i*9))+'px,'+(y*(20+i*6))+'px)'})});
+  var cv=document.getElementById('pc'),cx=cv.getContext('2d'),P=[],W,H,cols=['#7c4dff','#00e5ff','#ff2e93','#ffc53d'];
+  function rs(){W=cv.width=h.clientWidth;H=cv.height=h.clientHeight}
+  rs();window.addEventListener('resize',rs);
+  for(var i=0;i<70;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*2+.6,s:Math.random()*.0004+.0001,c:cols[i%4],p:Math.random()*6});
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function dr(t){cx.clearRect(0,0,W,H);P.forEach(function(p){p.y-=p.s;if(p.y<0)p.y=1;var a=.4+.5*Math.sin(t/700+p.p);
+    cx.globalAlpha=a;cx.fillStyle=p.c;cx.shadowColor=p.c;cx.shadowBlur=12;cx.beginPath();cx.arc(p.x*W,p.y*H,p.r,0,6.3);cx.fill()});
+    if(!still)requestAnimationFrame(dr)}
+  requestAnimationFrame(dr);
+})();
+</script>
+<script>
+(function(){
+  var KEY='omega_demo_v1',S={user:null,enr:{},streak:0,last:''},mode='in';
+  function load(){try{var r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+  load();
+  var PLAYLIST='https://www.youtube.com/playlist?list=PLJ_jgME9gw-w',PL_COUNT=5;
+  var LESSONS=[]; // add lessons here: {t:'Lesson title',u:'https://youtu.be/VIDEO_ID'}
+  var KIND={out:['ماذا يطبع؟','Output / describe'],err:['اكتشف الخطأ','Find the error'],code:['اكتب الكود','Write the code']};
+  function Q(k,a,e,c,s,na,ne){return [k,[a,e],c,s,[na,ne]]}
+  var A1='اكتب الناتج أو اوصف ما يفعله الأمر',E1='Write the result or describe what it does',A2='اكتشف الخطأ وصححه',E2='Find the error and fix it';
+  var LABS=[
+  {ar:'اللاب 1: الأساسيات، الرسم، evalf و Digits و subs',en:'Lab 1: Basics, plotting, evalf, Digits, subs',v:['idQ3K0K3L6s'],q:[
+    Q('out',A1,E1,'plot(x*sin(x), x = 0..2*Pi, title = "my plot");','','يرسم x*sin(x) من 0 إلى 2π ويضيف العنوان "my plot".','Plots x*sin(x) on [0, 2*Pi] and adds the title "my plot".'),
+    Q('out',A1,E1,'f := cos(a*x/(2*Pi)):\nsubs(a = Pi, f);','cos(x/2)','بيعوّض a بـ Pi داخل f.','Replaces a with Pi inside f.'),
+    Q('out',A1,E1,'P1 := plot(x^2, x = -2..2):\nP2 := textplot([1, 1, "my plot"]):\ndisplay([P1, P2]);','','يرسم x^2 على [-2, 2] مع النص "my plot" عند النقطة (1, 1) بنفس الرسمة. لازم with(plots): قبله.','Draws x^2 on [-2, 2] with the text "my plot" at (1, 1) on the same graph. Needs with(plots): first.'),
+    Q('out',A1,E1,'Digits := 50;\nevalf(sqrt(2));','','بيضبط الدقة على 50 خانة، فيطلع sqrt(2) بـ 50 خانة عشرية.','Sets the precision to 50 digits, so sqrt(2) is evaluated to 50 digits.'),
+    Q('out','شو الفرق بين الأمرين؟','What is the difference between these?','evalf(Pi, 100);\n\nDigits := 100;\nevalf(Pi);','','الناتج واحد (π بـ 100 خانة). الأول بيأثر على هالأمر بس، والثاني بيغيّر الدقة لكل الحسابات اللاحقة (رجّعها Digits := 10).','Same result (Pi to 100 digits). The first affects only that command; the second changes the precision of all later calculations (reset with Digits := 10).'),
+    Q('out',A1,E1,'subs(a + b = y, (a + b + c)^3);\nsubs(a = y - b, (a + b + c)^3);','(a + b + c)^3\n(y + c)^3','بالأول Maple بدور على الكتلة (a+b) كاملة وما بلاقيها داخل a+b+c فما بتتغير. بالثاني a متغير واضح فبتتبدل.','In the first, Maple looks for the whole block a+b, which is not inside a+b+c, so nothing changes. In the second, a is a clear variable, so it is replaced.'),
+    Q('err',A2,E2,'P1 := plot(x^2, x = 0..1):\ndisplay(P1);','with(plots):\nP1 := plot(x^2, x = 0..1):\ndisplay(P1);','لم يتم استدعاء حزمة plots قبل display.','The plots package was not loaded before display.'),
+    Q('err',A2,E2,'Digits = 20;\nevalf(Pi);','Digits := 20;\nevalf(Pi);','للإسناد نستخدم := بدل =.','Use := for assignment, not =.'),
+    Q('err',A2,E2,'plot(tan^2(x), x = 0..1);','plot(tan(x)^2, x = 0..1);','الأس للاقتران المثلثي بيكتب بعد الزاوية.','The power of a trig function goes after the argument.'),
+    Q('code','عرّف g(x) = x^3 * e^(2x^2) * sin(3x)، اشتقه، جمّع الحدود بالنسبة لـ x، عوّض x = Pi/6 ثم أجبر Maple على الحساب.','Define g(x) = x^3 * e^(2x^2) * sin(3x), differentiate it, collect in x, substitute x = Pi/6, then force evaluation.','','g := x^3*exp(2*x^2)*sin(3*x):\na := diff(g, x);\nb := collect(a, x);\nsubs(x = Pi/6, b);\neval(%);','(%) بتستدعي آخر ناتج.','(%) recalls the last result.'),
+    Q('code','ارسم رسم قطبي لـ r = cos(3*theta).','Make a polar plot of r = cos(3*theta).','','plot([cos(3*theta), theta = 0..2*Pi], coords = polar);','لازم تكتب اسم المتغير theta و coords = polar.','Write the variable name theta and coords = polar.')
+  ]},
+  {ar:'اللاب 2: النهايات، الجبر، fsolve، piecewise، الأعداد المركبة',en:'Lab 2: Limits, algebra, fsolve, piecewise, complex numbers',v:['WDnSOMcECpw'],q:[
+    Q('out',A1,E1,'limit((x^2 - 4)/(x - 2), x = 2);','4','','' ),
+    Q('out',A1,E1,'limit(1/x, x = 0, right);','infinity','النهاية من اليمين بتروح لـ +∞.','The right-hand limit goes to +infinity.'),
+    Q('out',A1,E1,'fsolve(cos(x) = x);','0.7390851332','بيحل المعادلة عددياً (جذر cos(x) = x) بدقة 10 خانات افتراضياً.','Solves numerically (root of cos(x) = x), 10 digits by default.'),
+    Q('out',A1,E1,'evalc(Re((2 + 3*I)/(5 - 7*I)));\nevalc(Im((2 + 3*I)/(5 - 7*I)));','-11/74\n29/74','I بحرف كبير للعدد التخيلي.','I is written as a capital letter.'),
+    Q('out',A1,E1,'factor(x^2 + 5*x + 6);','(x + 3)*(x + 2)','',''),
+    Q('err',A2,E2,'lim((x - 3)/(x - 1), x -> 3);','limit((x - 3)/(x - 1), x = 3);','الأمر limit مش lim، و = بدل ->.','The command is limit, not lim, and use = instead of ->.'),
+    Q('err',A2,E2,'limit(1/x, x = 0, from right);','limit(1/x, x = 0, right);','ما بنكتب from، بنكتب right بس.','Do not write from; just write right.'),
+    Q('err',A2,E2,'evalc(Re(4 + 5i));','evalc(Re(4 + 5*I));','نقص علامة الضرب *، وI لازم حرف كبير.','Missing the * sign, and I must be a capital letter.'),
+    Q('err',A2,E2,'fsolve(x^2 - 5*x + 6);','fsolve(x^2 - 5*x + 6 = 0, x);','اكتب المعادلة كاملة (= 0) وحدد المتغير.','Write the full equation (= 0) and name the variable.'),
+    Q('code','عرّف f(x) = |x|^x عندما x لا تساوي 0 و f(0) = 1. جد النهاية عند 0 وارسمه على [-1, 1].','Define f(x) = |x|^x for x not equal to 0 and f(0) = 1. Find the limit at 0 and plot it on [-1, 1].','','f := piecewise(x <> 0, abs(x)^x, x = 0, 1);\nlimit(f, x = 0);\nplot(f, x = -1..1);','النهاية 1 وتساوي f(0) فالاقتران متصل عند 0. من الرسمة في مماس عمودي عند 0 فالمشتقة غير موجودة هناك.','The limit is 1, equal to f(0), so f is continuous at 0. The graph shows a vertical tangent at 0, so the derivative does not exist there.'),
+    Q('code','جد 3 جذور لـ e^(-x)*sin(3x) + cosh(x)*cos(2x) على [0, 5] بدقة 10 خانات.','Find 3 roots of e^(-x)*sin(3x) + cosh(x)*cos(2x) on [0, 5] to 10 significant digits.','','a := exp(-x)*sin(3*x) + cosh(x)*cos(2*x);\nplot(a, x = 0..5);\nDigits := 10;\nfsolve(a, x, x = 0..1);\nfsolve(a, x, x = 0..2);\nfsolve(a, x, x = 0..3);','الفترات بتنختار من الرسمة (انظر الفيديو).','The intervals are chosen from the graph (see the video).')
+  ]},
+  {ar:'اللاب 3: تايلور، التكامل، مجاميع ريمان، إكمال المربع',en:'Lab 3: Taylor series, integrals, Riemann sums, completing the square',v:['fEr6ZHqYKwQ'],q:[
+    Q('out',A1,E1,'taylor(exp(x), x = 0, 5);','1 + x + 1/2*x^2 + 1/6*x^3 + 1/24*x^4 + O(x^5)','n هي الرتبة، وحد الخطأ هو O(x^n).','n is the order, and the error term is O(x^n).'),
+    Q('out',A1,E1,'T := taylor(sin(x), x = 0, 6);\nconvert(T, polynom);','x - 1/6*x^3 + 1/120*x^5','convert(T, polynom) بيحذف حد الخطأ O(x^6). لازم تكتب polynom.','convert(T, polynom) removes the error term O(x^6). You must write polynom.'),
+    Q('out',A1,E1,'A := Int(x^2, x = 0..1);\nvalue(A);','1/3','Int (حرف كبير) بيعرض التكامل بدون حساب، و value بيحسبه.','Int (capital I) only displays the integral; value computes it.'),
+    Q('code','int(exp(x^2)/(x^2 + 1), x = 0..1) رجّع التكامل نفسه بدون حل. كيف بنجبر Maple يعطي ناتج؟','int(exp(x^2)/(x^2 + 1), x = 0..1) returned the integral unevaluated. How do you force an answer?','','evalf(int(exp(x^2)/(x^2 + 1), x = 0..1));\n# 1.075954768','بنستخدم تقريب عددي.','Use a numerical approximation.'),
+    Q('code','اعرض (بدون حساب) التكامل: e^(x^2+1)*sin(3x) / arctanh(x^2+2) dx','Display (without evaluating) the integral of e^(x^2+1)*sin(3x) / arctanh(x^2+2) dx','','Int(exp(x^2 + 1)*sin(3*x)/arctanh(x^2 + 2), x);','','' ),
+    Q('code','لـ f(x) = x^3 على [0, 1] بـ 10 صناديق: هل leftsum تقدير أقل (under) أم أكبر (over)؟ اكتب الأوامر والقيمة.','For f(x) = x^3 on [0, 1] with 10 boxes: is leftsum an under- or over-estimate? Write the commands and value.','','with(student):\nleftsum(x^3, x = 0..1, 10);\nevalf(%);   # 0.2025\nrightsum(x^3, x = 0..1, 10);\nevalf(%);   # 0.3025','x^3 متزايد: leftsum تقدير أقل (under) و rightsum تقدير أكبر (over). القيمة الحقيقية 0.25 بينهم.','x^3 is increasing: leftsum is an under-estimate and rightsum an over-estimate. The true value 0.25 lies between them.'),
+    Q('out','شو بصير بقيمة leftsum لما نزيد عدد الصناديق إلى 50 ثم 100 ثم 1000؟','What happens to leftsum when the number of boxes goes 50, 100, then 1000?','leftsum(x^3, x = 0..1, 50);   evalf(%);\nleftsum(x^3, x = 0..1, 100);  evalf(%);\nleftsum(x^3, x = 0..1, 1000); evalf(%);','0.2401000000\n0.2450250000\n0.2495002500','كل ما زاد عدد الصناديق بتقترب القيمة أكثر من 0.25.','As the number of boxes grows, the value gets closer to 0.25.'),
+    Q('out',A1,E1,'with(student):\ncompletesquare(x^2 + 4*x - 6, x);','(x + 2)^2 - 10','بتفيد لتبسيط تكاملات فيها حدود تربيعية.','Useful for simplifying integrals with quadratic terms.'),
+    Q('out','أي هذه الأوامر يحتاج with(student)؟ plot، title داخل plot، factor، leftbox/rightbox، leftsum/rightsum، completesquare','Which of these need with(student)? plot, title inside plot, factor, leftbox/rightbox, leftsum/rightsum, completesquare','','يحتاج: leftbox, rightbox, leftsum, rightsum, completesquare (وكمان changevar)\nما بحتاج: plot, title, factor','','Needs it: leftbox, rightbox, leftsum, rightsum, completesquare (and changevar).\nDoes not need it: plot, title, factor.'),
+    Q('err',A2,E2,'leftbox(x^2, x = 0..1, 10);','with(student):\nleftbox(x^2, x = 0..1, 10);','لازم تحمّل حزمة student أولاً.','Load the student package first.')
+  ]},
+  {ar:'اللاب 4: الاشتقاق الضمني، التعويض، الحلقات والمصفوفات',en:'Lab 4: Implicit differentiation, substitution, loops and arrays',v:['1siv1WJyuZs','eGC4k_zlVHU'],q:[
+    Q('out',A1,E1,'implicitdiff(x^2 + y^2 = 1, y, x);','-x/y','الترتيب مهم: (المعادلة, y, x) يعني dy/dx.','Order matters: (equation, y, x) means dy/dx.'),
+    Q('out',A1,E1,'with(student):\nchangevar(x^2 + 1 = u, Int(x*sin(x^2 + 1), x), u);','','بيعمل تعويض u = x^2 + 1 داخل التكامل بدون حسابه. لازم with(student) وInt بحرف كبير.','Performs the substitution u = x^2 + 1 inside the integral without evaluating it. Needs with(student) and a capital Int.'),
+    Q('code','اكتب الأوامر لحساب التكامل: x*(x^2 + 1)^5 dx بالتعويض u = x^2 + 1.','Write the commands to evaluate the integral of x*(x^2 + 1)^5 dx using u = x^2 + 1.','','with(student):\nA := Int(x*(x^2 + 1)^5, x);\nchangevar(x^2 + 1 = u, A, u);\nvalue(%);','','' ),
+    Q('code','اكتب حلقة بتلاقي أول 3 أعداد أولية أكبر من 50 وتخزنها بمصفوفة.','Write a loop that finds the first 3 primes greater than 50 and stores them in an array.','','P := array(1..3):\nk := 50:\nfor i from 1 to 3 do\n  k := nextprime(k):\n  P[i] := k:\nend do;\neval(P);','الناتج: [53, 59, 61]. انتبه 51 و57 مش أوليين.','Output: [53, 59, 61]. Note 51 and 57 are not prime.'),
+    Q('out','شو الأعداد الثلاثة المخزنة بالمصفوفة a؟','What are the three numbers stored in array a?','a := array(1..3):\na[1] := nextprime(10):\na[2] := nextprime(a[1]):\na[3] := nops([x, y, z, w]):\neval(a);','[11, 13, 4]','a[3] = عدد عناصر القائمة = 4.','a[3] is the number of elements in the list = 4.'),
+    Q('out','اكتب ناتج البرنامج.','Write the output of the program.','A := array(1..10):\nfor i from 1 to 10 do\n  A[i] := i^2;\nend do;\neval(A);','[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]','','' ),
+    Q('out','اكتب ناتج البرنامج وقيمة n.','Write the output of the program and the value of n.','A := [3, 15, 6, 20, 9, 30, 4]:\nS := {}:\nn := 0:\nfor i from 1 to 7 while n < 2 do\n  if A[i] > 10 then\n    S := {op(S), A[i]};\n    n := nops(S);\n  end if;\nend do;\nprint(S);','{15, 20}   (n = 2)','لما n توصل 2 (عند i = 4) بتتوقف الحلقة فما بتوصل للعدد 30.','When n reaches 2 (at i = 4) the loop stops, so it never reaches 30.'),
+    Q('out','اكتب ناتج البرنامج.','Write the output of the program.','A := [4, 11, 20, 7, 6, 9]:\nB := {}:\nfor i from 1 to 6 do\n  if is(A[i], odd) then\n    B := {op(B), A[i]};\n  end if;\nend do;\nprint(B);','{7, 9, 11}','بيجمع الأعداد الفردية بس بالمجموعة B.','Collects only the odd numbers into the set B.'),
+    Q('code','فكّك f(x) = (7x + 3)/(x^2 + 3x + 2) إلى كسور جزئية.','Break f(x) = (7x + 3)/(x^2 + 3x + 2) into partial fractions.','','f := (7*x + 3)/(x^2 + 3*x + 2);\nconvert(f, parfrac, x);\n# 11/(x + 2) - 4/(x + 1)','','' ),
+    Q('err',A2,E2,'diff(sin(x), x, 3);   # third derivative','diff(sin(x), x$3);\n# or diff(sin(x), x, x, x);','المشتقة من الرتبة n بتنكتب x$n.','The nth derivative is written x$n.'),
+    Q('err',A2,E2,'for i from 1 to 5\n  print(i^2);\nend;','for i from 1 to 5 do\n  print(i^2);\nend do;','نقص do بالسطر الأول والإغلاق لازم end do.','Missing do on the first line, and the loop must end with end do.'),
+    Q('err',A2,E2,'rand(1..1000);','rand(1..1000)();','القوسين الفاضيين () إجباريين.','The empty parentheses () are required.')
+  ]}
+  ];
+  var C=[{id:'calc1',ar:'التفاضل والتكامل 1',en:'Calculus I',f:'Math',n:12},{id:'prog1',ar:'مقدمة في البرمجة',en:'Intro to Programming',f:'CS',n:10},{id:'phys1',ar:'فيزياء 1',en:'Physics I',f:'Sciences',n:14},{id:'acc1',ar:'مبادئ المحاسبة',en:'Accounting Principles',f:'Business',n:9},{id:'stat1',ar:'مبادئ الإحصاء',en:'Statistics',f:'Business',n:8}];
+  var $=function(i){return document.getElementById(i)};
+  function en(){return document.documentElement.lang==='en'}
+  function L(a,e){return en()?e:a}
+  function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+  var auth={ // swap this adapter for a real backend (Supabase / Firebase) when hosting outside the preview
+    signUp:function(d){S.user={name:d.name,email:d.email,uni:d.uni};S.enr=S.enr||{};save();return true},
+    signIn:function(d){if(S.user&&S.user.email===d.email)return true;return false},
+    signOut:function(){S.user=null;save()}
+  };
+  function today(){return new Date().toISOString().slice(0,10)}
+  function texts(){
+    $('authBtn').textContent=S.user?L('لوحتي','Dashboard'):L('دخول','Sign in');
+    $('tIn').textContent=L('تسجيل دخول','Sign in');$('tUp').textContent=L('حساب جديد','Create account');
+    $('lN').textContent=L('الاسم الكامل','Full name');$('lE').textContent=L('البريد الإلكتروني','Email');
+    $('lU').textContent=L('الجامعة','University');$('lP').textContent=L('كلمة المرور','Password');
+    $('aS').textContent=mode==='up'?L('إنشاء الحساب','Create account'):L('دخول','Sign in');
+    $('aNote').textContent=L('نسخة تجريبية: الحساب بيتخزن على جهازك فقط وكلمة المرور ما بتنحفظ. لا تدخل كلمة مرور حقيقية.','Demo mode: the account is stored on this device only and the password is not saved. Do not enter a real password.');
+    $('dOut').textContent=L('تسجيل خروج','Sign out');
+  }
+  function setMode(m){mode=m;$('tIn').setAttribute('aria-selected',m==='in');$('tUp').setAttribute('aria-selected',m==='up');
+    $('fName').hidden=$('fUni').hidden=m!=='up';$('aE').textContent='';texts()}
+  function open(m){setMode(m);var d=$('dlg');if(!d.open)d.showModal();$('iE').focus()}
+  function renderCourse(){
+    var box=$('lessons');box.textContent='';
+    LABS.forEach(function(lb){
+      var g=el('section','lab');
+      g.appendChild(el('h3','lh',L(lb.ar,lb.en)));
+      lb.v.forEach(function(v,i){
+        var a=el('a','ls');a.href='https://youtu.be/'+v;a.target='_blank';a.rel='noopener noreferrer';
+        a.appendChild(el('span','ln','▶'));
+        a.appendChild(el('span','lt',L('شاهد الفيديو','Watch the video')+(lb.v.length>1?' · '+L('الجزء ','Part ')+(i+1):'')));
+        a.appendChild(el('span','pl','↗'));g.appendChild(a);
+      });
+      g.appendChild(el('h4','qh',L('أسئلة تدريبية','Practice questions')+' · '+lb.q.length));
+      lb.q.forEach(function(q,i){
+        var d=el('div','qq'),top=el('div','qt');
+        top.appendChild(el('span','qn',String(i+1)));top.appendChild(el('span','qk',KIND[q[0]][en()?1:0]));d.appendChild(top);
+        d.appendChild(el('p','qp',q[1][en()?1:0]));
+        if(q[2])d.appendChild(el('pre','cd',q[2]));
+        var de=el('details','an');de.appendChild(el('summary',null,L('إظهار الجواب','Show answer')));
+        var ab=el('div','ab');
+        if(q[3])ab.appendChild(el('pre','cd ok',q[3]));
+        if(q[4]&&q[4][en()?1:0])ab.appendChild(el('p','qa',q[4][en()?1:0]));
+        de.appendChild(ab);d.appendChild(de);g.appendChild(d);
+      });
+      box.appendChild(g);
+    });
+    $('noLs').hidden=true;
+  }
+  function view(){
+    var dash=!!S.user&&location.hash==='#dashboard',crs=location.hash==='#math291',qz=location.hash==='#quiz';
+    document.body.dataset.view=dash?'dash':(crs?'course':(qz?'quiz':'home'));$('dash').hidden=!dash;$('course').hidden=!crs;$('quizv').hidden=!qz;
+    if(dash){render();window.scrollTo(0,0)}else if(crs){renderCourse();window.scrollTo(0,0)}else if(qz){window.scrollTo(0,0)}
+  }
+  function card(c,on){
+    var done=S.enr[c.id],box=el('div','cc');
+    box.appendChild(el('small',null,c.f));box.appendChild(el('h4',null,L(c.ar,c.en)));
+    if(on){
+      var p=el('div','pb'),i=el('i');i.style.width=Math.round(done/c.n*100)+'%';p.appendChild(i);box.appendChild(p);
+      box.appendChild(el('span',null,done+' / '+c.n+' '+L('دروس','lessons')));
+      var b=el('button','btn',done>=c.n?L('مكتمل ✓','Completed ✓'):L('أكمل الدرس التالي','Complete next lesson'));b.type='button';b.disabled=done>=c.n;
+      b.addEventListener('click',function(){
+        S.enr[c.id]++;var t=today(),y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+        if(S.last!==t){S.streak=(S.last===y)?S.streak+1:1;S.last=t}save();render()});
+      box.appendChild(b);
+    }else{
+      box.appendChild(el('span',null,c.n+' '+L('درس','lessons')));
+      var e=el('button','btn',L('سجّل بالمساق','Enroll'));e.type='button';
+      e.addEventListener('click',function(){S.enr[c.id]=0;save();render()});box.appendChild(e);
+    }
+    return box;
+  }
+  function render(){
+    texts();var u=S.user;
+    $('dHi').textContent=L('أهلاً ','Welcome, ')+u.name;$('dUni').textContent=u.uni||'';
+    var ids=Object.keys(S.enr),lessons=ids.reduce(function(a,k){return a+S.enr[k]},0);
+    $('sC').textContent=ids.length;$('sL').textContent=lessons;$('sS').textContent=S.streak;
+    $('sCl').textContent=L('مساقات','Courses');$('sLl').textContent=L('دروس مكتملة','Lessons done');$('sSl').textContent=L('أيام متواصلة','Day streak');
+    $('hMy').textContent=L('مساقاتي','My courses');$('hEx').textContent=L('استكشف مساقات','Explore courses');
+    var my=$('myC'),ex=$('exC');my.textContent='';ex.textContent='';
+    var mine=C.filter(function(c){return S.enr[c.id]!=null}),rest=C.filter(function(c){return S.enr[c.id]==null});
+    if(!mine.length)my.appendChild(el('div','empty',L('ما سجلت بأي مساق بعد. اختار من الأسفل.','You have not enrolled yet. Pick a course below.')));
+    mine.forEach(function(c){my.appendChild(card(c,true))});rest.forEach(function(c){ex.appendChild(card(c,false))});
+  }
+  $('af').addEventListener('submit',function(ev){
+    ev.preventDefault();var n=$('iN').value.trim(),e=$('iE').value.trim().toLowerCase(),u=$('iU').value.trim(),err=$('aE');
+    if(!/^\S+@\S+\.\S+$/.test(e)){err.textContent=L('اكتب بريد إلكتروني صحيح.','Enter a valid email.');return}
+    if(mode==='up'){if(n.length<2){err.textContent=L('اكتب اسمك.','Enter your name.');return}auth.signUp({name:n,email:e,uni:u})}
+    else if(!auth.signIn({email:e})){err.textContent=L('ما في حساب بهاد البريد على هالجهاز. أنشئ حساب جديد.','No account with this email on this device. Create one.');return}
+    $('iP').value='';$('dlg').close();location.hash='#dashboard';view();
+  });
+  $('tIn').addEventListener('click',function(){setMode('in')});$('tUp').addEventListener('click',function(){setMode('up')});
+  $('dX').addEventListener('click',function(){$('dlg').close()});
+  $('authBtn').addEventListener('click',function(){if(S.user){location.hash='#dashboard';view()}else open('in')});
+  document.querySelectorAll('[data-auth]').forEach(function(b){b.addEventListener('click',function(){if(S.user){location.hash='#dashboard';view()}else open(b.dataset.auth)})});
+  $('dOut').addEventListener('click',function(){auth.signOut();location.hash='';view();texts()});
+  $('lang').addEventListener('click',function(){texts();if(S.user&&!$('dash').hidden)render();if(!$('course').hidden)renderCourse()});
+  window.addEventListener('hashchange',view);
+  setMode('in');texts();view();
+})();
+</script>
+<script>
+(function(){
+  var cv=document.createElement('canvas');cv.id='wv';cv.setAttribute('aria-hidden','true');document.body.insertBefore(cv,document.body.firstChild);
+  var cx=cv.getContext('2d'),W,H,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
+  function draw(t){
+    cx.clearRect(0,0,W,H);
+    var max=Math.max(1,document.documentElement.scrollHeight-H),sc=Math.min(1,scrollY/max*1.8),amp=(1-sc)*H*.2+3;
+    var light=document.documentElement.dataset.theme==='light'||(matchMedia('(prefers-color-scheme:light)').matches&&document.documentElement.dataset.theme!=='dark');
+    for(var k=0;k<3;k++){
+      var g=cx.createLinearGradient(0,0,W,0);g.addColorStop(0,'#ff2e93');g.addColorStop(.55,'#7c4dff');g.addColorStop(1,'#00e5ff');
+      cx.strokeStyle=g;cx.globalAlpha=(light?.5:.45)-k*.12;cx.lineWidth=3.2-k*.8;cx.shadowColor=light?'transparent':'#7c4dff';cx.shadowBlur=18;
+      cx.beginPath();
+      for(var x=0;x<=W;x+=6){
+        var y=H*.62+amp*(1-.22*k)*Math.exp(-x/(W*(.9-.15*k)))*Math.sin(x*.012*(1+.25*k)+t*.0012*(1+.4*k)+k);
+        x?cx.lineTo(x,y):cx.moveTo(x,y);
+      }
+      cx.stroke();
+    }
+    cx.globalAlpha=1;
+    if(!still)requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+  if(still)addEventListener('scroll',function(){draw(0)});
+})();
+</script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function en(){return document.documentElement.lang==='en'}
+  function L(a,e){return en()?e:a}
+  function P(x){return Array.isArray(x)?x[en()?1:0]:x}
+  function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+  var TOTAL=10,TIME=20,KEY='omega_quiz_best_v1';
+  function B(qa,qe,code,o,a,wa,we){return {q:[qa,qe],c:code,o:o,a:a,w:[wa,we]}}
+  var BANK=[
+    B('شو الأمر الصحيح لإسناد اقتران إلى اسم؟','Which is the correct way to assign a function to a name?','',['f = x^2','f := x^2','f: x^2','f =: x^2'],1,'الإسناد بـ := ، أما = فللمعادلات والشروط.','Assignment uses :=. The = sign is for equations and conditions.'),
+    B('كيف بنكتب العدد π بالميبل؟','How do you write the number pi in Maple?','',['pi','Pi','PI','3.14'],1,'لازم P كبيرة: Pi.','It must be Pi with a capital P.'),
+    B('كيف بنكتب الوحدة التخيلية؟','How do you write the imaginary unit?','',['i','I','Im','img'],1,'I بحرف كبير.','A capital I.'),
+    B('شو بعمل الرمز : بآخر السطر؟','What does ending a line with a colon (:) do?','',[['بنفذ الأمر وبيخفي الناتج','Runs the command and hides the output'],['بيطبع الناتج مرتين','Prints the output twice'],['بيعطي خطأ','Gives an error'],['بيمسح كل المتغيرات','Clears all variables']],0,'النقطتان : بتخفي الناتج، و ; بتظهره.','The colon hides the output; the semicolon shows it.'),
+    B('شو بعمل هالأمر؟','What does this command do?','evalf(Pi, 40);',[['π بدقة 40 خانة','Pi to 40 significant digits'],['π بخانتين فقط','Pi to 2 digits'],['π كرمز','Pi as a symbol'],['خطأ','An error']],0,'الرقم الثاني هو عدد الخانات.','The second number is the number of digits.'),
+    B('شو ناتج الأمر؟','What is the output?','f := cos(a*x/(2*Pi)):\nsubs(a = Pi, f);',['cos(x/2)','cos(Pi*x/2)','cos(x)','sin(x/2)'],0,'بعد التعويض a = Pi بصير Pi*x/(2*Pi) = x/2.','After a = Pi, we get Pi*x/(2*Pi) = x/2.'),
+    B('أي أمر يحتاج with(plots) قبله؟','Which command needs with(plots) first?','',['plot','display','diff','limit'],1,'display و textplot لازم حزمة plots.','display and textplot need the plots package.'),
+    B('كيف بنكتب sin^2(x) بالميبل؟','How do you write sin^2(x) in Maple?','',['sin^2(x)','sin(x)^2','sin^(2x)','(sin x)^2'],1,'الأس بيجي بعد الزاوية: sin(x)^2.','The power goes after the argument: sin(x)^2.'),
+    B('شو ناتج الأمر؟','What is the output?','limit(1/x, x = 0, right);',['0','-infinity','infinity','undefined'],2,'من اليمين 1/x بيروح لـ +∞.','From the right, 1/x goes to +infinity.'),
+    B('شو الخطأ بهالأمر؟','What is wrong with this command?','lim((x - 3)/(x - 1), x -> 3);',[['lim لازم limit و -> لازم =','lim must be limit and -> must be ='],['ما في خطأ','Nothing is wrong'],['ناقص ; بس','Only a missing ;'],['x لازم تكون كبيرة','x must be capital']],0,'الصيغة: limit(expr, x = x0).','The form is limit(expr, x = x0).'),
+    B('متى منستخدم fsolve؟','When do you use fsolve?','',[['معادلة فيها خليط أسي ومثلثي','An equation mixing exponential and trig terms'],['لتحليل كثير حدود','To factor a polynomial'],['لرسم اقتران','To plot a function'],['لإيجاد نهاية','To find a limit']],0,'Maple غالباً ما بحلها جبرياً، فنستخدم fsolve.','Maple usually cannot solve those algebraically, so we use fsolve.'),
+    B('شو ناتج الأمر؟','What is the output?','numer((3*x^2 + 5)/(2*x - 1));',['2*x - 1','3*x^2 + 5','5','(3*x^2 + 5)/(2*x - 1)'],1,'numer بيعطي البسط بس.','numer returns the numerator only.'),
+    B('شو ناتج الأمر؟','What is the output?','evalc(Im(3 + 4*I));',['3','4','7','5'],1,'الجزء التخيلي من 3 + 4i هو 4.','The imaginary part of 3 + 4i is 4.'),
+    B('أي حزمة لازم تحملها قبل leftsum؟','Which package must be loaded before leftsum?','',['student','plots','stats','linalg'],0,'with(student): للـ leftsum و rightsum و leftbox و rightbox و completesquare و changevar.','with(student): is needed for leftsum, rightsum, leftbox, rightbox, completesquare and changevar.'),
+    B('f(x) = x^3 متزايد على [0, 1]. شو نوع تقدير leftsum؟','f(x) = x^3 is increasing on [0, 1]. What kind of estimate is leftsum?','',[['تقدير أقل (under)','Under-estimate'],['تقدير أكبر (over)','Over-estimate'],['القيمة الدقيقة','The exact value'],['ما بنعرف','Cannot be known']],0,'المستطيلات اليسرى تحت المنحنى، فالمجموع أقل من المساحة.','Left rectangles lie under the curve, so the sum is smaller than the area.'),
+    B('شو بعمل الأمر؟','What does this command do?','Int(x^2, x = 0..1);',[['بيحسب التكامل','Evaluates the integral'],['بيعرض التكامل بدون حساب','Displays the integral without evaluating'],['بيعطي خطأ','Gives an error'],['بيشتق','Differentiates']],1,'Int بحرف كبير للعرض فقط، و value بتحسبه.','Capital Int only displays; value evaluates it.'),
+    B('شو بعمل convert(T, polynom)؟','What does convert(T, polynom) do?','',[['بيحذف حد الخطأ O(...)','Removes the error term O(...)'],['بيرسم T','Plots T'],['بيشتق T','Differentiates T'],['بيكامل T','Integrates T']],0,'بيحول سلسلة تايلور لكثير حدود.','It turns a Taylor series into a polynomial.'),
+    B('شو ناتج الأمر؟','What is the output?','diff(sin(x), x$3);',['cos(x)','-cos(x)','-sin(x)','sin(x)'],1,'sin ← cos ← -sin ← -cos.','sin, then cos, then -sin, then -cos.'),
+    B('شو ناتج الأمر؟','What is the output?','isprime(17);',['true','false','17','error'],0,'17 عدد أولي.','17 is prime.'),
+    B('Maple رجّع التكامل نفسه بدون حل. أي أمر بيجبره يعطي قيمة عددية؟','Maple returned the integral unevaluated. Which command forces a numerical value?','int(exp(x^2)/(x^2 + 1), x = 0..1);',['evalf(int(...))','value(...)','Int(...)','simplify(...)'],0,'evalf بيحول لقيمة عشرية تقريبية.','evalf gives a decimal approximation.'),
+    B('شو ناتج الأمر؟','What is the output?','nextprime(10);',['11','13','12','17'],0,'أول عدد أولي بعد 10 هو 11.','The first prime after 10 is 11.'),
+    B('أي حلقة مكتوبة صح؟','Which loop is written correctly?','',['for i from 1 to 5 do\n  print(i^2);\nend do;','for i from 1 to 5\n  print(i^2);\nend;','for i = 1 to 5 do\n  print(i^2);\nend do;','for i from 1 to 5 do\n  print(i^2);\nend;'],0,'لازم do بالسطر الأول و end do; بالنهاية.','You need do on the first line and end do; at the end.'),
+    B('كيف بنولد رقم عشوائي من 1 إلى 1000؟','How do you generate a random integer from 1 to 1000?','',['rand(1..1000);','rand(1..1000)();','rand[1..1000]','random(1..1000)'],1,'القوسين الفاضيين () إجباريين.','The empty parentheses () are required.'),
+    B('شو ناتج الأمر؟','What is the output?','convert((7*x + 3)/(x^2 + 3*x + 2), parfrac, x);',['11/(x + 2) - 4/(x + 1)','4/(x + 2) - 11/(x + 1)','7/(x + 1) + 3/(x + 2)','11/(x + 1) - 4/(x + 2)'],0,'بالتفكيك: A/(x+1) + B/(x+2) مع A = -4 و B = 11.','Decomposing gives A/(x+1) + B/(x+2) with A = -4 and B = 11.')
+  ];
+  var S={ph:'intro',i:0,qs:[],score:0,streak:0,maxStreak:0,right:0,ans:[],done:false,sel:-1,left:TIME,timer:null,newBest:false,pts:0,ok:false};
+  function bestGet(){try{return +localStorage.getItem(KEY)||0}catch(e){return 0}}
+  function bestSet(v){try{localStorage.setItem(KEY,String(v))}catch(e){}}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+  function start(){
+    S.qs=shuffle(BANK).slice(0,TOTAL).map(function(q){return {q:q,order:shuffle(q.o.map(function(_,k){return k}))}});
+    S.i=0;S.score=0;S.streak=0;S.maxStreak=0;S.right=0;S.ans=[];S.done=false;S.sel=-1;S.ph='q';timer();render();
+  }
+  function timer(){
+    clearInterval(S.timer);var t0=Date.now();S.left=TIME;
+    S.timer=setInterval(function(){S.left=Math.max(0,TIME-(Date.now()-t0)/1000);upd();if(S.left<=0){clearInterval(S.timer);choose(-1)}},100);
+  }
+  function upd(){
+    if(!S.tm)return;S.tm.style.setProperty('--p',String(S.left/TIME*100));S.tt.textContent=String(Math.ceil(S.left));
+    S.tm.className='tm'+(S.left<=5?' low':'');
+  }
+  function choose(k){
+    if(S.done||S.ph!=='q')return;S.done=true;clearInterval(S.timer);
+    var cur=S.qs[S.i],ok=k>=0&&cur.order[k]===cur.q.a,pts=0;
+    if(ok){S.streak++;S.maxStreak=Math.max(S.maxStreak,S.streak);pts=100+Math.round(50*S.left/TIME)+Math.min(100,20*(S.streak-1));S.score+=pts;S.right++}else S.streak=0;
+    S.sel=k;S.pts=pts;S.ok=ok;S.ans.push({ok:ok,pts:pts});render();
+  }
+  function next(){
+    S.i++;
+    if(S.i>=TOTAL){finish();return}
+    S.done=false;S.sel=-1;timer();render();
+  }
+  function finish(){
+    clearInterval(S.timer);S.ph='end';var b=bestGet();S.newBest=S.score>b;if(S.newBest)bestSet(S.score);render();
+    if(S.right>=8&&!matchMedia('(prefers-reduced-motion:reduce)').matches)confetti();
+  }
+  function confetti(){
+    var w=el('div','cf');w.setAttribute('aria-hidden','true');
+    var cs=['#00e5ff','#7c4dff','#ff2e93','#ffc53d'];
+    for(var i=0;i<46;i++){var s=el('i');s.style.left=Math.random()*100+'%';s.style.background=cs[i%4];s.style.animationDelay=(Math.random()*.8)+'s';s.style.animationDuration=(2+Math.random()*1.6)+'s';s.style.transform='rotate('+Math.random()*360+'deg)';w.appendChild(s)}
+    document.body.appendChild(w);setTimeout(function(){if(w.parentNode)w.parentNode.removeChild(w)},4500);
+  }
+  function countUp(n,to){var t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1200);n.textContent=String(Math.round(to*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(f)})(t0)}
+  function intro(c){
+    var b=el('div','qi');
+    b.appendChild(el('span','qbadge','MIDTERM QUIZ'));
+    b.appendChild(el('h2',null,L('اختبار الميد التفاعلي','Interactive Midterm Quiz')));
+    b.appendChild(el('p','sub',L('10 أسئلة عشوائية من مراجعة Maple. 20 ثانية لكل سؤال.','10 random questions from the Maple review. 20 seconds each.')));
+    var ul=el('ul','rules');
+    [L('100 نقطة لكل إجابة صحيحة','100 points per correct answer'),L('حتى 50 نقطة إضافية للسرعة','Up to 50 bonus points for speed'),L('حتى 100 نقطة إضافية للإجابات الصحيحة المتتالية','Up to 100 bonus points for a streak of correct answers')].forEach(function(t){ul.appendChild(el('li',null,t))});
+    b.appendChild(ul);
+    var best=bestGet();if(best)b.appendChild(el('p','bestl',L('أفضل نتيجة لك: ','Your best score: ')+best));
+    var s=el('button','btn p',L('ابدأ الاختبار','Start the quiz'));s.type='button';s.addEventListener('click',start);b.appendChild(s);
+    var a=el('a','btn',L('رجوع للمساق','Back to the course'));a.href='#math291';a.style.marginInlineStart='10px';b.appendChild(a);
+    c.appendChild(b);
+  }
+  function ques(c){
+    var cur=S.qs[S.i],q=cur.q;
+    var top=el('div','qtop'),l=el('div','ql');
+    l.appendChild(el('span','qc',(S.i+1)+' / '+TOTAL));
+    l.appendChild(el('span','qsc',L('النقاط ','Score ')+S.score));
+    if(S.streak>1)l.appendChild(el('span','qstk',L('سلسلة ×','Streak ×')+S.streak));
+    top.appendChild(l);
+    var tm=el('div','tm'),tt=el('span',null,String(Math.ceil(S.left)));tm.appendChild(tt);S.tm=tm;S.tt=tt;top.appendChild(tm);
+    c.appendChild(top);upd();
+    var pb=el('div','pbq'),pi=el('i');pi.style.width=(S.i/TOTAL*100)+'%';pb.appendChild(pi);c.appendChild(pb);
+    c.appendChild(el('h3','qq2',P(q.q)));
+    if(q.c)c.appendChild(el('pre','cd',q.c));
+    var ops=el('div','opts');
+    cur.order.forEach(function(oi,k){
+      var o=q.o[oi],b=el('button','opt');b.type='button';
+      b.appendChild(el('span','kb',String(k+1)));
+      var tx=el('span','ot'+(typeof o==='string'?' mono':''),P(o));b.appendChild(tx);
+      if(S.done){b.disabled=true;if(oi===q.a)b.className+=' good';else if(k===S.sel)b.className+=' bad';else b.className+=' dim'}
+      b.addEventListener('click',function(){choose(k)});ops.appendChild(b);
+    });
+    c.appendChild(ops);
+    if(S.done){
+      var fb=el('div','fb '+(S.ok?'yes':'no'));
+      fb.appendChild(el('b',null,S.ok?L('صح! +','Correct! +')+S.pts:(S.sel<0?L('انتهى الوقت','Time is up'):L('مش دقيق','Not quite'))));
+      fb.appendChild(el('p',null,P(q.w)));
+      var nb=el('button','btn p',S.i+1>=TOTAL?L('شوف النتيجة','See results'):L('السؤال التالي','Next question'));nb.type='button';nb.addEventListener('click',next);fb.appendChild(nb);
+      c.appendChild(fb);
+    }
+  }
+  function rank(){
+    var r=S.right;
+    if(r===10)return L('أسطورة Maple','Maple Legend');if(r>=8)return L('خبير Maple','Maple Master');
+    if(r>=6)return L('نجم صاعد','Rising Star');if(r>=4)return L('على الطريق','Getting There');return L('كمّل تدريب','Keep Practicing');
+  }
+  function end(c){
+    var b=el('div','qi');
+    b.appendChild(el('span','qbadge',L('النتيجة','RESULT')));
+    var big=el('div','bigsc','0');b.appendChild(big);countUp(big,S.score);
+    b.appendChild(el('h2',null,rank()));
+    if(S.newBest&&S.score>0)b.appendChild(el('p','bestl',L('رقم قياسي جديد!','New personal best!')));
+    var st=el('div','chips2');
+    [S.right+' / '+TOTAL+' '+L('صحيحة','correct'),L('أطول سلسلة ','Best streak ')+S.maxStreak,L('أفضل نتيجة ','Best ')+bestGet()].forEach(function(t){st.appendChild(el('span',null,t))});
+    b.appendChild(st);
+    var rv=el('div','rv2');
+    S.qs.forEach(function(it,i){
+      var a=S.ans[i],row=el('div','rrow '+(a&&a.ok?'yes':'no'));
+      row.appendChild(el('span','rm',a&&a.ok?'✓':'✗'));
+      var tx=el('div','rt');tx.appendChild(el('b',null,P(it.q.q)));
+      var o=it.q.o[it.q.a],sp=el('span',null,a&&a.ok?'':L('الجواب: ','Answer: '));
+      if(typeof o==='string'){var cb=el('bdi','codeans',o.replace(/\n/g,' '));cb.dir='ltr';sp.appendChild(cb)}else sp.appendChild(document.createTextNode(P(o)));
+      tx.appendChild(sp);
+      row.appendChild(tx);rv.appendChild(row);
+    });
+    b.appendChild(rv);
+    var r=el('button','btn p',L('جرّب مرة ثانية','Try again'));r.type='button';r.addEventListener('click',start);b.appendChild(r);
+    var a2=el('a','btn',L('رجوع للمساق','Back to the course'));a2.href='#math291';a2.style.marginInlineStart='10px';b.appendChild(a2);
+    c.appendChild(b);
+  }
+  function render(){var c=$('qz');c.textContent='';if(S.ph==='intro')intro(c);else if(S.ph==='q')ques(c);else end(c)}
+  function route(){
+    if(location.hash==='#quiz'){clearInterval(S.timer);S.ph='intro';render()}
+    else{clearInterval(S.timer);S.ph='intro'}
+  }
+  window.addEventListener('hashchange',route);
+  $('lang').addEventListener('click',function(){if(location.hash==='#quiz')render()});
+  document.addEventListener('keydown',function(e){
+    if(location.hash!=='#quiz'||S.ph!=='q')return;
+    if(!S.done&&e.key>='1'&&e.key<='4'){choose(+e.key-1)}
+    else if(S.done&&(e.key==='Enter'||e.key===' ')&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();next()}
+  });
+  route();
+})();
+</script>
+</body>
+</html>
