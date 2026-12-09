@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#05040d">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Omega | Learning Platform">
-<meta property="og:description" content="Specialist teachers, clear lessons, practice questions and a 50-minute midterm exam for university courses.">
+<meta property="og:description" content="Specialist teachers, clear video courses, practice questions, a Maple command finder and a 50-minute midterm exam.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;800&family=Readex+Pro:wght@300;400;600&display=swap" rel="stylesheet">
@@ -42,7 +42,11 @@ svg.lg{display:block}
 .ring{position:absolute;left:50%;top:44%;translate:-50% -50%;border-radius:50%;border:1px solid var(--line);pointer-events:none}
 .r1{width:92%;aspect-ratio:1;animation:pu 5s ease-in-out infinite}.r2{width:118%;aspect-ratio:1;border-style:dashed;animation:rot 40s linear infinite}
 .me{position:relative;display:block;width:100%;aspect-ratio:7/8;object-fit:cover;-webkit-mask-image:linear-gradient(#000 42%,transparent 92%),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 42%,transparent 92%),linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent);mask-composite:intersect;filter:drop-shadow(0 0 28px rgba(124,77,255,.8)) drop-shadow(0 0 60px rgba(0,229,255,.35))}
-.orb{position:absolute;left:50%;top:44%;width:0;height:0;animation:rot 22s linear infinite}
+.emb{position:relative;z-index:1;display:grid;place-items:center;aspect-ratio:7/8;padding-top:46px}
+.emb svg{width:62%;height:auto;overflow:visible;filter:drop-shadow(0 0 26px rgba(124,77,255,.85)) drop-shadow(0 0 64px rgba(0,229,255,.4));animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-12px)}}
+@media(prefers-reduced-motion:reduce){.emb svg{animation:none}}
+.orb{position:absolute;z-index:2;left:50%;top:44%;width:0;height:0;animation:rot 22s linear infinite}
 .chip{position:absolute;padding:9px 16px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font:600 13px "Readex Pro",sans-serif;white-space:nowrap;display:flex;gap:8px;align-items:center;animation:rot 22s linear infinite reverse}
 .chip svg{width:20px;height:20px}
 .o1 .chip{translate:calc(-50% + 270px) -50%}.o2{animation-delay:-7s}.o2 .chip{translate:calc(-50% - 270px) -50%;animation-delay:-7s}.o3{animation-delay:-14s}.o3 .chip{translate:-50% calc(-50% - 250px);animation-delay:-14s}
@@ -51,7 +55,7 @@ svg.lg{display:block}
 .nms{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.nm{display:inline-block;padding:14px 26px;border-radius:22px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .nm b{display:block;font:800 20px "Unbounded",sans-serif;direction:ltr}
 .nm span{font-weight:600;font-size:15px;background:linear-gradient(90deg,var(--c),var(--m));-webkit-background-clip:text;background-clip:text;color:transparent}
-.tl{max-width:44ch;margin:18px auto 0;color:var(--mute);font-size:17px}
+.htl{max-width:44ch;margin:18px auto 0;color:var(--mute);font-size:17px}
 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
 .btn{padding:14px 28px;border-radius:999px;text-decoration:none;font-weight:600;color:var(--ink);border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px)}
 .btn.p{background:linear-gradient(110deg,var(--v),var(--m));border:0;color:#fff;box-shadow:0 18px 40px -12px var(--m)}
@@ -319,6 +323,37 @@ pre.cd.dsc{white-space:pre-wrap;font-family:"Readex Pro",Tahoma,sans-serif;unico
 :root[data-theme="light"] .cmn,:root[data-theme="light"] .cms,:root[data-theme="light"] .lbm,:root[data-theme="light"] .tool small{color:#0a7690}
 @media(max-width:600px){.fr2{grid-template-columns:minmax(0,1fr)}.srch input{font-size:16px;padding:16px 46px}.kbh{display:none}.cmh{padding:14px 16px}.cmb{padding:2px 14px 16px}}
 @media(hover:none){.kbh{display:none}}
+
+.cgrid{display:grid;gap:16px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.cgrid>a.cc3{grid-column:span 2}.cgrid>.cc3.soon{grid-column:span 2}.cgrid>.cc3.soon:nth-last-child(-n+2){grid-column:span 3}
+@media(max-width:760px){.cgrid{grid-template-columns:minmax(0,1fr)}.cgrid>a.cc3,.cgrid>.cc3.soon,.cgrid>.cc3.soon:nth-last-child(-n+2){grid-column:auto}}
+.cc3{position:relative;display:flex;flex-direction:column;gap:8px;border-radius:30px;padding:28px;text-decoration:none;color:#fff;background:linear-gradient(130deg,var(--g1,var(--v)),var(--g2,var(--m)));min-height:250px;overflow:hidden;transition:transform .25s;min-width:0}
+a.cc3:hover{transform:translateY(-6px)}
+.cc3 .bd{font:600 12px "Readex Pro",sans-serif;letter-spacing:.2em;opacity:.9}
+.cc3 h3{font:800 clamp(26px,4vw,34px) "Unbounded",sans-serif;direction:ltr;text-align:start}
+.cc3 p{margin:0;opacity:.95}
+.cc3 .who{display:flex;align-items:center;gap:10px;margin-top:auto;font-size:14px}
+.cc3 .who img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:top;background:#241660;border:2px solid rgba(255,255,255,.7)}
+.cc3 .go{align-self:flex-start;background:#fff;color:#2a1a8a;border-radius:99px;padding:9px 22px;font-weight:600;font-size:14px}
+.cc3.soon{background:var(--glass);color:var(--ink);border:1px dashed var(--line);min-height:150px;backdrop-filter:blur(10px)}
+.cc3.soon .bd{color:var(--c)}.cc3.soon p{color:var(--mute)}
+.tgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.tcard{display:flex;gap:18px;align-items:center;padding:20px;border-radius:28px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);min-width:0}
+.ph2{width:104px;height:124px;flex:none;border-radius:22px;object-fit:cover;object-position:top;background:linear-gradient(160deg,#2a1a6e,#140c38);border:2px solid transparent;background-clip:padding-box}
+.tcard h3{font-size:20px;direction:ltr;text-align:start;margin-bottom:2px}
+.role{color:var(--c);font-size:14px;font-weight:600}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.tags span{padding:4px 12px;border-radius:99px;border:1px solid var(--line);background:var(--glass);font-size:12px;font-weight:600}
+.inst2{display:flex;gap:22px;align-items:center;margin:26px 0 18px;flex-wrap:wrap}
+.ia{width:130px;height:156px;border-radius:26px;object-fit:cover;object-position:top;background:#241660;border:3px solid transparent;background-image:linear-gradient(#241660,#241660),linear-gradient(150deg,var(--c),var(--v),var(--m));background-origin:border-box;background-clip:padding-box,border-box;flex:none}
+.inst2 h2{margin:6px 0 6px}
+.who2{display:flex;align-items:center;gap:10px;margin:8px 0}
+.who2 b{display:block;font-size:15px;direction:ltr;text-align:start}.who2 small{color:var(--mute);font-size:13px}
+.ia.s{width:42px;height:42px;border-radius:50%;border-width:2px}
+.pcbar{display:flex;align-items:center;gap:12px;margin:10px 0 18px;max-width:780px}.pcbar .pb{flex:1}.pcbar span{font-size:14px;color:var(--mute);white-space:nowrap}
+body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="course2"] main{display:none}
+#course2[hidden]{display:none}
+#course2{padding-top:30px;position:relative;z-index:1}
 </style>
 </head>
 <body>
@@ -333,7 +368,7 @@ pre.cd.dsc{white-space:pre-wrap;font-family:"Readex Pro",Tahoma,sans-serif;unico
 <div class="wrap">
   <div class="nav">
     <a class="logo" href="#"><svg class="lg" width="38" height="38"><use href="#om"/></svg>Omega</a>
-    <nav><a href="#courses" data-en="Courses">المساقات</a><a href="#work" data-en="What we do">شو بنقدم</a><a href="#team" data-en="Team">الفريق</a><button class="lang" id="authBtn" type="button"></button><button class="lang" id="lang" type="button">English</button></nav>
+    <nav><a href="#courses" data-en="Courses">المساقات</a><a href="#teachers" data-en="Instructors">المعلمين</a><a href="#work" data-en="What we do">شو بنقدم</a><a href="#team" data-en="Team">الفريق</a><button class="lang" id="authBtn" type="button"></button><button class="lang" id="lang" type="button">English</button></nav>
   </div>
 </div>
 
@@ -343,14 +378,14 @@ pre.cd.dsc{white-space:pre-wrap;font-family:"Readex Pro",Tahoma,sans-serif;unico
   <div class="bigw" id="bw" aria-hidden="true">OMEGA</div>
   <div class="stage" id="stg">
     <div class="aura a1"></div><div class="aura a2"></div><div class="ring r1"></div><div class="ring r2"></div>
-    <div class="orb o1"><div class="chip"><svg><use href="#om"/></svg>Omega</div></div>
-    <div class="orb o2"><div class="chip"><svg><use href="#ze"/></svg>Zeta</div></div>
+    <div class="orb o1"><div class="chip" data-en="▶ Video lessons">▶ دروس فيديو</div></div>
+    <div class="orb o2"><div class="chip" data-en="✎ Practice & exams">✎ تدريب واختبارات</div></div>
     <div class="orb o3"><div class="chip" data-en="🎓 University courses">🎓 مساقات جامعية</div></div>
-    <div class="duo"><img class="me" src="assets/bahaa.webp" alt="Bahaa Ghnimat"></div>
+    <div class="emb"><svg viewBox="0 0 40 40" role="img" aria-label="Omega"><use href="#om"/></svg></div>
   </div>
   <div class="cap">
-    <div class="nms"><div class="nm"><b>Bahaa Ghnimat</b><span data-en="Founder & CEO">المؤسس والمدير التنفيذي</span></div></div>
-    <p class="tl" data-en="Specialist teachers explain university courses clearly, in partnership with the Zeta team.">معلمون متخصصون بيشرحوا المساقات الجامعية بوضوح، بالتعاون مع فريق Zeta.</p>
+    <div class="nms"><div class="nm"><b>Omega</b><span data-en="The university courses platform">منصة المساقات الجامعية</span></div></div>
+    <p class="htl" data-en="Specialist teachers explain university courses clearly, step by step.">معلمون متخصصون بيشرحوا المساقات الجامعية بوضوح، خطوة بخطوة.</p>
     <div class="btns"><button class="btn p" type="button" data-auth="up" data-en="Join as a student">سجّل كطالب</button><a class="btn" href="#work" data-en="Explore the platform">استكشف المنصة</a></div>
   </div>
 </header>
@@ -370,9 +405,28 @@ pre.cd.dsc{white-space:pre-wrap;font-family:"Readex Pro",Tahoma,sans-serif;unico
 </section>
 
 <section id="courses">
-  <h2 class="rv" data-en="Featured course">مساق مميز</h2>
-  <p class="sub rv" data-en="Start with a full video course.">ابدأ بمساق فيديو كامل.</p>
-  <a class="fc rv" href="#math291"><span class="bd" data-en="VIDEO COURSE">مساق فيديو</span><h3>Math 291</h3><p data-en="5 video labs, practice questions, a command finder and a file library.">5 فيديوهات لاب، أسئلة تدريبية، باحث أوامر، ومكتبة ملفات.</p><span class="go" data-en="Open course">افتح المساق</span></a>
+  <h2 class="rv" data-en="Courses">المساقات</h2>
+  <p class="sub rv" data-en="Pick a course and start learning.">اختار مساق وابدأ التعلم.</p>
+  <div class="cgrid">
+    <a class="cc3 rv" href="#math291" style="--g1:var(--v);--g2:var(--m)"><span class="bd" data-en="VIDEO COURSE · MAPLE">مساق فيديو · MAPLE</span><h3>Math 291</h3><p data-en="5 video labs, practice questions, a Command Finder and a 50-minute midterm exam.">5 فيديوهات لاب، أسئلة تدريبية، باحث أوامر، واختبار ميد 50 دقيقة.</p><span class="who"><img src="assets/bahaa.webp" alt=""><b>Bahaa Ghnimat</b></span><span class="go" data-en="Open course">افتح المساق</span></a>
+    <a class="cc3 rv" href="#precalc" style="--g1:#0ea5a0;--g2:var(--v)"><span class="bd" data-en="VIDEO COURSE">مساق فيديو</span><h3>Pre Calculus</h3><p data-en="21 video lessons with progress tracking.">21 فيديو مع تتبع التقدم.</p><span class="who"><img src="assets/abdulrahman.jpg" alt=""><b>Abdulrahman Al-Jarrah</b></span><span class="go" data-en="Open course">افتح المساق</span></a>
+    <a class="cc3 rv" href="#realanalysis" style="--g1:#f59e0b;--g2:var(--m)"><span class="bd" data-en="VIDEO COURSE">مساق فيديو</span><h3>Real Analysis 1</h3><p data-en="37 video lessons with progress tracking.">37 فيديو مع تتبع التقدم.</p><span class="who"><img src="assets/ali.webp" alt=""><b>Ali Qananweh</b></span><span class="go" data-en="Open course">افتح المساق</span></a>
+    <div class="cc3 soon rv"><span class="bd" data-en="COMING SOON">قريباً</span><h3>Calculus 1</h3><p>Abdulrahman Al-Jarrah</p></div>
+    <div class="cc3 soon rv"><span class="bd" data-en="COMING SOON">قريباً</span><h3>Calculus 2</h3><p>Abdulrahman Al-Jarrah &amp; Ali Qananweh</p></div>
+    <div class="cc3 soon rv"><span class="bd" data-en="COMING SOON">قريباً</span><h3>Complex 1</h3><p>Abdulrahman Al-Jarrah</p></div>
+    <div class="cc3 soon rv"><span class="bd" data-en="COMING SOON">قريباً</span><h3>Number Theory</h3><p>Ali Qananweh</p></div>
+    <div class="cc3 soon rv"><span class="bd" data-en="COMING SOON">قريباً</span><h3>Set Theory</h3><p>Ali Qananweh</p></div>
+  </div>
+</section>
+
+<section id="teachers">
+  <h2 class="rv" data-en="Our instructors">معلمو Omega</h2>
+  <p class="sub rv" data-en="The people who explain the courses.">الناس اللي بيشرحوا المساقات.</p>
+  <div class="tgrid">
+    <article class="tcard rv"><img class="ph2" src="assets/bahaa.webp" alt="Bahaa Ghnimat"><div><h3>Bahaa Ghnimat</h3><span class="role" data-en="Founder & CEO of Omega">مؤسس ومدير Omega التنفيذي</span><div class="tags"><span>Math 291</span></div></div></article>
+    <article class="tcard rv"><img class="ph2 sq" src="assets/abdulrahman.jpg" alt="Abdulrahman Al-Jarrah"><div><h3>Abdulrahman Al-Jarrah</h3><span class="role" data-en="Leader and founder of the Zeta team">قائد ومؤسس فريق Zeta</span><div class="tags"><span>Pre Calculus</span><span>Calculus 1</span><span>Calculus 2</span><span>Complex 1</span></div></div></article>
+    <article class="tcard rv"><img class="ph2 sq" src="assets/ali.webp" alt="Ali Qananweh"><div><h3>Ali Qananweh</h3><span class="role" data-en="Leader and founder of the Zeta team">قائد ومؤسس فريق Zeta</span><div class="tags"><span>Real Analysis 1</span><span>Calculus 2</span><span>Number Theory</span><span>Set Theory</span></div></div></article>
+  </div>
 </section>
 
 <section id="logos">
@@ -380,7 +434,7 @@ pre.cd.dsc{white-space:pre-wrap;font-family:"Readex Pro",Tahoma,sans-serif;unico
   <p class="sub rv" data-en="The marks behind the platform.">الهويات اللي ورا المنصة.</p>
   <div class="lgs">
     <div class="lgc rv"><svg><use href="#om"/></svg><b>Omega</b><span data-en="The learning platform">المنصة التعليمية</span></div>
-    <div class="lgc rv"><svg><use href="#ze"/></svg><b>Zeta</b><span data-en="Our content partner team">فريق الشراكة بالمحتوى</span></div>
+    <div class="lgc rv"><svg><use href="#ze"/></svg><b>Zeta</b><span data-en="Our content partner team, led by Abdulrahman Al-Jarrah and Ali Qananweh">فريق شريك بالمحتوى، يقوده عبد الرحمن الجراح وعلي قنانوه</span></div>
     <div class="lgc rv"><svg viewBox="0 0 40 40" style="width:74px;height:74px"><use href="#om" x="-6" y="0" width="30" height="30"/><use href="#ze" x="14" y="10" width="30" height="30"/></svg><b>Omega × Zeta</b><span data-en="Together">مع بعض</span></div>
   </div>
 </section>
@@ -415,15 +469,31 @@ pre.cd.dsc{white-space:pre-wrap;font-family:"Readex Pro",Tahoma,sans-serif;unico
 </div>
 <div id="course" class="wrap" hidden>
   <a class="btn" href="#" data-en="Back">رجوع</a>
-  <div class="dh" style="margin-top:26px"><div><h2>Math 291</h2><p data-en="Mathematical Software Packages (Maple): 5 video labs with practice questions.">حزم برمجية رياضية (Maple): 5 فيديوهات لاب مع أسئلة تدريبية.</p><a class="btn" style="margin-top:14px;display:inline-block" href="https://www.youtube.com/playlist?list=PLJ_jgME9gw-w" target="_blank" rel="noopener noreferrer" data-en="Full playlist on YouTube">القائمة كاملة على يوتيوب</a></div></div>
+  <div class="dh" style="margin-top:26px"><div><h2>Math 291</h2><p data-en="Mathematical Software Packages (Maple): 5 video labs with practice questions.">حزم برمجية رياضية (Maple): 5 فيديوهات لاب مع أسئلة تدريبية.</p><div class="who2"><img class="ia s" src="assets/bahaa.webp" alt="Bahaa Ghnimat"><span><b>Bahaa Ghnimat</b><small data-en="Instructor · Founder & CEO of Omega">المعلم · مؤسس ومدير Omega التنفيذي</small></span></div><a class="btn" style="margin-top:14px;display:inline-block" href="https://www.youtube.com/playlist?list=PLJ_jgME9gw-w" target="_blank" rel="noopener noreferrer" data-en="Full playlist on YouTube">القائمة كاملة على يوتيوب</a></div></div>
   <div class="tools">
     <a class="tool" href="#math291-commands"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><div><small>COMMAND FINDER</small><b data-en="Command finder">باحث الأوامر</b><span class="ts" data-en="Every Maple command: form, example and common mistakes.">كل أوامر Maple: الفورم، مثال، وأخطاء شائعة.</span></div></a>
-    <a class="tool t2" href="#math291-library"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h5v15H4zM10 5h5v15h-5zM16 6l4 1-3 13-4-1"/></svg></span><div><small>LIBRARY</small><b data-en="Course library">مكتبة المساق</b><span class="ts" data-en="Labs 1 to 4, midterm review and Quiz 1 notes (PDF).">اللابات 1 لـ 4، مراجعة الميد، وملخص Quiz 1 (PDF).</span></div></a>
+    <a class="tool t2" href="#math291-library"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h5v15H4zM10 5h5v15h-5zM16 6l4 1-3 13-4-1"/></svg></span><div><small>LIBRARY</small><b data-en="Course library">مكتبة المساق</b><span class="ts" data-en="Labs 1 to 4, midterm review and handwritten notes (PDF).">اللابات 1 لـ 4، مراجعة الميد، والملاحظات بخط اليد (PDF).</span></div></a>
   </div>
   <a class="qb ex" href="#exam"><div><small>MIDTERM EXAM · 50 MIN</small><b data-en="Take the full midterm exam: explain code, find errors, write code">امتحن نفسك باختبار ميد كامل: اشرح الكود، اكتشف الخطأ، اكتب الكود</b></div><span class="go" data-en="Start">ابدأ</span></a>
   <a class="qb" href="#quiz"><div><small>QUICK QUIZ</small><b data-en="Quick practice: 10 questions, points and streaks">تدريب سريع: 10 أسئلة، نقاط وسلاسل</b></div><span class="go" data-en="Start">ابدأ</span></a>
   <div class="cg lsl" id="lessons"></div>
   <div class="empty" id="noLs" data-en="Lessons are being added. Check back soon.">عم بنضيف الدروس. ارجع قريباً.</div>
+</div>
+<div id="course2" class="wrap" hidden>
+  <a class="btn" href="#" data-en="Back">رجوع</a>
+  <div class="inst2">
+    <img class="ia" id="c2img" src="assets/abdulrahman.jpg" alt="">
+    <div>
+      <span class="qbadge" id="c2badge"></span>
+      <h2 id="c2title"></h2>
+      <p class="sub" id="c2sub" style="margin-bottom:12px"></p>
+      <div class="who2"><span><b id="c2who"></b><small data-en="Leader and founder of the Zeta team">قائد ومؤسس فريق Zeta</small></span></div>
+      <div class="tags" id="c2tags"></div>
+    </div>
+  </div>
+  <div class="pcbar"><div class="pb"><i id="pcProg"></i></div><span id="pcProgT"></span></div>
+  <div class="cg lsl" id="lessons2"></div>
+  <p class="sub" id="c2more" style="margin-top:24px"></p>
 </div>
 <div id="quizv" class="wrap" hidden><div id="qz"></div></div>
 <div id="examv" class="wrap" hidden><div id="xm"></div></div>
@@ -548,7 +618,18 @@ pre.cd.dsc{white-space:pre-wrap;font-family:"Readex Pro",Tahoma,sans-serif;unico
 
   window.OMEGA_LABS=LABS;
   var VIDS=[];LABS.forEach(function(lb){lb.v.forEach(function(v){VIDS.push(v)})});
-  var COURSE={id:'math291',t:'Math 291',ar:'حزم برمجية رياضية (Maple)',en:'Mathematical Software Packages (Maple)',n:VIDS.length};
+  var PRE=['ECpTPEs9fX0','ZeDPBuD1ZnQ','LIhVtDI4yTU','3GOBiB3NVMk','bX2nclg9wHc','gIbhAlkLD2A','9Bg2ztQvBUA','6A9zULoiBsE','Bg9pKBa9j74','aVJAvQF2kPQ','s1lPPA1nDpg','4HRofzDKC7o','A3CljV3lF3Y','dCQKWHe_iB8','4KFxAfC0UqE','QGuTFeJiyUw','lGgm2VdoqJc','3IuVhe2wrUA','86Fl7Tdt-Yo','8ILuT7C8Ezc','wa1YOThFBYM'];
+  var RA=['QoIpBCvv4KA','zcLIkaCHe70','id4ftlxn_Ek','GpwGeoXHb6U','K-87gGKLsrA','N9Sy9po64qw','8O6RP7DZAKY','O4VUBAOutro','eXsQQpUciik','c-scx5Na_Ac','cI9Ja-2pWgI','UC6AUmqt-Nc','IhrmLE_a_6c','bbwWim9khrg','BXtlAU4H7To','QTbivAB4Qd0','Kq4E9w8YZw4','YszDHI3QPhs','E69ljTTT1ZA','aRdM4ma7-38','ggkFwHOUGEM','Zpjo-laxjQs','uRifax9UCfI','rrp3ntG38-c','vSSnGzMDsMU','qTMTwk7-T_U','Kf9keFg5i3Q','IpGhsyIdeqw','K4TUOc0Fqw4','RwCC3AJtYIU','9wQ0BeasTSw','iDsbtYazRus','fg_buCtxjEw','yxHdC9AhagU','knItOQJz3jk','7p1uhT7xJMA','HJFYvYKGfKM'];
+  var COURSES=[
+    {id:'math291',t:'Math 291',ar:'حزم برمجية رياضية (Maple)',en:'Mathematical Software Packages (Maple)',v:VIDS,r:'#math291',ta:'بهاء غنيمات',te:'Bahaa Ghnimat'},
+    {id:'precalc',t:'Pre Calculus',ar:'ما قبل التفاضل',en:'',v:PRE,r:'#precalc',ta:'عبد الرحمن الجراح',te:'Abdulrahman Al-Jarrah'},
+    {id:'realanalysis',t:'Real Analysis 1',ar:'التحليل الحقيقي 1',en:'',v:RA,r:'#realanalysis',ta:'علي قنانوه',te:'Ali Qananweh'}
+  ];
+  var C2={
+    precalc:{img:'assets/abdulrahman.jpg',alt:'Abdulrahman Al-Jarrah',badge:'PRE CALCULUS',who:'Abdulrahman Al-Jarrah',tags:['Pre Calculus','Calculus 1','Calculus 2','Complex 1'],more:['مساقات ثانية لعبد الرحمن قريباً: Calculus 1 وCalculus 2 وComplex 1.','More courses by Abdulrahman are coming soon: Calculus 1, Calculus 2 and Complex 1.']},
+    realanalysis:{img:'assets/ali.webp',alt:'Ali Qananweh',badge:'REAL ANALYSIS',who:'Ali Qananweh',tags:['Real Analysis 1','Calculus 2','Number Theory','Set Theory'],more:['مساقات ثانية لعلي قريباً: Calculus 2 (مع عبد الرحمن) وNumber Theory وSet Theory.','More courses by Ali are coming soon: Calculus 2 (with Abdulrahman), Number Theory and Set Theory.']}
+  };
+  var COURSE=COURSES[0];
   function b64(buf){var s='',a=new Uint8Array(buf);for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)}
   function newSalt(){var a=new Uint8Array(12);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);else for(var i=0;i<12;i++)a[i]=Math.floor(Math.random()*256);return b64(a)}
   function hashPw(pw,salt){
@@ -576,12 +657,12 @@ pre.cd.dsc{white-space:pre-wrap;font-family:"Readex Pro",Tahoma,sans-serif;unico
   };
   function day(off){return new Date(Date.now()-(off||0)*864e5).toISOString().slice(0,10)}
   function touch(u){var t=day(0);if(u.last!==t){u.streak=(u.last===day(1))?(u.streak||0)+1:1;u.last=t}}
-  function watched(u){return VIDS.filter(function(v){return u.w[v]}).length}
+  function watched(u,c){return (c||COURSE).v.filter(function(v){return u.w[v]}).length}
   window.OMEGA={user:user,open:function(m){open(m||'in')},saveExam:function(score){var u=user();if(!u)return false;u.exam.best=Math.max(u.exam.best||0,score);u.exam.n=(u.exam.n||0)+1;u.enr[COURSE.id]=true;touch(u);save();return true}};
-  function toggleWatch(id){
+  function toggleWatch(id,cid){
     var u=user();if(!u){open('in');return}
-    if(u.w[id])delete u.w[id];else{u.w[id]=true;u.enr[COURSE.id]=true;touch(u)}
-    save();renderCourse();
+    if(u.w[id])delete u.w[id];else{u.w[id]=true;u.enr[cid||COURSE.id]=true;touch(u)}
+    save();if(!$('course').hidden)renderCourse();if(!$('course2').hidden)renderCourse2();
   }
   function texts(){
     var u=user();
@@ -602,13 +683,14 @@ pre.cd.dsc{white-space:pre-wrap;font-family:"Readex Pro",Tahoma,sans-serif;unico
   function goDash(){location.hash='#dashboard';view()}
   function view(){
     var h=location.hash,u=user();
+    if(h==='#commands'){location.hash='#math291-commands';return}
     if(h==='#dashboard'&&!u){location.hash='';open('in');return}
-    var dash=h==='#dashboard'&&!!u,crs=h==='#math291',qz=h==='#quiz',ex=h==='#exam',cmd=h==='#math291-commands',lib=h==='#math291-library';
-    document.body.dataset.view=dash?'dash':crs?'course':qz?'quiz':ex?'exam':cmd?'cmds':lib?'lib':'home';
-    $('dash').hidden=!dash;$('course').hidden=!crs;$('quizv').hidden=!qz;$('examv').hidden=!ex;$('cmdv').hidden=!cmd;$('libv').hidden=!lib;
+    var dash=h==='#dashboard'&&!!u,crs=h==='#math291',pc=h==='#precalc'||h==='#realanalysis',qz=h==='#quiz',ex=h==='#exam',cmd=h==='#math291-commands',lib=h==='#math291-library';
+    document.body.dataset.view=dash?'dash':crs?'course':pc?'course2':qz?'quiz':ex?'exam':cmd?'cmds':lib?'lib':'home';
+    $('dash').hidden=!dash;$('course').hidden=!crs;$('course2').hidden=!pc;$('quizv').hidden=!qz;$('examv').hidden=!ex;$('cmdv').hidden=!cmd;$('libv').hidden=!lib;
     texts();
-    if(dash)render();else if(crs)renderCourse();
-    if(dash||crs||qz||ex||cmd||lib)window.scrollTo(0,0);
+    if(dash)render();else if(crs)renderCourse();else if(pc)renderCourse2();
+    if(dash||crs||pc||qz||ex||cmd||lib)window.scrollTo(0,0);
   }
   function renderCourse(){
     var u=user(),box=$('lessons');box.textContent='';
@@ -644,30 +726,56 @@ pre.cd.dsc{white-space:pre-wrap;font-family:"Readex Pro",Tahoma,sans-serif;unico
     });
     $('noLs').hidden=true;
   }
+  function cTitle(c){var x=L(c.ar,c.en);return c.t+(x?' · '+x:'')}
+  function renderCourse2(){
+    var u=user(),c=COURSES.filter(function(x){return x.r===location.hash})[0]||COURSES[1],m=C2[c.id],box=$('lessons2');box.textContent='';
+    var im=$('c2img');im.src=m.img;im.alt=m.alt;$('c2badge').textContent=m.badge;$('c2title').textContent=c.t;
+    $('c2sub').textContent=L(c.v.length+' فيديو من شرح '+c.ta+'.',c.v.length+' video lessons by '+c.te+'.');
+    $('c2who').textContent=m.who;$('c2more').textContent=L(m.more[0],m.more[1]);
+    var tg=$('c2tags');tg.textContent='';m.tags.forEach(function(t){tg.appendChild(el('span',null,t))});
+    var w=u?watched(u,c):0;
+    $('pcProg').style.width=Math.round(w/c.v.length*100)+'%';$('pcProgT').textContent=w+' / '+c.v.length+' '+L('فيديوهات','videos');
+    if(!u){
+      var hint=el('div','hint');hint.appendChild(el('span',null,L('سجّل دخول لتتابع تقدمك بالمساق.','Sign in to track your progress in this course.')));
+      var hb=el('button','btn p',L('دخول','Sign in'));hb.type='button';hb.addEventListener('click',function(){open('in')});hint.appendChild(hb);box.appendChild(hint);
+    }
+    c.v.forEach(function(v,i){
+      var row=el('div','vrow'),a=el('a','ls');a.href='https://youtu.be/'+v;a.target='_blank';a.rel='noopener noreferrer';
+      a.appendChild(el('span','ln',String(i+1).padStart(2,'0')));
+      a.appendChild(el('span','lt',L('الدرس ','Lesson ')+(i+1)));a.appendChild(el('span','pl','▶'));row.appendChild(a);
+      var on=!!(u&&u.w[v]),wb=el('button','wb'+(on?' on':''),on?L('✓ شفته','✓ Watched'):L('علّم كمشاهد','Mark watched'));
+      wb.type='button';wb.setAttribute('aria-pressed',on?'true':'false');wb.addEventListener('click',function(){toggleWatch(v,c.id)});row.appendChild(wb);
+      box.appendChild(row);
+    });
+  }
   function render(){
     var u=user();if(!u)return;texts();
     $('dHi').textContent=L('أهلاً ','Welcome, ')+u.name;$('dUni').textContent=u.uni||u.email;
-    var on=!!u.enr[COURSE.id];
-    $('sC').textContent=on?1:0;$('sL').textContent=watched(u)+' / '+VIDS.length;$('sS').textContent=u.streak||0;
+    var tot=0,wat=0;COURSES.forEach(function(c){tot+=c.v.length;wat+=watched(u,c)});
+    var enr=COURSES.filter(function(c){return u.enr[c.id]}),rest=COURSES.filter(function(c){return !u.enr[c.id]});
+    $('sC').textContent=enr.length;$('sL').textContent=wat+' / '+tot;$('sS').textContent=u.streak||0;
     $('sCl').textContent=L('مساقاتي','My courses');$('sLl').textContent=L('فيديوهات مشاهدة','Videos watched');$('sSl').textContent=L('أيام متواصلة','Day streak');
     $('hMy').textContent=L('مساقاتي','My courses');$('hEx').textContent=L('مساقات منشورة','Published courses');
     var my=$('myC'),ex=$('exC');my.textContent='';ex.textContent='';
-    function card(listen){
-      var b=el('div','cc');b.appendChild(el('small',null,'Maple'));b.appendChild(el('h4',null,COURSE.t+' · '+L(COURSE.ar,COURSE.en)));
-      if(listen){
-        var w=watched(u),p=el('div','pb'),i=el('i');i.style.width=Math.round(w/COURSE.n*100)+'%';p.appendChild(i);b.appendChild(p);
-        b.appendChild(el('span',null,w+' / '+COURSE.n+' '+L('فيديوهات','videos')+(u.exam.best?' · '+L('أفضل نتيجة اختبار: ','Best exam: ')+u.exam.best+' / 100':'')));
+    function card(c,on){
+      var b=el('div','cc');b.appendChild(el('small',null,L('المعلم: ','Instructor: ')+L(c.ta,c.te)));b.appendChild(el('h4',null,cTitle(c)));
+      if(on){
+        var w=watched(u,c),p=el('div','pb'),i=el('i');i.style.width=Math.round(w/c.v.length*100)+'%';p.appendChild(i);b.appendChild(p);
+        b.appendChild(el('span',null,w+' / '+c.v.length+' '+L('فيديوهات','videos')+(c.id==='math291'&&u.exam.best?' · '+L('أفضل نتيجة اختبار: ','Best exam: ')+u.exam.best+' / 100':'')));
         var r=el('div',null);r.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
-        var a1=el('a','btn p',L('تابع المساق','Continue'));a1.href='#math291';var a2=el('a','btn',L('اختبار الميد (50 دقيقة)','Midterm exam (50 min)'));a2.href='#exam';
-        r.appendChild(a1);r.appendChild(a2);b.appendChild(r);
+        var a1=el('a','btn p',L('تابع المساق','Continue'));a1.href=c.r;r.appendChild(a1);
+        if(c.id==='math291'){var a2=el('a','btn',L('اختبار الميد (50 دقيقة)','Midterm exam (50 min)'));a2.href='#exam';r.appendChild(a2)}
+        b.appendChild(r);
       }else{
-        b.appendChild(el('span',null,COURSE.n+' '+L('فيديوهات + أسئلة تدريبية + اختبار ميد','videos + practice questions + midterm exam')));
-        var e=el('button','btn p',L('سجّل بالمساق','Enroll'));e.type='button';e.addEventListener('click',function(){u.enr[COURSE.id]=true;save();render()});b.appendChild(e);
+        b.appendChild(el('span',null,c.v.length+' '+L('فيديوهات','videos')+(c.id==='math291'?L(' + أسئلة تدريبية + اختبار ميد',' + practice questions + midterm exam'):'')));
+        var e=el('button','btn p',L('سجّل بالمساق','Enroll'));e.type='button';e.addEventListener('click',function(){u.enr[c.id]=true;save();render()});b.appendChild(e);
       }
       return b;
     }
-    if(on)my.appendChild(card(true));else{my.appendChild(el('div','empty',L('ما سجلت بأي مساق بعد.','You have not enrolled in a course yet.')));ex.appendChild(card(false))}
-    if(on)ex.appendChild(el('div','empty',L('مساقات جديدة قريباً.','More courses coming soon.')));
+    enr.forEach(function(c){my.appendChild(card(c,true))});
+    if(!enr.length)my.appendChild(el('div','empty',L('ما سجلت بأي مساق بعد.','You have not enrolled in a course yet.')));
+    rest.forEach(function(c){ex.appendChild(card(c,false))});
+    if(!rest.length)ex.appendChild(el('div','empty',L('مساقات جديدة قريباً: Calculus 1 وCalculus 2 وComplex 1 وNumber Theory وSet Theory.','New courses soon: Calculus 1, Calculus 2, Complex 1, Number Theory and Set Theory.')));
   }
   $('af').addEventListener('submit',function(ev){
     ev.preventDefault();
@@ -687,7 +795,7 @@ pre.cd.dsc{white-space:pre-wrap;font-family:"Readex Pro",Tahoma,sans-serif;unico
   $('authBtn').addEventListener('click',function(){if(user())goDash();else open('in')});
   document.querySelectorAll('[data-auth]').forEach(function(b){b.addEventListener('click',function(){if(user())goDash();else open(b.dataset.auth)})});
   $('dOut').addEventListener('click',function(){auth.signOut();location.hash='';view()});
-  $('lang').addEventListener('click',function(){texts();if(!$('dash').hidden)render();if(!$('course').hidden)renderCourse()});
+  $('lang').addEventListener('click',function(){texts();if(!$('dash').hidden)render();if(!$('course').hidden)renderCourse();if(!$('course2').hidden)renderCourse2()});
   window.addEventListener('hashchange',view);
   setMode('in');view();
 })();
@@ -1042,8 +1150,11 @@ pre.cd.dsc{white-space:pre-wrap;font-family:"Readex Pro",Tahoma,sans-serif;unico
     {f:'assets/library/math291-lab2.pdf',img:'assets/library/math291-lab2.webp',tag:['لاب 2','Lab 2'],pg:6,sz:'0.4 MB',
      t:['اللاب 2: النهايات، الجبر، fsolve، piecewise والأعداد المركبة','Lab 2: Limits, algebra, fsolve, piecewise and complex numbers'],
      d:['limit بأشكاله، simplify و numer و denom و factor، الحل العددي بـ fsolve، الاقترانات المتشعبة، و evalc.','All forms of limit, simplify, numer, denom and factor, numerical solving with fsolve, piecewise functions, and evalc.']},
-    {f:'assets/library/math291-lab3.pdf',img:'assets/library/math291-lab3.webp',tag:['لاب 3','Lab 3'],pg:8,sz:'0.5 MB',
-     t:['اللاب 3: تايلور، التكامل، مجاميع ريمان وإكمال المربع','Lab 3: Taylor series, integration, Riemann sums and completing the square'],
+    {f:'assets/library/math291-lab3-ar.pdf',img:'assets/library/math291-lab3-ar.webp',tag:['لاب 3 · عربي','Lab 3 · Arabic'],pg:11,sz:'0.2 MB',
+     t:['اللاب 3 (النسخة العربية): تايلور، التكامل، ريمان وإكمال المربع','Lab 3 (Arabic edition): Taylor series, integration, Riemann sums and completing the square'],
+     d:['نفس مادة اللاب 3 بشرح عربي: taylor و expand و convert، int و Int، leftbox و rightbox و leftsum و rightsum، و completesquare.','The same Lab 3 material explained in Arabic: taylor, expand and convert, int and Int, leftbox, rightbox, leftsum and rightsum, and completesquare.']},
+    {f:'assets/library/math291-lab3-en.pdf',img:'assets/library/math291-lab3-en.webp',tag:['لاب 3 · EN','Lab 3 · EN'],pg:8,sz:'0.5 MB',
+     t:['اللاب 3 (النسخة الإنجليزية): تايلور، التكامل، ريمان وإكمال المربع','Lab 3 (English edition): Taylor series, integration, Riemann sums and completing the square'],
      d:['taylor و expand و convert، int و Int، leftbox و rightbox و leftsum و rightsum مع قاعدة under / over، و completesquare.','taylor, expand and convert, int and Int, leftbox, rightbox, leftsum and rightsum with the under / over rule, and completesquare.']},
     {f:'assets/library/math291-lab4.pdf',img:'assets/library/math291-lab4.webp',tag:['لاب 4','Lab 4'],pg:12,sz:'0.2 MB',
      t:['اللاب 4: البرمجة في Maple (المصفوفات، if، for، while)','Lab 4: Programming in Maple (arrays, if, for, while)'],
@@ -1051,9 +1162,9 @@ pre.cd.dsc{white-space:pre-wrap;font-family:"Readex Pro",Tahoma,sans-serif;unico
     {f:'assets/library/math291-midterm-review.pdf',img:'assets/library/math291-midterm-review.webp',tag:['مراجعة','Review'],pg:13,sz:'0.7 MB',
      t:['مراجعة مادة الميد كاملة','Full midterm review'],
      d:['أسئلة اكتب الناتج، اكتشف الخطأ، أسئلة سنوات، برامج التتبع (for و while و if)، والفخاخ الذهبية للامتحان.','Write-the-result and find-the-error questions, past-exam questions, tracing programs (for, while, if) and the key exam traps.']},
-    {f:'assets/library/math291-quiz1-notes.pdf',img:'assets/library/math291-quiz1-notes.webp',tag:['ملخص Quiz 1','Quiz 1 notes'],pg:22,sz:'11 MB',
-     t:['ملخص Quiz 1 بخط اليد','Quiz 1 handwritten summary'],
-     d:['ملخص ملوّن بخط اليد للابات 1 إلى 4 مع الفورم والأمثلة وأسئلة السلايدات. الملف كبير، فالأفضل تفتحه على واي فاي.','A colour handwritten summary of Labs 1 to 4 with forms, examples and slide questions. The file is large, so open it on Wi-Fi.']}
+    {f:'assets/library/math291-handwritten-notes.pdf',img:'assets/library/math291-handwritten-notes.webp',tag:['بخط اليد','Handwritten'],pg:21,sz:'5.3 MB',
+     t:['الملاحظات بخط اليد (لاب 1 إلى 4)','Handwritten notes (Labs 1 to 4)'],
+     d:['شرح المحاضرات وحل أسئلة السلايدات بخط اليد مع الفورم والأمثلة. الملف حجمه 5 ميغا تقريباً.','Lecture notes with the slide questions solved by hand, with forms and examples. The file is about 5 MB.']}
   ];
 
   /* ===== CMDS: every Maple command of Math 291 =====
@@ -1149,7 +1260,7 @@ pre.cd.dsc{white-space:pre-wrap;font-family:"Readex Pro",Tahoma,sans-serif;unico
   C('polar plot',1,'','رسم قطبي قطبية polar coords theta',
     ['بيرسم اقتران بالإحداثيات القطبية r(θ).','Plots a function in polar coordinates r(θ).'],
     [['plot([r, theta, theta = a..b], coords = polar);','الصيغة المعتمدة بالمادة','The form used in the course']],
-    ['plot([cos(3*theta), theta, theta = 0..2*Pi], coords = polar);',['رسمة وردة بثلاث بتلات','A three-petal rose'],'A three-petal rose'],
+    ['plot([cos(3*theta), theta, theta = 0..2*Pi], coords = polar);',['رسمة وردة بثلاث بتلات','A three-petal rose'],'',''],
     [['plot([cos(3*theta), theta, theta = 0..2*Pi]);','plot([cos(3*theta), theta, theta = 0..2*Pi], coords = polar);','بدون coords = polar بتنرسم كرسم عادي مش قطبي','Without coords = polar it is drawn as an ordinary plot, not polar'],
      ['plot([cos(3*t), theta, theta = 0..2*Pi], coords = polar);','plot([cos(3*theta), theta, theta = 0..2*Pi], coords = polar);','استخدم نفس اسم المتغير بكل مكان','Use the same variable name everywhere']]),
   C('with(plots)',1,'plots','حزمة الرسم package plots load',
