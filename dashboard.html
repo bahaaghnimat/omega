@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="supabase-client.js"></script>
+  <script src="supabase-client.js?v=2"></script>
   <style>
     :root {
       --bg: #090910;
@@ -92,14 +92,7 @@
     .btn-success { background: rgba(34, 197, 94, 0.18); color: #4ade80; border-color: rgba(34, 197, 94, 0.4); }
     .btn-danger { background: rgba(239, 68, 68, 0.18); color: #f87171; border-color: rgba(239, 68, 68, 0.4); }
     .container { max-width: 1120px; margin: 0 auto; padding: 1.75rem 1.25rem; }
-    .section-title {
-      font-size: 1.35rem;
-      font-weight: 800;
-      margin: 0 0 1.2rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
+    .section-title { font-size: 1.35rem; font-weight: 800; margin: 0 0 1.2rem; }
     .admin-panel {
       background: var(--card);
       border: 1px solid var(--border);
@@ -231,7 +224,6 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      transition: 0.2s;
     }
     .lesson-item:hover, .lesson-item.active {
       background: rgba(139, 92, 246, 0.16);
@@ -250,6 +242,12 @@
       background: rgba(34, 197, 94, 0.15);
       color: #4ade80;
       border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+    .alert.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.4);
     }
   </style>
 </head>
@@ -366,18 +364,26 @@
     let userEnrollments = {};
 
     (async function init() {
-      const { data: { session } } = await omegaDB.auth.getSession();
+      const { data: { session }, error: sessionErr } = await omegaDB.auth.getSession();
+      if (sessionErr) {
+        showAlert('خطأ في الجلسة: ' + sessionErr.message, true);
+        return;
+      }
       if (!session) {
         window.location.href = 'auth.html';
         return;
       }
       currentUser = session.user;
 
-      const { data: profile } = await omegaDB
+      const { data: profile, error: profileErr } = await omegaDB
         .from('profiles')
         .select('*')
         .eq('id', currentUser.id)
-        .single();
+        .maybeSingle();
+
+      if (profileErr) {
+        showAlert('خطأ في الاتصال بقاعدة البيانات (Profiles): ' + profileErr.message, true);
+      }
 
       currentProfile = profile;
       document.getElementById('user-name').textContent = profile?.full_name || currentUser.email;
@@ -393,11 +399,19 @@
     })();
 
     async function loadData() {
-      const [{ data: courses }, { data: instructors }, { data: enrollments }] = await Promise.all([
+      const [
+        { data: courses, error: coursesErr },
+        { data: instructors },
+        { data: enrollments }
+      ] = await Promise.all([
         omegaDB.from('courses').select('*, instructors(id, name)').order('is_paid', { ascending: true }),
         omegaDB.from('instructors').select('*'),
         omegaDB.from('enrollments').select('*').eq('user_id', currentUser.id)
       ]);
+
+      if (coursesErr) {
+        showAlert('خطأ في تحميل المساقات: ' + coursesErr.message, true);
+      }
 
       allCourses = courses || [];
       allInstructors = instructors || [];
@@ -467,10 +481,7 @@
         course_id: courseId,
         status: 'pending'
       });
-      if (error) {
-        showAlert('حدث خطأ: ' + error.message);
-        return;
-      }
+      if (error) return showAlert('حدث خطأ: ' + error.message, true);
       showAlert(`تم إرسال طلب اشتراكك في مساق ${course?.title || ''}. تواصل مع الإدارة لتفعيل الحساب فوراً.`);
       await loadData();
     }
@@ -516,9 +527,7 @@
     function toEmbedUrl(url) {
       try {
         const u = new URL(url);
-        if (u.hostname.includes('youtu.be')) {
-          return `https://www.youtube.com/embed/${u.pathname.slice(1)}`;
-        }
+        if (u.hostname.includes('youtu.be')) return `https://www.youtube.com/embed/${u.pathname.slice(1)}`;
         if (u.hostname.includes('youtube.com')) {
           if (u.pathname.startsWith('/embed/')) return url;
           const v = u.searchParams.get('v');
@@ -577,7 +586,7 @@
         .update({ instructor_id, is_paid, price })
         .eq('id', courseId);
 
-      if (error) return showAlert('خطأ: ' + error.message);
+      if (error) return showAlert('خطأ: ' + error.message, true);
       showAlert('تم تحديث بيانات المساق بنجاح');
       await loadData();
     }
@@ -593,7 +602,7 @@
       };
 
       const { error } = await omegaDB.from('lessons').insert(payload);
-      if (error) return showAlert('خطأ في إضافة الدرس: ' + error.message);
+      if (error) return showAlert('خطأ في إضافة الدرس: ' + error.message, true);
 
       document.getElementById('lesson-title').value = '';
       document.getElementById('lesson-url').value = '';
@@ -629,16 +638,16 @@
 
     async function setEnrollmentStatus(id, status) {
       const { error } = await omegaDB.from('enrollments').update({ status }).eq('id', id);
-      if (error) return showAlert('خطأ: ' + error.message);
+      if (error) return showAlert('خطأ: ' + error.message, true);
       showAlert(status === 'active' ? 'تم تفعيل اشتراك الطالب بنجاح' : 'تم إيقاف الاشتراك');
       await loadAllEnrollments();
     }
 
-    function showAlert(text) {
+    function showAlert(text, isError = false) {
       const el = document.getElementById('global-alert');
       el.textContent = text;
-      el.classList.add('show');
-      setTimeout(() => el.classList.remove('show'), 4500);
+      el.className = isError ? 'alert error' : 'alert show';
+      if (!isError) setTimeout(() => { el.className = 'alert'; }, 4500);
     }
 
     async function logout() {
