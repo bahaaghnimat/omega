@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسجيل الدخول | منصة أوميقا التعليمية</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #1e293b;
+      --primary-hover: #0f172a;
+      --accent: #2563eb;
+      --border: #e2e8f0;
+      --error: #dc2626;
+      --success: #16a34a;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .auth-card {
+      background: var(--card);
+      width: 100%;
+      max-width: 420px;
+      padding: 2rem;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+    }
+    .brand {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      letter-spacing: -0.5px;
+    }
+    .brand p {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 0.6rem;
+      border-radius: 8px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+    .form-group { margin-bottom: 1rem; }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+    input {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus { border-color: var(--accent); }
+    .submit-btn {
+      width: 100%;
+      padding: 0.8rem;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: background 0.2s;
+    }
+    .submit-btn:hover { background: var(--primary-hover); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .msg {
+      margin-top: 1rem;
+      padding: 0.75rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      display: none;
+      text-align: center;
+    }
+    .msg.error { display: block; background: #fef2f2; color: var(--error); border: 1px solid #fecaca; }
+    .msg.success { display: block; background: #f0fdf4; color: var(--success); border: 1px solid #bbf7d0; }
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 1.25rem;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+    .back-link:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="auth-card">
+    <div class="brand">
+      <h1>Ω omega</h1>
+      <p>منصة الرياضيات الجامعية</p>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tab-login" onclick="switchMode('login')">تسجيل الدخول</button>
+      <button type="button" class="tab-btn" id="tab-signup" onclick="switchMode('signup')">حساب جديد</button>
+    </div>
+
+    <form id="auth-form" onsubmit="handleAuth(event)">
+      <div class="form-group" id="name-group" style="display: none;">
+        <label for="full_name">الاسم الكامل</label>
+        <input type="text" id="full_name" placeholder="مثال: أحمد محمد" />
+      </div>
+
+      <div class="form-group">
+        <label for="email">البريد الإلكتروني</label>
+        <input type="email" id="email" required placeholder="student@example.com" dir="ltr" />
+      </div>
+
+      <div class="form-group">
+        <label for="password">كلمة المرور</label>
+        <input type="password" id="password" required minlength="6" placeholder="6 أحرف على الأقل" dir="ltr" />
+      </div>
+
+      <button type="submit" class="submit-btn" id="submit-btn">دخول</button>
+      <div id="status-msg" class="msg"></div>
+    </form>
+
+    <a href="index.html" class="back-link">← العودة للصفحة الرئيسية</a>
+  </div>
+
+  <script>
+    let mode = 'login';
+
+    // توجيه تلقائي إذا كان المستخدم مسجل دخول مسبقاً
+    (async () => {
+      const { data: { session } } = await omegaDB.auth.getSession();
+      if (session) window.location.href = 'dashboard.html';
+    })();
+
+    function switchMode(newMode) {
+      mode = newMode;
+      document.getElementById('tab-login').classList.toggle('active', mode === 'login');
+      document.getElementById('tab-signup').classList.toggle('active', mode === 'signup');
+      document.getElementById('name-group').style.display = mode === 'signup' ? 'block' : 'none';
+      document.getElementById('full_name').required = (mode === 'signup');
+      document.getElementById('submit-btn').textContent = mode === 'login' ? 'دخول' : 'إنشاء الحساب';
+      const msg = document.getElementById('status-msg');
+      msg.className = 'msg';
+      msg.textContent = '';
+    }
+
+    async function handleAuth(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submit-btn');
+      const msg = document.getElementById('status-msg');
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const fullName = document.getElementById('full_name').value.trim();
+
+      btn.disabled = true;
+      msg.className = 'msg';
+
+      try {
+        if (mode === 'signup') {
+          const { data, error } = await omegaDB.auth.signUp({
+            email,
+            password,
+            options: { data: { full_name: fullName } }
+          });
+          if (error) throw error;
+          msg.textContent = 'تم إنشاء حسابك بنجاح! جاري تحويلك...';
+          msg.className = 'msg success';
+          setTimeout(() => { window.location.href = 'dashboard.html'; }, 1000);
+        } else {
+          const { data, error } = await omegaDB.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          window.location.href = 'dashboard.html';
+        }
+      } catch (err) {
+        msg.textContent = err.message === 'Invalid login credentials'
+          ? 'البريد الإلكتروني أو كلمة المرور غير صحيحة'
+          : err.message;
+        msg.className = 'msg error';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
