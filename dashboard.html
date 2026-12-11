@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحكم | منصة أوميقا التعليمية</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #1e293b;
+      --accent: #2563eb;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .logo { font-size: 1.35rem; font-weight: 800; text-decoration: none; color: var(--text); }
+    .user-bar { display: flex; align-items: center; gap: 0.75rem; font-size: 0.9rem; }
+    .badge {
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: #e0e7ff;
+      color: #1d4ed8;
+    }
+    .badge.admin { background: #fef3c7; color: #b45309; }
+    .btn {
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .btn:hover { background: #f1f5f9; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .container { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+    .section-title { font-size: 1.25rem; margin: 0 0 1rem; }
+    .admin-panel {
+      background: var(--card);
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .admin-tabs { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+    .admin-tab {
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .admin-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .grid-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 0.75rem; border-bottom: 1px solid var(--border); text-align: right; }
+    th { background: var(--bg); color: var(--muted); }
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+    .course-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .course-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+    .course-title { margin: 0; font-size: 1.1rem; }
+    .tag-free { background: #dcfce7; color: #15803d; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; }
+    .tag-paid { background: #fee2e2; color: #b91c1c; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; }
+    .tag-active { background: #dbeafe; color: #1d4ed8; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.75rem; font-weight: 700; }
+    .course-desc { color: var(--muted); font-size: 0.88rem; margin: 0.4rem 0; line-height: 1.5; }
+    .instructor-name { font-size: 0.82rem; color: var(--primary); font-weight: 600; }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 50;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+    .modal-content {
+      background: var(--card);
+      max-width: 800px;
+      margin: 2rem auto;
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: none;
+      border-radius: 10px;
+      background: #000;
+      margin-bottom: 1rem;
+    }
+    .lesson-item {
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .lesson-item:hover, .lesson-item.active { background: #eff6ff; border-color: var(--accent); }
+    .alert { padding: 0.75rem; border-radius: 8px; margin-bottom: 1rem; font-size: 0.88rem; display: none; }
+    .alert.show { display: block; background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Ω omega</a>
+    <div class="user-bar">
+      <span id="user-name">جاري التحميل...</span>
+      <span id="user-role" class="badge">طالب</span>
+      <button class="btn" onclick="logout()">تسجيل خروج</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="global-alert" class="alert"></div>
+
+    <section id="admin-section" class="admin-panel" style="display: none;">
+      <h2 class="section-title">لوحة إدارة المنصة (Admin)</h2>
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchAdminTab('enrollments', this)">طلبات الاشتراك</button>
+        <button class="admin-tab" onclick="switchAdminTab('lessons', this)">إضافة درس / فيديو</button>
+        <button class="admin-tab" onclick="switchAdminTab('courses', this)">ربط المدرسين والأسعار</button>
+      </div>
+
+      <div id="tab-enrollments">
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>الطالب</th>
+                <th>البريد الإلكتروني</th>
+                <th>المساق</th>
+                <th>الحالة</th>
+                <th>الإجراء</th>
+              </tr>
+            </thead>
+            <tbody id="enrollments-table">
+              <tr><td colspan="5">جاري تحميل الطلبات...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="tab-lessons" style="display: none;">
+        <form onsubmit="addLesson(event)">
+          <div class="grid-form">
+            <div>
+              <label>المساق</label>
+              <select id="lesson-course" required></select>
+            </div>
+            <div>
+              <label>عنوان الدرس</label>
+              <input type="text" id="lesson-title" placeholder="مثال: المحاضرة 1 - مقدمة في المجموعات" required />
+            </div>
+            <div>
+              <label>رابط الفيديو (YouTube)</label>
+              <input type="url" id="lesson-url" placeholder="https://youtu.be/..." required dir="ltr" />
+            </div>
+            <div>
+              <label>ترتيب الدرس</label>
+              <input type="number" id="lesson-order" value="1" min="1" required />
+            </div>
+          </div>
+          <label style="display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; cursor: pointer;">
+            <input type="checkbox" id="lesson-preview" style="width: auto;" />
+            متاح كمعاينة مجانية (حتى لو المساق مدفوع)
+          </label>
+          <br />
+          <button type="submit" class="btn btn-primary">حفظ ونشر الدرس</button>
+        </form>
+      </div>
+
+      <div id="tab-courses" style="display: none;">
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>المساق</th>
+                <th>المدرّس</th>
+                <th>النوع</th>
+                <th>السعر (دينار)</th>
+                <th>حفظ</th>
+              </tr>
+            </thead>
+            <tbody id="admin-courses-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">المساقات الدراسية</h2>
+      <div id="courses-grid" class="courses-grid">جاري تحميل المساقات...</div>
+    </section>
+  </div>
+
+  <div id="lessons-modal" class="modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-content">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h3 id="modal-course-title" style="margin: 0;"></h3>
+        <button class="btn" onclick="closeModal()">إغلاق ✕</button>
+      </div>
+      <div id="player-container"></div>
+      <div id="lessons-list"></div>
+    </div>
+  </div>
+
+  <script>
+    let currentUser = null;
+    let currentProfile = null;
+    let allCourses = [];
+    let allInstructors = [];
+    let userEnrollments = {};
+
+    (async function init() {
+      const { data: { session } } = await omegaDB.auth.getSession();
+      if (!session) {
+        window.location.href = 'auth.html';
+        return;
+      }
+      currentUser = session.user;
+
+      const { data: profile } = await omegaDB
+        .from('profiles')
+        .select('*')
+        .eq('id', currentUser.id)
+        .single();
+
+      currentProfile = profile;
+      document.getElementById('user-name').textContent = profile?.full_name || currentUser.email;
+
+      if (profile?.role === 'admin') {
+        const badge = document.getElementById('user-role');
+        badge.textContent = 'مدير المنصة (Admin)';
+        badge.classList.add('admin');
+        document.getElementById('admin-section').style.display = 'block';
+      }
+
+      await loadData();
+    })();
+
+    async function loadData() {
+      const [{ data: courses }, { data: instructors }, { data: enrollments }] = await Promise.all([
+        omegaDB.from('courses').select('*, instructors(id, name)').order('is_paid', { ascending: true }),
+        omegaDB.from('instructors').select('*'),
+        omegaDB.from('enrollments').select('*').eq('user_id', currentUser.id)
+      ]);
+
+      allCourses = courses || [];
+      allInstructors = instructors || [];
+      userEnrollments = {};
+      (enrollments || []).forEach(e => { userEnrollments[e.course_id] = e.status; });
+
+      renderCourses();
+
+      if (currentProfile?.role === 'admin') {
+        populateAdminForms();
+        await loadAllEnrollments();
+      }
+    }
+
+    function renderCourses() {
+      const grid = document.getElementById('courses-grid');
+      if (!allCourses.length) {
+        grid.innerHTML = '<p>لا توجد مساقات مضافة حالياً.</p>';
+        return;
+      }
+
+      grid.innerHTML = allCourses.map(c => {
+        const status = userEnrollments[c.id];
+        const isAdmin = currentProfile?.role === 'admin';
+        const canAccess = !c.is_paid || status === 'active' || isAdmin;
+
+        let badgeHtml = `<span class="tag-free">مجاني</span>`;
+        if (c.is_paid) {
+          badgeHtml = status === 'active'
+            ? `<span class="tag-active">مشترك ✓</span>`
+            : `<span class="tag-paid">${c.price} JOD</span>`;
+        }
+
+        let actionBtn = '';
+        if (canAccess) {
+          actionBtn = `<button class="btn btn-primary" style="width:100%" onclick="openCourse('${c.id}', '${c.title}')">دخول المساق والدروس</button>`;
+        } else if (status === 'pending') {
+          actionBtn = `<button class="btn" style="width:100%" disabled>بانتظار تفعيل الاشتراك...</button>`;
+        } else {
+          actionBtn = `
+            <div style="display:flex; gap:0.5rem;">
+              <button class="btn btn-accent" style="flex:1" onclick="requestEnroll('${c.id}', '${c.title}')">طلب اشتراك</button>
+              <button class="btn" onclick="openCourse('${c.id}', '${c.title}')">معاينة</button>
+            </div>`;
+        }
+
+        return `
+          <div class="course-card">
+            <div>
+              <div class="course-header">
+                <h3 class="course-title" dir="ltr">${c.title}</h3>
+                ${badgeHtml}
+              </div>
+              <p class="course-desc">${c.description || ''}</p>
+              <div class="instructor-name">المدرّس: ${c.instructors?.name || 'فريق أوميقا'}</div>
+            </div>
+            <div>${actionBtn}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function requestEnroll(courseId, title) {
+      const { error } = await omegaDB.from('enrollments').insert({
+        user_id: currentUser.id,
+        course_id: courseId,
+        status: 'pending'
+      });
+      if (error) {
+        showAlert('حدث خطأ: ' + error.message);
+        return;
+      }
+      showAlert(`تم إرسال طلب اشتراكك في مساق ${title}. تواصل مع الإدارة لتفعيل الحساب فوراً.`);
+      await loadData();
+    }
+
+    async function openCourse(courseId, title) {
+      document.getElementById('modal-course-title').textContent = title;
+      document.getElementById('lessons-modal').style.display = 'block';
+      document.getElementById('player-container').innerHTML = '';
+      document.getElementById('lessons-list').innerHTML = '<p>جاري تحميل الدروس...</p>';
+
+      const { data: lessons, error } = await omegaDB
+        .from('lessons')
+        .select('*')
+        .eq('course_id', courseId)
+        .order('order_index', { ascending: true });
+
+      if (error || !lessons || lessons.length === 0) {
+        document.getElementById('lessons-list').innerHTML = '<p style="color:var(--muted)">لا توجد دروس متاحة حالياً لهذا المساق (أو المساق يتطلب تفعيل الاشتراك).</p>';
+        return;
+      }
+
+      document.getElementById('lessons-list').innerHTML = lessons.map((l, idx) => `
+        <div class="lesson-item ${idx === 0 ? 'active' : ''}" onclick="playLesson('${l.video_url}', this)">
+          <span><strong>${l.order_index}.</strong> ${l.title}</span>
+          <span style="font-size:0.8rem; color:var(--accent);">تشغيل ◀</span>
+        </div>
+      `).join('');
+
+      playLesson(lessons[0].video_url, document.querySelector('.lesson-item'));
+    }
+
+    function playLesson(url, el) {
+      document.querySelectorAll('.lesson-item').forEach(i => i.classList.remove('active'));
+      if (el) el.classList.add('active');
+
+      const embedUrl = toEmbedUrl(url);
+      document.getElementById('player-container').innerHTML = embedUrl
+        ? `<iframe class="video-frame" src="${embedUrl}" allowfullscreen></iframe>`
+        : `<p><a href="${url}" target="_blank" class="btn btn-primary">فتح رابط الفيديو</a></p>`;
+    }
+
+    function toEmbedUrl(url) {
+      try {
+        const u = new URL(url);
+        if (u.hostname.includes('youtu.be')) {
+          return `https://www.youtube.com/embed/${u.pathname.slice(1)}`;
+        }
+        if (u.hostname.includes('youtube.com')) {
+          if (u.pathname.startsWith('/embed/')) return url;
+          const v = u.searchParams.get('v');
+          if (v) return `https://www.youtube.com/embed/${v}`;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function closeModal() {
+      document.getElementById('lessons-modal').style.display = 'none';
+      document.getElementById('player-container').innerHTML = '';
+    }
+
+    function switchAdminTab(tab, btn) {
+      document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-enrollments').style.display = tab === 'enrollments' ? 'block' : 'none';
+      document.getElementById('tab-lessons').style.display = tab === 'lessons' ? 'block' : 'none';
+      document.getElementById('tab-courses').style.display = tab === 'courses' ? 'block' : 'none';
+    }
+
+    function populateAdminForms() {
+      const courseSelect = document.getElementById('lesson-course');
+      courseSelect.innerHTML = allCourses.map(c => `<option value="${c.id}">${c.title}</option>`).join('');
+
+      const tbody = document.getElementById('admin-courses-table');
+      tbody.innerHTML = allCourses.map(c => `
+        <tr>
+          <td dir="ltr"><strong>${c.title}</strong></td>
+          <td>
+            <select id="inst-${c.id}">
+              <option value="">-- اختر مدرس --</option>
+              ${allInstructors.map(i => `<option value="${i.id}" ${c.instructor_id === i.id ? 'selected' : ''}>${i.name}</option>`).join('')}
+            </select>
+          </td>
+          <td>
+            <select id="paid-${c.id}">
+              <option value="false" ${!c.is_paid ? 'selected' : ''}>مجاني</option>
+              <option value="true" ${c.is_paid ? 'selected' : ''}>مدفوع</option>
+            </select>
+          </td>
+          <td><input type="number" id="price-${c.id}" value="${c.price}" step="0.5" style="width:85px" /></td>
+          <td><button class="btn btn-primary" onclick="updateCourse('${c.id}')">حفظ</button></td>
+        </tr>
+      `).join('');
+    }
+
+    async function updateCourse(courseId) {
+      const instructor_id = document.getElementById(`inst-${courseId}`).value || null;
+      const is_paid = document.getElementById(`paid-${courseId}`).value === 'true';
+      const price = parseFloat(document.getElementById(`price-${courseId}`).value) || 0;
+
+      const { error } = await omegaDB
+        .from('courses')
+        .update({ instructor_id, is_paid, price })
+        .eq('id', courseId);
+
+      if (error) return showAlert('خطأ: ' + error.message);
+      showAlert('تم تحديث بيانات المساق بنجاح');
+      await loadData();
+    }
+
+    async function addLesson(e) {
+      e.preventDefault();
+      const payload = {
+        course_id: document.getElementById('lesson-course').value,
+        title: document.getElementById('lesson-title').value.trim(),
+        video_url: document.getElementById('lesson-url').value.trim(),
+        order_index: parseInt(document.getElementById('lesson-order').value, 10) || 1,
+        is_free_preview: document.getElementById('lesson-preview').checked
+      };
+
+      const { error } = await omegaDB.from('lessons').insert(payload);
+      if (error) return showAlert('خطأ في إضافة الدرس: ' + error.message);
+
+      document.getElementById('lesson-title').value = '';
+      document.getElementById('lesson-url').value = '';
+      document.getElementById('lesson-order').value = payload.order_index + 1;
+      showAlert('تمت إضافة الدرس بنجاح!');
+    }
+
+    async function loadAllEnrollments() {
+      const { data, error } = await omegaDB
+        .from('enrollments')
+        .select('id, status, enrolled_at, profiles(full_name, email), courses(title)')
+        .order('enrolled_at', { ascending: false });
+
+      const tbody = document.getElementById('enrollments-table');
+      if (error || !data || data.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5">لا توجد طلبات اشتراك حالياً.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = data.map(row => `
+        <tr>
+          <td>${row.profiles?.full_name || '-'}</td>
+          <td dir="ltr">${row.profiles?.email || '-'}</td>
+          <td dir="ltr"><strong>${row.courses?.title || '-'}</strong></td>
+          <td>${row.status === 'active' ? 'مفعّل ✓' : row.status === 'pending' ? 'قيد الانتظار' : 'ملغي'}</td>
+          <td style="display:flex; gap:0.4rem;">
+            <button class="btn btn-success" onclick="setEnrollmentStatus('${row.id}', 'active')">تفعيل</button>
+            <button class="btn btn-danger" onclick="setEnrollmentStatus('${row.id}', 'revoked')">إيقاف</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function setEnrollmentStatus(id, status) {
+      const { error } = await omegaDB.from('enrollments').update({ status }).eq('id', id);
+      if (error) return showAlert('خطأ: ' + error.message);
+      showAlert(status === 'active' ? 'تم تفعيل اشتراك الطالب بنجاح' : 'تم إيقاف الاشتراك');
+      await loadAllEnrollments();
+    }
+
+    function showAlert(text) {
+      const el = document.getElementById('global-alert');
+      el.textContent = text;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 4500);
+    }
+
+    async function logout() {
+      await omegaDB.auth.signOut();
+      window.location.href = 'auth.html';
+    }
+  </script>
+</body>
+</html>
