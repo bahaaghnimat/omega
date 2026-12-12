@@ -765,14 +765,15 @@
           title_ar:'اختبار الميد التفاعلي',title_en:'Interactive Midterm Quiz',
           description_ar:'10 أسئلة عشوائية من مراجعة Maple. 20 ثانية لكل سؤال.',
           description_en:'10 random questions from the Maple review. 20 seconds each.',
-          badge:'MIDTERM QUIZ',question_time_seconds:20,question_count:10,order_index:1,is_published:true
+          badge:'MIDTERM QUIZ',duration_minutes:null,question_time_seconds:20,question_count:10,
+          config:{},order_index:1,is_published:true
         },
         {
           course_id:mathCourse.id,slug:'midterm-exam',kind:'exam',
           title_ar:'اختبار الميد: 50 دقيقة',title_en:'Midterm Exam: 50 minutes',
           description_ar:'محاكاة لاختبار الميد بنفس أسلوب أسئلة السنوات والسلايد ومراجعة الميد.',
           description_en:'A midterm simulation in the style of the past-year, slide and review questions.',
-          badge:'MIDTERM EXAM',duration_minutes:50,question_count:20,
+          badge:'MIDTERM EXAM',duration_minutes:50,question_time_seconds:null,question_count:20,
           config:{pts:{out:4,err:4,code:8},cnt:{out:8,err:7,code:5}},order_index:2,is_published:true
         }
       ];
@@ -923,7 +924,7 @@
     }).catch(function(err){
       CMS.migrating=false;
       log(L('✗ خطأ أثناء الترحيل: ','✗ Migration error: ')+(err&&err.message?err.message:String(err)),true);
-      return {ok:false,err:err};
+      return getMigrationStats().then(function(){return {ok:false,err:err}});
     });
   }
 
