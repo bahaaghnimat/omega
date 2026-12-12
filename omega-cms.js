@@ -95,6 +95,119 @@
     });
   }
 
+  function getSiteContent(){
+    return Object.keys(CMS.siteContent).map(function(k){return CMS.siteContent[k]});
+  }
+
+  /* Sync editable metadata & modular tools onto #course (Math 291) and #course2 (PreCalc / RA1) */
+  function syncCourseChrome(slug){
+    if(!window.OMEGA)return;
+    var dc=window.OMEGA.getDbCourse(slug);
+    if(!dc)return;
+    var n=normSlug(slug);
+    var feats=dc.features||{};
+    var rc=dc.reference_config||{};
+
+    if(n==='math291'){
+      var root=document.getElementById('course');
+      if(!root)return;
+      var h2=root.querySelector('.dh h2');
+      var descP=root.querySelector('.dh p');
+      var plA=root.querySelector('.dh a.btn');
+      if(h2&&dc.title)h2.textContent=dc.title;
+      var desc=en()?(dc.description_en||dc.description_ar||dc.description||''):(dc.description_ar||dc.description_en||dc.description||'');
+      if(descP&&desc){descP.setAttribute('data-ar',dc.description_ar||desc);descP.setAttribute('data-en',dc.description_en||desc);descP.textContent=desc}
+      if(plA){
+        if(dc.playlist_url){plA.href=dc.playlist_url;plA.style.display='inline-block'}
+        else{plA.style.display='none'}
+      }
+      var tRef=root.querySelector('.tools a.tool:not(.t2)');
+      var tLib=root.querySelector('.tools a.tool.t2');
+      var toolsBox=root.querySelector('.tools');
+      var qEx=root.querySelector('a.qb.ex');
+      var qQz=root.querySelector('a.qb:not(.ex)');
+      if(tRef){
+        tRef.hidden=(feats.reference===false);
+        var tb=tRef.querySelector('b'),ts=tRef.querySelector('.ts'),sm=tRef.querySelector('small');
+        if(sm&&rc.badge)sm.textContent=rc.badge;
+        if(tb&&(rc.card_ar||rc.card_en||rc.title_ar||rc.title_en))tb.textContent=en()?(rc.card_en||rc.title_en||rc.card_ar||rc.title_ar):(rc.card_ar||rc.title_ar||rc.card_en||rc.title_en);
+        if(ts&&(rc.sub_ar||rc.sub_en))ts.textContent=en()?(rc.sub_en||rc.sub_ar):(rc.sub_ar||rc.sub_en);
+      }
+      if(tLib)tLib.hidden=(feats.library===false);
+      if(toolsBox)toolsBox.hidden=(feats.reference===false&&feats.library===false);
+      if(qEx)qEx.hidden=(feats.exam===false);
+      if(qQz)qQz.hidden=(feats.quiz===false);
+    }else if(n==='precalc'||n==='realanalysis'){
+      var c2=document.getElementById('course2');
+      if(!c2)return;
+      var titleEl=document.getElementById('c2title');
+      var subEl=document.getElementById('c2sub');
+      var whoEl=document.getElementById('c2who');
+      var imgEl=document.getElementById('c2img');
+      if(titleEl&&dc.title)titleEl.textContent=dc.title;
+      var d2=en()?(dc.description_en||dc.description_ar||''):(dc.description_ar||dc.description_en||'');
+      if(subEl&&d2)subEl.textContent=d2;
+      if(whoEl&&dc.instructor_label)whoEl.textContent=dc.instructor_label;
+      if(imgEl&&dc.instructor_avatar)imgEl.src=dc.instructor_avatar;
+
+      // Dynamic modular tool cards for #course2 (shown when enabled in Courses Studio)
+      var slot=document.getElementById('c2Tools');
+      if(!slot){
+        slot=el('div',null);slot.id='c2Tools';
+        var pcbar=c2.querySelector('.pcbar');
+        if(pcbar)c2.insertBefore(slot,pcbar);
+      }
+      slot.textContent='';
+      var locked=!window.OMEGA.hasAccess(slug);
+      if(locked)return;
+      if(dc.playlist_url){
+        var pl2=el('a','btn',L('القائمة كاملة على يوتيوب','Full playlist on YouTube'));
+        pl2.href=dc.playlist_url;pl2.target='_blank';pl2.rel='noopener noreferrer';pl2.style.cssText='margin:0 0 14px;display:inline-block';
+        slot.appendChild(pl2);
+      }
+      if(feats.reference||feats.library){
+        var tools2=el('div','tools');
+        if(feats.reference){
+          var a1=el('a','tool');a1.href=toolHash(dc.slug,'commands');
+          var ti1=el('span','ti');ti1.setAttribute('aria-hidden','true');
+          ti1.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>';
+          a1.appendChild(ti1);
+          var dv1=el('div',null);
+          dv1.appendChild(el('small',null,rc.badge||'SMART FINDER'));
+          dv1.appendChild(el('b',null,en()?(rc.card_en||rc.title_en||'Smart finder'):(rc.card_ar||rc.title_ar||'الباحث الذكي')));
+          dv1.appendChild(el('span','ts',en()?(rc.sub_en||'Search formulas, theorems and common mistakes.'):(rc.sub_ar||'ابحث في النظريات والقوانين والأخطاء الشائعة.')));
+          a1.appendChild(dv1);tools2.appendChild(a1);
+        }
+        if(feats.library){
+          var a2=el('a','tool t2');a2.href=toolHash(dc.slug,'library');
+          var ti2=el('span','ti');ti2.setAttribute('aria-hidden','true');
+          ti2.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h5v15H4zM10 5h5v15h-5zM16 6l4 1-3 13-4-1"/></svg>';
+          a2.appendChild(ti2);
+          var dv2=el('div',null);
+          dv2.appendChild(el('small',null,'LIBRARY'));
+          dv2.appendChild(el('b',null,L('مكتبة المساق','Course library')));
+          dv2.appendChild(el('span','ts',L('ملفات PDF، ملخصات ومراجعات المساق.','PDF notes, summaries and reviews.')));
+          a2.appendChild(dv2);tools2.appendChild(a2);
+        }
+        slot.appendChild(tools2);
+      }
+      if(feats.exam){
+        var ex2=el('a','qb ex');ex2.href=toolHash(dc.slug,'exam');
+        var ed2=el('div',null);ed2.appendChild(el('small',null,'EXAM'));
+        ed2.appendChild(el('b',null,L('ابدأ اختبار المساق التفاعلي','Start the interactive course exam')));
+        ex2.appendChild(ed2);ex2.appendChild(el('span','go',L('ابدأ','Start')));
+        slot.appendChild(ex2);
+      }
+      if(feats.quiz){
+        var qz2=el('a','qb');qz2.href=toolHash(dc.slug,'quiz');
+        var qd2=el('div',null);qd2.appendChild(el('small',null,'QUICK QUIZ'));
+        qd2.appendChild(el('b',null,L('كويز سريع: أسئلة عشوائية، نقاط وسلاسل','Quick quiz: random questions, points and streaks')));
+        qz2.appendChild(qd2);qz2.appendChild(el('span','go',L('ابدأ','Start')));
+        slot.appendChild(qz2);
+      }
+    }
+  }
+
   /* ===== Course Bundle Loading & Caching ===== */
   function invalidate(slug){
     if(!slug){CMS.bundles={};return}
@@ -370,7 +483,10 @@
     var ytUrl=lesson.video_url||(lesson.video_ref?('https://youtu.be/'+lesson.video_ref):'#');
     var a=el('a','ls');a.href=ytUrl;a.target='_blank';a.rel='noopener noreferrer';
     a.appendChild(el('span','ln',idx!=null?String(idx+1).padStart(2,'0'):'▶'));
-    a.appendChild(el('span','lt',title));
+    var ltSpan=el('span','lt',title+(lesson.duration_minutes?' · '+lesson.duration_minutes+' '+L('د','min'):''));
+    var lDesc=en()?(lesson.description_en||lesson.description_ar||''):(lesson.description_ar||lesson.description_en||'');
+    if(lDesc){var sm=el('small','lsub',lDesc);ltSpan.appendChild(sm)}
+    a.appendChild(ltSpan);
     a.appendChild(el('span','pl',prov==='youtube'?'▶':'↗'));
     vRow.appendChild(a);
 
@@ -1017,6 +1133,8 @@
     extractYoutubeId:extractYoutubeId,
     loadSiteContent:loadSiteContent,
     applySiteContent:applySiteContent,
+    getSiteContent:getSiteContent,
+    syncCourseChrome:syncCourseChrome,
     loadCourseBundle:loadCourseBundle,
     invalidate:invalidate,
     getBundle:getBundle,
