@@ -354,6 +354,59 @@ a.cc3:hover{transform:translateY(-6px)}
 body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="course2"] main{display:none}
 #course2[hidden]{display:none}
 #course2{padding-top:30px;position:relative;z-index:1}
+
+/* SUPABASE: paid lock, badges & admin panel */
+.rbadge{display:inline-block;margin-inline-start:10px;padding:4px 12px;border-radius:999px;background:linear-gradient(110deg,var(--v),var(--m));color:#fff;font:800 11px "Unbounded",sans-serif;letter-spacing:.12em;vertical-align:middle}
+.okmsg{color:#2ee6a0;font-size:13px;min-height:20px;margin-top:8px;line-height:1.6}
+.pbadge{position:absolute;top:18px;inset-inline-end:18px;padding:4px 12px;border-radius:999px;background:rgba(5,4,13,.45);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);color:#fff;font:600 12px "Readex Pro",sans-serif}
+.st{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font:600 12px "Readex Pro",sans-serif;border:1px solid var(--line);background:var(--glass);width:fit-content}
+.st.act{border-color:#2ee6a0;color:#2ee6a0;background:rgba(46,230,160,.14)}
+.st.pnd{border-color:var(--y);color:var(--y);background:rgba(255,197,61,.14)}
+.st.rev{border-color:var(--m);color:var(--m);background:rgba(255,46,147,.14)}
+.st.free{border-color:var(--c);color:var(--c);background:rgba(0,229,255,.12)}
+#course.is-locked .tools,#course.is-locked .qb{display:none}
+.lockbox{max-width:780px;border-radius:28px;padding:30px 26px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.lockbox::before{content:"";position:absolute;inset:auto -15% -55% auto;width:260px;height:260px;border-radius:50%;background:linear-gradient(135deg,var(--v),var(--m));filter:blur(65px);opacity:.4;pointer-events:none}
+.lockbox h3{font-size:clamp(22px,3.6vw,30px);position:relative}
+.lockbox p{margin:0;color:var(--mute);max-width:56ch;position:relative}
+.lockbox .lacts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:relative;margin-top:4px}
+.adm{margin-top:44px;padding-top:34px;border-top:1px solid var(--line)}
+.admh{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.admh h3{font-size:clamp(22px,3.4vw,32px);margin:0 0 4px}
+.admh p{margin:0;color:var(--mute);font-size:15px}
+.stats.a4{grid-template-columns:repeat(4,1fr);margin-bottom:22px}
+.atabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.amsg{min-height:22px;font-size:14px;font-weight:600;color:var(--c);margin:0 0 14px}
+.amsg.err{color:var(--m)}
+.acard{border-radius:24px;padding:22px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);display:flex;flex-direction:column;gap:12px}
+.actop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.acard h4{margin:0;font:600 18px "Readex Pro",sans-serif}
+.aslg{font:600 12px ui-monospace,Menlo,Consolas,monospace;color:var(--mute);direction:ltr}
+.actrl{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.afld label{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
+.ainp,.asel{width:100%;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 14px "Readex Pro",sans-serif}
+.ainp:focus-visible,.asel:focus-visible{outline:2px solid var(--c)}
+.qenr{border-radius:24px;padding:20px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);margin-bottom:18px;display:grid;gap:12px}
+.qenr h4{margin:0;font:600 17px "Readex Pro",sans-serif}
+.qgrid{display:grid;grid-template-columns:1.2fr 1.4fr 1fr auto;gap:10px;align-items:end}
+.elist{display:grid;gap:10px}
+.erow{border-radius:20px;padding:16px 20px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.einfo{display:flex;flex-direction:column;gap:3px;min-width:200px}
+.einfo b{font-size:16px;font-weight:600}
+.einfo small{color:var(--mute);font-size:13px;direction:ltr;text-align:start}
+.einfo span.ecrs{color:var(--c);font-size:13px;font-weight:600}
+.eacts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ebtn{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:600 13px "Readex Pro",sans-serif;cursor:pointer}
+.ebtn:hover:not(:disabled){border-color:var(--c)}
+.ebtn.ok{border-color:#2ee6a0;color:#2ee6a0}
+.ebtn.no{border-color:var(--m);color:var(--m)}
+.ebtn:disabled{opacity:.45;cursor:default}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .st.act,:root:not([data-theme="dark"]) .ebtn.ok,:root:not([data-theme="dark"]) .okmsg{color:#0b8a5c;border-color:#0b8a5c}:root:not([data-theme="dark"]) .st.pnd{color:#9a6400;border-color:rgba(154,100,0,.45)}:root:not([data-theme="dark"]) .st.free,:root:not([data-theme="dark"]) .einfo span.ecrs,:root:not([data-theme="dark"]) .amsg{color:#0a7690}}
+:root[data-theme="light"] .st.act,:root[data-theme="light"] .ebtn.ok,:root[data-theme="light"] .okmsg{color:#0b8a5c;border-color:#0b8a5c}
+:root[data-theme="light"] .st.pnd{color:#9a6400;border-color:rgba(154,100,0,.45)}
+:root[data-theme="light"] .st.free,:root[data-theme="light"] .einfo span.ecrs,:root[data-theme="light"] .amsg{color:#0a7690}
+@media(max-width:860px){.stats.a4{grid-template-columns:1fr 1fr}.qgrid{grid-template-columns:1fr}}
+@media(max-width:540px){.actrl{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -466,6 +519,7 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
   <div class="stats"><div class="stat"><b id="sC">0</b><span id="sCl"></span></div><div class="stat"><b id="sL">0</b><span id="sLl"></span></div><div class="stat"><b id="sS">0</b><span id="sSl"></span></div></div>
   <h3 class="dh3" id="hMy"></h3><div class="cg" id="myC"></div>
   <h3 class="dh3" id="hEx"></h3><div class="cg" id="exC"></div>
+  <section id="adminSec" class="adm" hidden></section>
 </div>
 <div id="course" class="wrap" hidden>
   <a class="btn" href="#" data-en="Back">رجوع</a>
@@ -547,13 +601,34 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
   requestAnimationFrame(dr);
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-client.js"></script>
 <script>
 (function(){
-  var UK='omega_users_v2',SK='omega_session_v2',DB={users:{},session:null},mode='in';
-  function load(){try{var u=localStorage.getItem(UK);if(u)DB.users=JSON.parse(u)||{};DB.session=localStorage.getItem(SK)}catch(e){DB={users:{},session:null}}}
-  function save(){try{localStorage.setItem(UK,JSON.stringify(DB.users));if(DB.session)localStorage.setItem(SK,DB.session);else localStorage.removeItem(SK)}catch(e){}}
-  load();
-  function user(){return DB.session&&DB.users[DB.session]||null}
+  var sb=(typeof omegaDB!=='undefined'&&omegaDB)?omegaDB:null;
+  var ADMIN_EMAIL='beboredwan97@gmail.com';
+  var mode='in';
+  var STATE={
+    ready:false,
+    session:null,
+    user:null,
+    dbCourses:[],
+    courseBySlug:{},
+    courseById:{},
+    admin:{
+      loaded:false,
+      loading:false,
+      tab:'courses',
+      filter:'all',
+      search:'',
+      profiles:[],
+      enrollments:[],
+      msg:'',
+      msgErr:false,
+      delConfirm:null
+    }
+  };
+  var lastSyncedKey='';
   var $=function(i){return document.getElementById(i)};
   function en(){return document.documentElement.lang==='en'}
   function L(a,e){return en()?e:a}
@@ -630,40 +705,311 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
     realanalysis:{img:'assets/ali.webp',alt:'Ali Qananweh',badge:'REAL ANALYSIS',who:'Ali Qananweh',tags:['Real Analysis 1','Calculus 2','Number Theory','Set Theory'],more:['مساقات ثانية لعلي قريباً: Calculus 2 (مع عبد الرحمن) وNumber Theory وSet Theory.','More courses by Ali are coming soon: Calculus 2 (with Abdulrahman), Number Theory and Set Theory.']}
   };
   var COURSE=COURSES[0];
-  function b64(buf){var s='',a=new Uint8Array(buf);for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s)}
-  function newSalt(){var a=new Uint8Array(12);if(window.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);else for(var i=0;i<12;i++)a[i]=Math.floor(Math.random()*256);return b64(a)}
-  function hashPw(pw,salt){
-    if(window.crypto&&crypto.subtle&&crypto.subtle.importKey&&window.TextEncoder){
-      var enc=new TextEncoder();
-      return crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']).then(function(k){
-        return crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:100000,hash:'SHA-256'},k,256)}).then(b64);
-    }
-    var h=5381,s=salt+pw;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return Promise.resolve('x'+h);
+
+  function user(){return STATE.user}
+  function isAdmin(){var u=user();return !!(u&&u.role==='admin')}
+  function normSlug(s){
+    var k=String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+    if(k==='math291'||k==='maple'||k==='math291maple')return 'math291';
+    if(k==='precalc'||k==='precalculus')return 'precalc';
+    if(k==='realanalysis'||k==='realanalysis1'||k==='real1')return 'realanalysis';
+    return k;
   }
-  var auth={
-    signUp:function(d){
-      if(DB.users[d.email])return Promise.resolve({ok:false,err:'exists'});
-      var salt=newSalt();
-      return hashPw(d.pw,salt).then(function(h){
-        DB.users[d.email]={name:d.name,email:d.email,uni:d.uni,salt:salt,hash:h,enr:{},w:{},streak:0,last:'',exam:{best:0,n:0}};
-        DB.session=d.email;save();return {ok:true};
-      });
-    },
-    signIn:function(d){
-      var u=DB.users[d.email];if(!u)return Promise.resolve({ok:false,err:'nouser'});
-      return hashPw(d.pw,u.salt).then(function(h){if(h!==u.hash)return {ok:false,err:'badpw'};DB.session=d.email;save();return {ok:true}});
-    },
-    signOut:function(){DB.session=null;save()}
-  };
+  function getDbCourse(cid){return STATE.courseBySlug[normSlug(cid)]||null}
+  function isCoursePaid(cid){var dc=getDbCourse(cid);return !!(dc&&dc.is_paid)}
+  function getEnrollmentStatus(cid){
+    var u=user();if(!u)return null;
+    return u.enrStatus[normSlug(cid)]||null;
+  }
+  function hasAccess(cid){
+    if(!isCoursePaid(cid))return true;
+    var u=user();
+    if(!u)return false;
+    if(u.role==='admin')return true;
+    return u.enrStatus[normSlug(cid)]==='active';
+  }
+  function formatPrice(p){
+    var n=Number(p);
+    if(!n||isNaN(n))return L('مدفوع','Paid');
+    return n+' '+L('د.أ','JOD');
+  }
   function day(off){return new Date(Date.now()-(off||0)*864e5).toISOString().slice(0,10)}
   function touch(u){var t=day(0);if(u.last!==t){u.streak=(u.last===day(1))?(u.streak||0)+1:1;u.last=t}}
   function watched(u,c){return (c||COURSE).v.filter(function(v){return u.w[v]}).length}
-  window.OMEGA={user:user,open:function(m){open(m||'in')},saveExam:function(score){var u=user();if(!u)return false;u.exam.best=Math.max(u.exam.best||0,score);u.exam.n=(u.exam.n||0)+1;u.enr[COURSE.id]=true;touch(u);save();return true}};
+  function notifyState(){try{window.dispatchEvent(new Event('omega:state'))}catch(e){}}
+
+  function updateHomeBadges(){
+    COURSES.forEach(function(c){
+      var card=document.querySelector('#courses a.cc3[href="'+c.r+'"]');
+      if(!card)return;
+      var old=card.querySelector('.pbadge');
+      var dc=getDbCourse(c.id);
+      if(dc&&dc.is_paid){
+        if(!old){old=el('span','pbadge','');card.appendChild(old)}
+        old.textContent=Number(dc.price)>0?(L('مدفوع · ','Paid · ')+formatPrice(dc.price)):L('مدفوع','Paid');
+      }else if(old){
+        old.parentNode.removeChild(old);
+      }
+    });
+  }
+
+  function loadCourses(){
+    if(!sb)return Promise.resolve();
+    return sb.from('courses').select('id,slug,title,description,instructor_id,is_paid,price').order('title').then(function(res){
+      if(res.error){console.warn('Omega courses load:',res.error.message);return}
+      var rows=res.data||[];
+      STATE.dbCourses=rows;
+      STATE.courseBySlug={};STATE.courseById={};
+      rows.forEach(function(r){
+        STATE.courseById[r.id]=r;
+        var k=normSlug(r.slug||r.title);
+        if(k)STATE.courseBySlug[k]=r;
+      });
+      updateHomeBadges();
+    }).catch(function(e){console.warn('Omega courses error:',e)});
+  }
+
+  function persistProgress(u){
+    if(!sb||!u)return Promise.resolve(false);
+    var vids=Object.keys(u.w).filter(function(k){return !!u.w[k]});
+    return sb.from('student_progress').upsert({
+      user_id:u.id,
+      watched_videos:vids,
+      streak:u.streak||0,
+      last_active_date:u.last||null,
+      exam_best_score:Number(u.exam.best)||0,
+      quiz_best_score:Number(u.quizBest)||0,
+      updated_at:new Date().toISOString()
+    },{onConflict:'user_id'}).then(function(res){
+      if(res.error){console.warn('Omega progress save:',res.error.message);return false}
+      return true;
+    }).catch(function(){return false});
+  }
+
+  function loadUserEnrollments(u){
+    if(!sb||!u)return Promise.resolve();
+    return sb.from('enrollments').select('id,user_id,course_id,status').eq('user_id',u.id).then(function(res){
+      if(res.error){console.warn('Omega enrollments load:',res.error.message);return}
+      u.enr={};u.enrStatus={};
+      (res.data||[]).forEach(function(r){
+        var dc=STATE.courseById[r.course_id];
+        if(!dc)return;
+        var slug=normSlug(dc.slug||dc.title);
+        if(!slug)return;
+        u.enrStatus[slug]=r.status;
+        if(r.status==='active'||r.status==='pending')u.enr[slug]=true;
+      });
+      // Also reflect free courses where student already watched videos
+      COURSES.forEach(function(c){
+        if(!isCoursePaid(c.id)&&watched(u,c)>0)u.enr[c.id]=true;
+      });
+    });
+  }
+
+  function syncUser(session){
+    STATE.session=session||null;
+    if(!session||!session.user){
+      STATE.user=null;
+      STATE.admin.loaded=false;
+      STATE.admin.profiles=[];
+      STATE.admin.enrollments=[];
+      lastSyncedKey='';
+      STATE.ready=true;
+      view();notifyState();
+      return Promise.resolve(null);
+    }
+    var su=session.user;
+    var email=(su.email||'').toLowerCase();
+    var meta=su.user_metadata||{};
+    var baseUser={
+      id:su.id,
+      email:email,
+      name:meta.full_name||email.split('@')[0]||'Student',
+      uni:meta.university||'',
+      role:(email===ADMIN_EMAIL)?'admin':'student',
+      enr:{},
+      enrStatus:{},
+      w:{},
+      streak:0,
+      last:'',
+      exam:{best:0,n:0},
+      quizBest:0
+    };
+    return loadCourses().then(function(){
+      return Promise.all([
+        sb.from('profiles').select('id,full_name,email,role').eq('id',su.id).maybeSingle(),
+        sb.from('student_progress').select('watched_videos,streak,last_active_date,exam_best_score,quiz_best_score').eq('user_id',su.id).maybeSingle()
+      ]);
+    }).then(function(results){
+      var pRes=results[0],prRes=results[1];
+      if(pRes&&!pRes.error&&pRes.data){
+        if(pRes.data.full_name)baseUser.name=pRes.data.full_name;
+        if(pRes.data.email)baseUser.email=pRes.data.email;
+        if(pRes.data.role)baseUser.role=pRes.data.role;
+      }
+      if(prRes&&!prRes.error&&prRes.data){
+        var arr=Array.isArray(prRes.data.watched_videos)?prRes.data.watched_videos:[];
+        arr.forEach(function(v){if(v)baseUser.w[v]=true});
+        baseUser.streak=Number(prRes.data.streak)||0;
+        baseUser.last=prRes.data.last_active_date||'';
+        baseUser.exam.best=Number(prRes.data.exam_best_score)||0;
+        baseUser.quizBest=Number(prRes.data.quiz_best_score)||0;
+      }
+      STATE.user=baseUser;
+      return loadUserEnrollments(baseUser);
+    }).then(function(){
+      STATE.ready=true;
+      view();notifyState();
+      return STATE.user;
+    }).catch(function(e){
+      console.warn('Omega syncUser error:',e);
+      STATE.user=baseUser;
+      STATE.ready=true;
+      view();notifyState();
+      return STATE.user;
+    });
+  }
+
+  function mapAuthError(err){
+    var m=String(err&&err.message||err||'').toLowerCase();
+    if(m.indexOf('already registered')>=0||m.indexOf('already exists')>=0)return L('هالبريد مسجل من قبل. سجّل دخول.','This email is already registered. Sign in.');
+    if(m.indexOf('invalid login')>=0||m.indexOf('invalid credentials')>=0)return L('البريد الإلكتروني أو كلمة المرور غير صحيحة.','Invalid email or password.');
+    if(m.indexOf('email not confirmed')>=0)return L('يرجى تأكيد بريدك الإلكتروني من الرابط المرسل لك ثم تسجيل الدخول.','Please confirm your email via the link we sent, then sign in.');
+    if(m.indexOf('rate limit')>=0||m.indexOf('too many')>=0)return L('محاولات كثيرة. انتظر لحظة وجرّب مرة ثانية.','Too many attempts. Please wait a moment and try again.');
+    if(m.indexOf('password')>=0)return L('كلمة المرور لازم 6 أحرف على الأقل.','Password must be at least 6 characters.');
+    return err&&err.message?err.message:L('صار خطأ بالاتصال. جرّب مرة ثانية.','Connection error. Please try again.');
+  }
+
+  var auth={
+    signUp:function(d){
+      if(!sb)return Promise.resolve({ok:false,msg:L('تعذر الاتصال بخادم Omega.','Could not connect to Omega server.')});
+      return sb.auth.signUp({
+        email:d.email,
+        password:d.pw,
+        options:{
+          data:{full_name:d.name,university:d.uni},
+          emailRedirectTo:'https://omegaedu.tech/'
+        }
+      }).then(function(res){
+        if(res.error)return {ok:false,msg:mapAuthError(res.error)};
+        if(res.data&&res.data.user&&res.data.user.identities&&res.data.user.identities.length===0){
+          return {ok:false,msg:L('هالبريد مسجل من قبل. سجّل دخول.','This email is already registered. Sign in.')};
+        }
+        if(res.data&&res.data.session){
+          return syncUser(res.data.session).then(function(){return {ok:true}});
+        }
+        return {ok:true,confirmEmail:true};
+      });
+    },
+    signIn:function(d){
+      if(!sb)return Promise.resolve({ok:false,msg:L('تعذر الاتصال بخادم Omega.','Could not connect to Omega server.')});
+      return sb.auth.signInWithPassword({email:d.email,password:d.pw}).then(function(res){
+        if(res.error)return {ok:false,msg:mapAuthError(res.error)};
+        return syncUser(res.data.session).then(function(){return {ok:true}});
+      });
+    },
+    signOut:function(){
+      if(!sb)return Promise.resolve();
+      return sb.auth.signOut().then(function(){return syncUser(null)});
+    }
+  };
+
+  function enrollInCourse(cid){
+    var u=user();
+    if(!u){open('in');return Promise.resolve({ok:false})}
+    var slug=normSlug(cid),dc=getDbCourse(slug);
+    var paid=!!(dc&&dc.is_paid);
+    if(!sb||!dc){
+      u.enr[slug]=true;
+      if(!$('dash').hidden)render();
+      return Promise.resolve({ok:true,status:'active'});
+    }
+    var desiredStatus=(paid&&u.role!=='admin')?'pending':'active';
+    return sb.from('enrollments').insert({
+      user_id:u.id,
+      course_id:dc.id,
+      status:desiredStatus
+    }).then(function(res){
+      if(res.error){
+        var msg=String(res.error.message||'').toLowerCase();
+        // If already requested/enrolled (unique violation), just reload enrollments
+        if(res.error.code==='23505'||msg.indexOf('duplicate')>=0){
+          return loadUserEnrollments(u).then(function(){return {ok:true,status:u.enrStatus[slug]||desiredStatus}});
+        }
+        // Fallback for free courses if SQL policy only allows 'pending'
+        if(!paid&&desiredStatus==='active'){
+          u.enr[slug]=true;
+          return {ok:true,status:'active'};
+        }
+        return {ok:false,msg:res.error.message};
+      }
+      u.enrStatus[slug]=desiredStatus;
+      u.enr[slug]=true;
+      return {ok:true,status:desiredStatus};
+    }).then(function(r){
+      if(!$('dash').hidden)render();
+      if(!$('course').hidden)renderCourse();
+      if(!$('course2').hidden)renderCourse2();
+      notifyState();
+      return r;
+    });
+  }
+
+  window.OMEGA={
+    user:user,
+    isAdmin:isAdmin,
+    hasAccess:hasAccess,
+    isCoursePaid:isCoursePaid,
+    getDbCourse:getDbCourse,
+    quizBest:function(){var u=user();return u?(Number(u.quizBest)||0):0},
+    open:function(m){open(m||'in')},
+    saveExam:function(scoreVal,totalQ,durSec){
+      var u=user();if(!u)return Promise.resolve(false);
+      var num=Number(scoreVal)||0;
+      u.exam.best=Math.max(Number(u.exam.best)||0,num);
+      u.exam.n=(u.exam.n||0)+1;
+      if(!isCoursePaid(COURSE.id))u.enr[COURSE.id]=true;
+      touch(u);
+      var p1=persistProgress(u);
+      var p2=sb?sb.from('exam_attempts').insert({
+        user_id:u.id,
+        course_slug:COURSE.id,
+        exam_type:'midterm',
+        score:num,
+        total_questions:Number(totalQ)||20,
+        duration_seconds:durSec!=null?Math.round(durSec):null
+      }).then(function(res){return !res.error}).catch(function(){return false}):Promise.resolve(false);
+      return Promise.all([p1,p2]).then(function(arr){return !!(arr[0]||arr[1])});
+    },
+    saveQuiz:function(scoreVal,totalQ){
+      var u=user();if(!u)return Promise.resolve(false);
+      var num=Number(scoreVal)||0;
+      u.quizBest=Math.max(Number(u.quizBest)||0,num);
+      if(!isCoursePaid(COURSE.id))u.enr[COURSE.id]=true;
+      touch(u);
+      var p1=persistProgress(u);
+      var p2=sb?sb.from('exam_attempts').insert({
+        user_id:u.id,
+        course_slug:COURSE.id,
+        exam_type:'quiz',
+        score:num,
+        total_questions:Number(totalQ)||10,
+        duration_seconds:null
+      }).then(function(res){return !res.error}).catch(function(){return false}):Promise.resolve(false);
+      return Promise.all([p1,p2]).then(function(arr){return !!(arr[0]||arr[1])});
+    }
+  };
+
   function toggleWatch(id,cid){
     var u=user();if(!u){open('in');return}
-    if(u.w[id])delete u.w[id];else{u.w[id]=true;u.enr[cid||COURSE.id]=true;touch(u)}
-    save();if(!$('course').hidden)renderCourse();if(!$('course2').hidden)renderCourse2();
+    var targetCid=cid||COURSE.id;
+    if(!hasAccess(targetCid))return;
+    if(u.w[id])delete u.w[id];else{u.w[id]=true;if(!isCoursePaid(targetCid))u.enr[targetCid]=true;touch(u)}
+    if(!$('course').hidden)renderCourse();
+    if(!$('course2').hidden)renderCourse2();
+    persistProgress(u);
   }
+
   function texts(){
     var u=user();
     $('authBtn').textContent=u?L('لوحتي','Dashboard'):L('دخول','Sign in');
@@ -671,12 +1017,13 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
     $('lN').textContent=L('الاسم الكامل','Full name');$('lE').textContent=L('البريد الإلكتروني','Email');
     $('lU').textContent=L('الجامعة','University');$('lP').textContent=L('كلمة المرور','Password')+(mode==='up'?L(' (6 أحرف على الأقل)',' (at least 6 characters)'):'');
     $('aS').textContent=mode==='up'?L('إنشاء الحساب','Create account'):L('دخول','Sign in');
-    $('aNote').textContent=L('نسخة مبدئية: الحساب وتقدمك بيتخزنوا على هالجهاز فقط (وكلمة المرور مشفّرة)، وما بيظهروا على جهاز ثاني.','Preview version: your account and progress are stored on this device only (password hashed) and will not appear on another device.');
+    $('aNote').textContent=L('حسابك وتقدمك ونتائج اختباراتك بتتخزن بأمان على خوادم Omega وتقدر تتابعها من أي جهاز.','Your account, progress and exam results are securely synced with Omega and available on any device.');
     $('dOut').textContent=L('تسجيل خروج','Sign out');
   }
   function setMode(m){
     mode=m;$('tIn').setAttribute('aria-selected',m==='in');$('tUp').setAttribute('aria-selected',m==='up');
-    $('fName').hidden=$('fUni').hidden=m!=='up';$('aE').textContent='';
+    $('fName').hidden=$('fUni').hidden=m!=='up';
+    var err=$('aE');err.className='err';err.textContent='';
     $('iP').setAttribute('autocomplete',m==='up'?'new-password':'current-password');texts();
   }
   function open(m){setMode(m);var d=$('dlg');if(!d.open)d.showModal();$('iE').focus()}
@@ -684,16 +1031,83 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
   function view(){
     var h=location.hash,u=user();
     if(h==='#commands'){location.hash='#math291-commands';return}
-    if(h==='#dashboard'&&!u){location.hash='';open('in');return}
+    if(h==='#dashboard'&&!u){
+      if(!STATE.ready)return;
+      location.hash='';open('in');return;
+    }
     var dash=h==='#dashboard'&&!!u,crs=h==='#math291',pc=h==='#precalc'||h==='#realanalysis',qz=h==='#quiz',ex=h==='#exam',cmd=h==='#math291-commands',lib=h==='#math291-library';
     document.body.dataset.view=dash?'dash':crs?'course':pc?'course2':qz?'quiz':ex?'exam':cmd?'cmds':lib?'lib':'home';
     $('dash').hidden=!dash;$('course').hidden=!crs;$('course2').hidden=!pc;$('quizv').hidden=!qz;$('examv').hidden=!ex;$('cmdv').hidden=!cmd;$('libv').hidden=!lib;
     texts();
-    if(dash)render();else if(crs)renderCourse();else if(pc)renderCourse2();
+    if(dash){
+      render();
+      if(isAdmin()&&!STATE.admin.loaded&&!STATE.admin.loading)loadAdminData();
+    }else if(crs)renderCourse();else if(pc)renderCourse2();
     if(dash||crs||pc||qz||ex||cmd||lib)window.scrollTo(0,0);
   }
+
+  function buildLockBox(cid,courseName){
+    var u=user(),dc=getDbCourse(cid),st=getEnrollmentStatus(cid);
+    var box=el('div','lockbox');
+    box.appendChild(el('span','qbadge',L('مساق مدفوع','PAID COURSE')+(dc&&Number(dc.price)>0?' · '+formatPrice(dc.price):'')));
+    box.appendChild(el('h3',null,L('محتوى '+courseName+' مقفل حالياً',courseName+' content is currently locked')));
+    if(!u){
+      box.appendChild(el('p',null,L('هذا المساق مدفوع. سجّل دخول أو أنشئ حساباً لطلب تفعيل اشتراكك وفتح جميع الدروس والاختبارات.','This is a paid course. Sign in or create an account to request enrollment and unlock all lessons.')));
+      var acts=el('div','lacts');
+      var b1=el('button','btn p',L('تسجيل دخول','Sign in'));b1.type='button';b1.addEventListener('click',function(){open('in')});acts.appendChild(b1);
+      var b2=el('button','btn',L('إنشاء حساب','Create account'));b2.type='button';b2.addEventListener('click',function(){open('up')});acts.appendChild(b2);
+      box.appendChild(acts);
+    }else if(st==='pending'){
+      box.appendChild(el('span','st pnd',L('⏳ طلبك قيد المراجعة · بانتظار تفعيل الإدارة','⏳ Pending admin approval')));
+      box.appendChild(el('p',null,L('تم استلام طلب اشتراكك في '+courseName+'. بمجرد تفعيله من إدارة Omega سيفتح المحتوى مباشرة.','Your enrollment request for '+courseName+' has been received. Content will unlock as soon as an admin activates it.')));
+      var acts2=el('div','lacts');
+      var ref=el('button','btn',L('تحقق من حالة التفعيل','Check status'));ref.type='button';
+      ref.addEventListener('click',function(){
+        ref.disabled=true;
+        loadCourses().then(function(){return loadUserEnrollments(u)}).then(function(){
+          ref.disabled=false;
+          if(!$('course').hidden)renderCourse();
+          if(!$('course2').hidden)renderCourse2();
+          notifyState();
+        });
+      });
+      acts2.appendChild(ref);
+      var db=el('a','btn p',L('لوحتي','My dashboard'));db.href='#dashboard';acts2.appendChild(db);
+      box.appendChild(acts2);
+    }else if(st==='revoked'){
+      box.appendChild(el('span','st rev',L('تم إيقاف الاشتراك','Enrollment revoked')));
+      box.appendChild(el('p',null,L('تم إلغاء تفعيل اشتراكك في هذا المساق. يرجى التواصل مع إدارة منصة Omega لإعادة التفعيل.','Your enrollment for this course was revoked. Please contact Omega administration to reactivate access.')));
+    }else{
+      box.appendChild(el('p',null,L('أرسل طلب اشتراك الآن، وبعد موافقة إدارة المنصة ستتمكن من مشاهدة جميع الدروس والاختبارات والتدريبات.','Submit an enrollment request now. Once approved by the admin, all lessons and practice tools will unlock.')));
+      var acts3=el('div','lacts');
+      var req=el('button','btn p',L('اطلب تفعيل الاشتراك','Request enrollment'));req.type='button';
+      var rmsg=el('span','amsg','');
+      req.addEventListener('click',function(){
+        req.disabled=true;req.textContent=L('جاري الإرسال...','Sending...');
+        enrollInCourse(cid).then(function(r){
+          if(!r.ok){req.disabled=false;req.textContent=L('اطلب تفعيل الاشتراك','Request enrollment');rmsg.className='amsg err';rmsg.textContent=r.msg||L('تعذر إرسال الطلب.','Could not send request.')}
+        });
+      });
+      acts3.appendChild(req);box.appendChild(acts3);box.appendChild(rmsg);
+    }
+    return box;
+  }
+
   function renderCourse(){
     var u=user(),box=$('lessons');box.textContent='';
+    var locked=!hasAccess('math291');
+    $('course').classList.toggle('is-locked',locked);
+    if(locked){
+      box.appendChild(buildLockBox('math291','Math 291'));
+      $('noLs').hidden=true;
+      return;
+    }
+    if(isAdmin()&&isCoursePaid('math291')){
+      var an=el('div','hint');
+      an.appendChild(el('span',null,L('معاينة الأدمن: هذا المساق مضبوط حالياً كـ "مدفوع" للطلاب غير المشتركين.','Admin preview: this course is currently set to Paid for non-enrolled students.')));
+      var ab=el('a','btn',L('إدارة المساقات','Manage courses'));ab.href='#dashboard';an.appendChild(ab);
+      box.appendChild(an);
+    }
     if(!u){
       var hint=el('div','hint');hint.appendChild(el('span',null,L('سجّل دخول لتتابع تقدمك بالمساق وتحفظ نتائج الاختبار.','Sign in to track your progress and save your exam results.')));
       var hb=el('button','btn p',L('دخول','Sign in'));hb.type='button';hb.addEventListener('click',function(){open('in')});hint.appendChild(hb);box.appendChild(hint);
@@ -735,6 +1149,16 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
     var tg=$('c2tags');tg.textContent='';m.tags.forEach(function(t){tg.appendChild(el('span',null,t))});
     var w=u?watched(u,c):0;
     $('pcProg').style.width=Math.round(w/c.v.length*100)+'%';$('pcProgT').textContent=w+' / '+c.v.length+' '+L('فيديوهات','videos');
+    if(!hasAccess(c.id)){
+      box.appendChild(buildLockBox(c.id,c.t));
+      return;
+    }
+    if(isAdmin()&&isCoursePaid(c.id)){
+      var an=el('div','hint');
+      an.appendChild(el('span',null,L('معاينة الأدمن: هذا المساق مضبوط حالياً كـ "مدفوع" للطلاب غير المشتركين.','Admin preview: this course is currently set to Paid for non-enrolled students.')));
+      var ab=el('a','btn',L('إدارة المساقات','Manage courses'));ab.href='#dashboard';an.appendChild(ab);
+      box.appendChild(an);
+    }
     if(!u){
       var hint=el('div','hint');hint.appendChild(el('span',null,L('سجّل دخول لتتابع تقدمك بالمساق.','Sign in to track your progress in this course.')));
       var hb=el('button','btn p',L('دخول','Sign in'));hb.type='button';hb.addEventListener('click',function(){open('in')});hint.appendChild(hb);box.appendChild(hint);
@@ -748,27 +1172,367 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
       box.appendChild(row);
     });
   }
+
+  /* ===== ADMIN PANEL (rendered inside #dash only for role === 'admin') ===== */
+  function setAdminMsg(txt,isErr){
+    STATE.admin.msg=txt||'';
+    STATE.admin.msgErr=!!isErr;
+    var n=document.getElementById('admMsg');
+    if(n){n.textContent=STATE.admin.msg;n.className='amsg'+(STATE.admin.msgErr?' err':'')}
+  }
+
+  function loadAdminData(){
+    if(!sb||!isAdmin())return Promise.resolve();
+    STATE.admin.loading=true;
+    renderAdmin();
+    return Promise.all([
+      loadCourses(),
+      sb.from('profiles').select('id,full_name,email,role,created_at').order('created_at',{ascending:false}),
+      sb.from('enrollments').select('id,user_id,course_id,status').order('id',{ascending:false})
+    ]).then(function(res){
+      var pRes=res[1],eRes=res[2];
+      if(pRes&&!pRes.error)STATE.admin.profiles=pRes.data||[];
+      else if(pRes&&pRes.error)setAdminMsg(pRes.error.message,true);
+      if(eRes&&!eRes.error)STATE.admin.enrollments=eRes.data||[];
+      else if(eRes&&eRes.error)setAdminMsg(eRes.error.message,true);
+      STATE.admin.loaded=true;
+      STATE.admin.loading=false;
+      if(!$('dash').hidden)render();
+    }).catch(function(e){
+      STATE.admin.loading=false;
+      setAdminMsg(String(e&&e.message||e),true);
+      renderAdmin();
+    });
+  }
+
+  function syncDefaultCourses(){
+    if(!sb||!isAdmin())return;
+    var defaults=[
+      {slug:'math291',title:'Math 291',description:'Mathematical Software Packages (Maple)',is_paid:false,price:0},
+      {slug:'precalc',title:'Pre Calculus',description:'Pre Calculus — 21 video lessons',is_paid:false,price:0},
+      {slug:'realanalysis',title:'Real Analysis 1',description:'Real Analysis 1 — 37 video lessons',is_paid:false,price:0}
+    ];
+    var missing=defaults.filter(function(d){return !getDbCourse(d.slug)});
+    if(!missing.length){setAdminMsg(L('جميع المساقات الأساسية موجودة مسبقاً.','All core courses are already synced.'),false);return}
+    setAdminMsg(L('جاري إضافة المساقات...','Syncing courses...'),false);
+    sb.from('courses').insert(missing).then(function(res){
+      if(res.error){setAdminMsg(L('تعذر الإضافة: ','Insert failed: ')+res.error.message,true);return}
+      setAdminMsg(L('تمت إضافة المساقات الأساسية بنجاح.','Core courses synced successfully.'),false);
+      loadAdminData();
+    });
+  }
+
+  function updateCourseSettings(courseId,isPaid,priceVal,btn){
+    if(!sb||!isAdmin())return;
+    btn.disabled=true;
+    var numPrice=Math.max(0,Number(priceVal)||0);
+    sb.from('courses').update({is_paid:!!isPaid,price:isPaid?numPrice:0}).eq('id',courseId).then(function(res){
+      btn.disabled=false;
+      if(res.error){setAdminMsg(L('خطأ بالحفظ: ','Save error: ')+res.error.message,true);return}
+      setAdminMsg(L('تم تحديث إعدادات المساق بنجاح.','Course settings updated.'),false);
+      loadCourses().then(function(){
+        if(!$('dash').hidden)render();
+        notifyState();
+      });
+    });
+  }
+
+  function setEnrollmentStatus(enrollId,newStatus,btn){
+    if(!sb||!isAdmin())return;
+    if(btn)btn.disabled=true;
+    sb.from('enrollments').update({status:newStatus}).eq('id',enrollId).then(function(res){
+      if(btn)btn.disabled=false;
+      if(res.error){setAdminMsg(L('خطأ بالتحديث: ','Update error: ')+res.error.message,true);return}
+      setAdminMsg(L('تم تحديث حالة الاشتراك بنجاح.','Enrollment status updated.'),false);
+      loadAdminData();
+    });
+  }
+
+  function deleteEnrollment(enrollId,btn){
+    if(!sb||!isAdmin())return;
+    if(STATE.admin.delConfirm!==enrollId){
+      STATE.admin.delConfirm=enrollId;
+      btn.textContent=L('تأكيد الحذف؟','Confirm delete?');
+      setTimeout(function(){if(STATE.admin.delConfirm===enrollId){STATE.admin.delConfirm=null;if(btn.isConnected)btn.textContent=L('حذف','Delete')}},3500);
+      return;
+    }
+    STATE.admin.delConfirm=null;
+    btn.disabled=true;
+    sb.from('enrollments').delete().eq('id',enrollId).then(function(res){
+      if(res.error){btn.disabled=false;setAdminMsg(res.error.message,true);return}
+      setAdminMsg(L('تم حذف سجل الاشتراك.','Enrollment removed.'),false);
+      loadAdminData();
+    });
+  }
+
+  function quickActivateEnrollment(userId,courseId,btn){
+    if(!sb||!isAdmin())return;
+    if(!userId||!courseId){setAdminMsg(L('اختر الطالب والمساق أولاً.','Select both a student and a course first.'),true);return}
+    btn.disabled=true;
+    sb.from('enrollments').upsert({
+      user_id:userId,
+      course_id:courseId,
+      status:'active'
+    },{onConflict:'user_id,course_id'}).then(function(res){
+      btn.disabled=false;
+      if(res.error){setAdminMsg(L('تعذر التفعيل: ','Activation error: ')+res.error.message,true);return}
+      setAdminMsg(L('تم تفعيل اشتراك الطالب بنجاح.','Student enrollment activated.'),false);
+      loadAdminData();
+    });
+  }
+
+  function renderAdmin(){
+    var sec=$('adminSec');
+    if(!sec)return;
+    if(!isAdmin()){sec.hidden=true;sec.textContent='';return}
+    sec.hidden=false;sec.textContent='';
+    var A=STATE.admin;
+
+    var hdr=el('div','admh');
+    var hl=el('div',null);
+    hl.appendChild(el('h3',null,L('لوحة إدارة Omega','Omega Admin Panel')));
+    hl.appendChild(el('p',null,L('التحكم بالمساقات المجانية والمدفوعة وتفعيل اشتراكات الطلاب.','Manage free/paid courses and student enrollments.')));
+    hdr.appendChild(hl);
+    var rbtn=el('button','btn',A.loading?L('جاري التحديث...','Refreshing...'):L('تحديث البيانات','Refresh'));
+    rbtn.type='button';rbtn.disabled=A.loading;
+    rbtn.addEventListener('click',function(){loadAdminData()});
+    hdr.appendChild(rbtn);
+    sec.appendChild(hdr);
+
+    // Admin KPIs
+    var cntAct=0,cntPnd=0,cntRev=0;
+    A.enrollments.forEach(function(e){if(e.status==='active')cntAct++;else if(e.status==='pending')cntPnd++;else if(e.status==='revoked')cntRev++});
+    var stRow=el('div','stats a4');
+    [
+      [A.profiles.length,L('المستخدمون المسجلون','Registered users')],
+      [STATE.dbCourses.length,L('مساقات قاعدة البيانات','DB courses')],
+      [cntAct,L('اشتراكات مفعّلة','Active enrollments')],
+      [cntPnd,L('بانتظار التفعيل','Pending requests')]
+    ].forEach(function(it){
+      var s=el('div','stat');s.appendChild(el('b',null,String(it[0])));s.appendChild(el('span',null,it[1]));stRow.appendChild(s);
+    });
+    sec.appendChild(stRow);
+
+    // Tabs
+    var tabs=el('div','atabs');
+    [
+      ['courses',L('إدارة المساقات','Manage courses')+' ('+STATE.dbCourses.length+')'],
+      ['enrollments',L('اشتراكات الطلاب','Student enrollments')+' ('+A.enrollments.length+')']
+    ].forEach(function(t){
+      var b=el('button','mk'+(A.tab===t[0]?' on':''),t[1]);b.type='button';
+      b.addEventListener('click',function(){A.tab=t[0];renderAdmin()});
+      tabs.appendChild(b);
+    });
+    sec.appendChild(tabs);
+
+    var msg=el('p','amsg'+(A.msgErr?' err':''),A.msg);msg.id='admMsg';sec.appendChild(msg);
+
+    if(A.tab==='courses'){
+      var missingCore=COURSES.some(function(c){return !getDbCourse(c.id)});
+      if(missingCore){
+        var sbBox=el('div','hint');sbBox.style.marginBottom='16px';
+        sbBox.appendChild(el('span',null,L('بعض المساقات الأساسية غير مضافة بعد في جدول courses بقاعدة البيانات.','Some core courses are not yet in the Supabase courses table.')));
+        var syncBtn=el('button','btn p',L('إضافة المساقات الأساسية','Sync core courses'));syncBtn.type='button';
+        syncBtn.addEventListener('click',syncDefaultCourses);sbBox.appendChild(syncBtn);
+        sec.appendChild(sbBox);
+      }
+      if(!STATE.dbCourses.length){
+        sec.appendChild(el('div','empty',L('لا توجد مساقات في جدول courses حالياً. اضغط "إضافة المساقات الأساسية" أو أضفها من Supabase.','No courses in the courses table yet. Click "Sync core courses" or add them in Supabase.')));
+        return;
+      }
+      var grid=el('div','cg');
+      STATE.dbCourses.forEach(function(c){
+        var card=el('div','acard');
+        var top=el('div','actop');
+        var tl=el('div',null);
+        tl.appendChild(el('h4',null,c.title||c.slug));
+        tl.appendChild(el('span','aslg',c.slug||''));
+        top.appendChild(tl);
+        top.appendChild(el('span','st '+(c.is_paid?'rev':'free'),c.is_paid?(L('مدفوع','Paid')+(Number(c.price)>0?' · '+formatPrice(c.price):'')):L('مجاني','Free')));
+        card.appendChild(top);
+
+        var ctrl=el('div','actrl');
+        var f1=el('div','afld');
+        f1.appendChild(el('label',null,L('نوع المساق','Access type')));
+        var sel=el('select','asel');
+        var o1=el('option',null,L('مجاني (مفتوح للجميع)','Free (open)'));o1.value='0';
+        var o2=el('option',null,L('مدفوع (يتطلب تفعيل)','Paid (requires activation)'));o2.value='1';
+        sel.appendChild(o1);sel.appendChild(o2);sel.value=c.is_paid?'1':'0';
+        f1.appendChild(sel);ctrl.appendChild(f1);
+
+        var f2=el('div','afld');
+        f2.appendChild(el('label',null,L('السعر (د.أ)','Price (JOD)')));
+        var inp=el('input','ainp');inp.type='number';inp.min='0';inp.step='0.5';inp.value=String(Number(c.price)||0);
+        inp.disabled=!c.is_paid;
+        f2.appendChild(inp);ctrl.appendChild(f2);
+        sel.addEventListener('change',function(){inp.disabled=(sel.value==='0')});
+        card.appendChild(ctrl);
+
+        var sv=el('button','btn p',L('حفظ التغييرات','Save changes'));sv.type='button';sv.style.alignSelf='flex-start';sv.style.padding='10px 20px';sv.style.fontSize='14px';
+        sv.addEventListener('click',function(){updateCourseSettings(c.id,sel.value==='1',inp.value,sv)});
+        card.appendChild(sv);
+        grid.appendChild(card);
+      });
+      sec.appendChild(grid);
+    }else{
+      // Tab 2: Student Enrollments
+      var profById={};
+      A.profiles.forEach(function(p){profById[p.id]=p});
+
+      // Quick manual enrollment box
+      var qbox=el('div','qenr');
+      qbox.appendChild(el('h4',null,L('تفعيل اشتراك طالب مباشرة','Activate student enrollment directly')));
+      var qg=el('div','qgrid');
+
+      var qf0=el('div','afld');
+      qf0.appendChild(el('label',null,L('ابحث بالبريد أو الاسم','Filter by email or name')));
+      var qSearch=el('input','ainp');qSearch.type='search';qSearch.placeholder=L('اكتب جزءاً من البريد...','Type email or name...');qSearch.value=A.search;
+      qf0.appendChild(qSearch);qg.appendChild(qf0);
+
+      var qf1=el('div','afld');
+      qf1.appendChild(el('label',null,L('اختر الطالب','Select student')));
+      var pSel=el('select','asel');
+      function fillStudents(q){
+        pSel.textContent='';
+        var needle=String(q||'').trim().toLowerCase();
+        var list=A.profiles.filter(function(p){
+          if(!needle)return true;
+          return String(p.email||'').toLowerCase().indexOf(needle)>=0||String(p.full_name||'').toLowerCase().indexOf(needle)>=0;
+        });
+        if(!list.length){
+          var no=el('option',null,L('لا يوجد طلاب مطابقون','No matching students'));no.value='';pSel.appendChild(no);return;
+        }
+        list.forEach(function(p){
+          var op=el('option',null,(p.full_name||'—')+' · '+(p.email||''));op.value=p.id;pSel.appendChild(op);
+        });
+      }
+      fillStudents(A.search);
+      qSearch.addEventListener('input',function(){A.search=qSearch.value;fillStudents(A.search)});
+      qf1.appendChild(pSel);qg.appendChild(qf1);
+
+      var qf2=el('div','afld');
+      qf2.appendChild(el('label',null,L('اختر المساق','Select course')));
+      var cSel=el('select','asel');
+      if(!STATE.dbCourses.length){
+        var nc=el('option',null,L('لا توجد مساقات','No courses'));nc.value='';cSel.appendChild(nc);
+      }else{
+        STATE.dbCourses.forEach(function(c){
+          var op=el('option',null,(c.title||c.slug)+(c.is_paid?' ('+L('مدفوع','Paid')+')':' ('+L('مجاني','Free')+')'));op.value=c.id;cSel.appendChild(op);
+        });
+      }
+      qf2.appendChild(cSel);qg.appendChild(qf2);
+
+      var qBtn=el('button','btn p',L('تفعيل فوري','Activate'));qBtn.type='button';qBtn.style.padding='11px 20px';qBtn.style.fontSize='14px';
+      qBtn.addEventListener('click',function(){quickActivateEnrollment(pSel.value,cSel.value,qBtn)});
+      qg.appendChild(qBtn);
+      qbox.appendChild(qg);
+      sec.appendChild(qbox);
+
+      // Filter chips
+      var fc=el('div','fchips');
+      [
+        ['all',L('الكل','All')+' ('+A.enrollments.length+')'],
+        ['pending',L('بانتظار التفعيل','Pending')+' ('+cntPnd+')'],
+        ['active',L('مفعّل','Active')+' ('+cntAct+')'],
+        ['revoked',L('ملغي','Revoked')+' ('+cntRev+')']
+      ].forEach(function(f){
+        var b=el('button','mk'+(A.filter===f[0]?' on':''),f[1]);b.type='button';
+        b.addEventListener('click',function(){A.filter=f[0];renderAdmin()});
+        fc.appendChild(b);
+      });
+      sec.appendChild(fc);
+
+      var filtered=A.enrollments.filter(function(e){return A.filter==='all'||e.status===A.filter});
+      if(!filtered.length){
+        sec.appendChild(el('div','empty',L('لا توجد اشتراكات ضمن هذا التصنيف.','No enrollments in this filter.')));
+        return;
+      }
+      var list=el('div','elist');
+      filtered.forEach(function(e){
+        var p=profById[e.user_id]||{full_name:L('مستخدم','User'),email:e.user_id};
+        var c=STATE.courseById[e.course_id]||{title:e.course_id};
+        var row=el('div','erow');
+        var info=el('div','einfo');
+        info.appendChild(el('b',null,p.full_name||p.email));
+        info.appendChild(el('small',null,p.email||''));
+        info.appendChild(el('span','ecrs',c.title||c.slug||''));
+        row.appendChild(info);
+
+        var acts=el('div','eacts');
+        var stCls=e.status==='active'?'act':e.status==='pending'?'pnd':'rev';
+        var stLbl=e.status==='active'?L('مفعّل','Active'):e.status==='pending'?L('قيد الانتظار','Pending'):L('ملغي','Revoked');
+        acts.appendChild(el('span','st '+stCls,stLbl));
+
+        if(e.status!=='active'){
+          var bAct=el('button','ebtn ok',L('تفعيل','Activate'));bAct.type='button';
+          bAct.addEventListener('click',function(){setEnrollmentStatus(e.id,'active',bAct)});acts.appendChild(bAct);
+        }
+        if(e.status!=='pending'){
+          var bPnd=el('button','ebtn',L('تعليق','Set pending'));bPnd.type='button';
+          bPnd.addEventListener('click',function(){setEnrollmentStatus(e.id,'pending',bPnd)});acts.appendChild(bPnd);
+        }
+        if(e.status!=='revoked'){
+          var bRev=el('button','ebtn no',L('إلغاء','Revoke'));bRev.type='button';
+          bRev.addEventListener('click',function(){setEnrollmentStatus(e.id,'revoked',bRev)});acts.appendChild(bRev);
+        }
+        var bDel=el('button','ebtn',L('حذف','Delete'));bDel.type='button';
+        bDel.addEventListener('click',function(){deleteEnrollment(e.id,bDel)});acts.appendChild(bDel);
+
+        row.appendChild(acts);
+        list.appendChild(row);
+      });
+      sec.appendChild(list);
+    }
+  }
+
   function render(){
     var u=user();if(!u)return;texts();
-    $('dHi').textContent=L('أهلاً ','Welcome, ')+u.name;$('dUni').textContent=u.uni||u.email;
+    var hi=$('dHi');hi.textContent=L('أهلاً ','Welcome, ')+u.name;
+    if(isAdmin())hi.appendChild(el('span','rbadge','ADMIN'));
+    $('dUni').textContent=u.uni?(u.uni+' · '+u.email):u.email;
     var tot=0,wat=0;COURSES.forEach(function(c){tot+=c.v.length;wat+=watched(u,c)});
-    var enr=COURSES.filter(function(c){return u.enr[c.id]}),rest=COURSES.filter(function(c){return !u.enr[c.id]});
-    $('sC').textContent=enr.length;$('sL').textContent=wat+' / '+tot;$('sS').textContent=u.streak||0;
+    var enr=COURSES.filter(function(c){return u.enr[c.id]||u.enrStatus[c.id]==='active'||u.enrStatus[c.id]==='pending'});
+    var rest=COURSES.filter(function(c){return enr.indexOf(c)<0});
+    $('sC').textContent=COURSES.filter(function(c){return u.enr[c.id]&&u.enrStatus[c.id]!=='pending'}).length;
+    $('sL').textContent=wat+' / '+tot;$('sS').textContent=u.streak||0;
     $('sCl').textContent=L('مساقاتي','My courses');$('sLl').textContent=L('فيديوهات مشاهدة','Videos watched');$('sSl').textContent=L('أيام متواصلة','Day streak');
     $('hMy').textContent=L('مساقاتي','My courses');$('hEx').textContent=L('مساقات منشورة','Published courses');
     var my=$('myC'),ex=$('exC');my.textContent='';ex.textContent='';
     function card(c,on){
-      var b=el('div','cc');b.appendChild(el('small',null,L('المعلم: ','Instructor: ')+L(c.ta,c.te)));b.appendChild(el('h4',null,cTitle(c)));
+      var b=el('div','cc');
+      var dc=getDbCourse(c.id),paid=!!(dc&&dc.is_paid),st=u.enrStatus[c.id];
+      b.appendChild(el('small',null,L('المعلم: ','Instructor: ')+L(c.ta,c.te)));
+      b.appendChild(el('h4',null,cTitle(c)));
+      if(paid){
+        var pLbl=st==='active'?L('اشتراك مفعّل','Active subscription'):st==='pending'?L('⏳ بانتظار التفعيل','⏳ Pending approval'):st==='revoked'?L('اشتراك ملغي','Revoked'):(L('مدفوع','Paid')+(Number(dc.price)>0?' · '+formatPrice(dc.price):''));
+        var pCls=st==='active'?'act':st==='pending'?'pnd':'rev';
+        b.appendChild(el('span','st '+pCls,pLbl));
+      }
       if(on){
-        var w=watched(u,c),p=el('div','pb'),i=el('i');i.style.width=Math.round(w/c.v.length*100)+'%';p.appendChild(i);b.appendChild(p);
-        b.appendChild(el('span',null,w+' / '+c.v.length+' '+L('فيديوهات','videos')+(c.id==='math291'&&u.exam.best?' · '+L('أفضل نتيجة اختبار: ','Best exam: ')+u.exam.best+' / 100':'')));
-        var r=el('div',null);r.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
-        var a1=el('a','btn p',L('تابع المساق','Continue'));a1.href=c.r;r.appendChild(a1);
-        if(c.id==='math291'){var a2=el('a','btn',L('اختبار الميد (50 دقيقة)','Midterm exam (50 min)'));a2.href='#exam';r.appendChild(a2)}
-        b.appendChild(r);
+        if(paid&&st==='pending'&&!isAdmin()){
+          b.appendChild(el('span',null,L('تم إرسال طلبك وسيفتح المساق فور موافقة الإدارة.','Request sent. The course will open once approved.')));
+          var a0=el('a','btn',L('عرض المساق','View course'));a0.href=c.r;b.appendChild(a0);
+        }else{
+          var w=watched(u,c),p=el('div','pb'),i=el('i');i.style.width=Math.round(w/c.v.length*100)+'%';p.appendChild(i);b.appendChild(p);
+          b.appendChild(el('span',null,w+' / '+c.v.length+' '+L('فيديوهات','videos')+(c.id==='math291'&&u.exam.best?' · '+L('أفضل نتيجة اختبار: ','Best exam: ')+u.exam.best+' / 100':'')));
+          var r=el('div',null);r.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
+          var a1=el('a','btn p',L('تابع المساق','Continue'));a1.href=c.r;r.appendChild(a1);
+          if(c.id==='math291'){var a2=el('a','btn',L('اختبار الميد (50 دقيقة)','Midterm exam (50 min)'));a2.href='#exam';r.appendChild(a2)}
+          b.appendChild(r);
+        }
       }else{
         b.appendChild(el('span',null,c.v.length+' '+L('فيديوهات','videos')+(c.id==='math291'?L(' + أسئلة تدريبية + اختبار ميد',' + practice questions + midterm exam'):'')));
-        var e=el('button','btn p',L('سجّل بالمساق','Enroll'));e.type='button';e.addEventListener('click',function(){u.enr[c.id]=true;save();render()});b.appendChild(e);
+        if(paid&&st==='revoked'&&!isAdmin()){
+          b.appendChild(el('span',null,L('تواصل مع الإدارة لإعادة تفعيل الاشتراك.','Contact admin to reactivate.')));
+        }else{
+          var eBtn=el('button','btn p',(paid&&!isAdmin())?L('اطلب تفعيل الاشتراك','Request enrollment'):L('سجّل بالمساق','Enroll'));
+          eBtn.type='button';
+          eBtn.addEventListener('click',function(){
+            eBtn.disabled=true;
+            enrollInCourse(c.id).then(function(){eBtn.disabled=false});
+          });
+          b.appendChild(eBtn);
+        }
       }
       return b;
     }
@@ -776,28 +1540,67 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
     if(!enr.length)my.appendChild(el('div','empty',L('ما سجلت بأي مساق بعد.','You have not enrolled in a course yet.')));
     rest.forEach(function(c){ex.appendChild(card(c,false))});
     if(!rest.length)ex.appendChild(el('div','empty',L('مساقات جديدة قريباً: Calculus 1 وCalculus 2 وComplex 1 وNumber Theory وSet Theory.','New courses soon: Calculus 1, Calculus 2, Complex 1, Number Theory and Set Theory.')));
+    renderAdmin();
   }
+
   $('af').addEventListener('submit',function(ev){
     ev.preventDefault();
     var n=$('iN').value.trim(),e=$('iE').value.trim().toLowerCase(),u=$('iU').value.trim(),pw=$('iP').value,err=$('aE'),btn=$('aS');
-    var M={exists:L('هالبريد مسجل من قبل. سجّل دخول.','This email is already registered. Sign in.'),nouser:L('ما في حساب بهالبريد على هالجهاز. أنشئ حساب جديد.','No account with this email on this device. Create one.'),badpw:L('كلمة المرور غلط.','Wrong password.')};
+    err.className='err';err.textContent='';
     if(!/^\S+@\S+\.\S+$/.test(e)){err.textContent=L('اكتب بريد إلكتروني صحيح.','Enter a valid email.');return}
     if(mode==='up'&&n.length<2){err.textContent=L('اكتب اسمك.','Enter your name.');return}
     if(pw.length<6){err.textContent=L('كلمة المرور لازم 6 أحرف على الأقل.','The password must be at least 6 characters.');return}
-    btn.disabled=true;err.textContent='';
+    btn.disabled=true;
+    btn.textContent=mode==='up'?L('جاري إنشاء الحساب...','Creating account...'):L('جاري تسجيل الدخول...','Signing in...');
     (mode==='up'?auth.signUp({name:n,email:e,uni:u,pw:pw}):auth.signIn({email:e,pw:pw})).then(function(r){
-      btn.disabled=false;if(!r.ok){err.textContent=M[r.err]||'';return}
-      $('iP').value='';$('dlg').close();goDash();
-    }).catch(function(){btn.disabled=false;err.textContent=L('صار خطأ. جرّب مرة ثانية.','Something went wrong. Try again.')});
+      btn.disabled=false;texts();
+      if(!r.ok){err.className='err';err.textContent=r.msg||L('صار خطأ. جرّب مرة ثانية.','Something went wrong. Try again.');return}
+      $('iP').value='';
+      if(r.confirmEmail){
+        err.className='okmsg';
+        err.textContent=L('تم إنشاء حسابك! افحص بريدك الإلكتروني لتأكيد الحساب ثم سجّل دخولك.','Account created! Check your email to confirm your account, then sign in.');
+        return;
+      }
+      $('dlg').close();goDash();
+    }).catch(function(){btn.disabled=false;texts();err.className='err';err.textContent=L('صار خطأ. جرّب مرة ثانية.','Something went wrong. Try again.')});
   });
   $('tIn').addEventListener('click',function(){setMode('in')});$('tUp').addEventListener('click',function(){setMode('up')});
   $('dX').addEventListener('click',function(){$('dlg').close()});
   $('authBtn').addEventListener('click',function(){if(user())goDash();else open('in')});
   document.querySelectorAll('[data-auth]').forEach(function(b){b.addEventListener('click',function(){if(user())goDash();else open(b.dataset.auth)})});
-  $('dOut').addEventListener('click',function(){auth.signOut();location.hash='';view()});
-  $('lang').addEventListener('click',function(){texts();if(!$('dash').hidden)render();if(!$('course').hidden)renderCourse();if(!$('course2').hidden)renderCourse2()});
+  $('dOut').addEventListener('click',function(){
+    $('dOut').disabled=true;
+    auth.signOut().then(function(){$('dOut').disabled=false;location.hash='';view()});
+  });
+  $('lang').addEventListener('click',function(){
+    texts();updateHomeBadges();
+    if(!$('dash').hidden)render();
+    if(!$('course').hidden)renderCourse();
+    if(!$('course2').hidden)renderCourse2();
+  });
   window.addEventListener('hashchange',view);
-  setMode('in');view();
+
+  function initSupabase(){
+    setMode('in');
+    if(!sb){STATE.ready=true;view();return}
+    loadCourses().then(function(){
+      return sb.auth.getSession();
+    }).then(function(res){
+      var s=res&&res.data?res.data.session:null;
+      lastSyncedKey=s&&s.user?(s.user.id+':'+(s.access_token||'').slice(0,16)):'';
+      return syncUser(s);
+    }).catch(function(){
+      STATE.ready=true;view();
+    });
+    sb.auth.onAuthStateChange(function(event,session){
+      if(event==='INITIAL_SESSION')return;
+      var k=session&&session.user?(session.user.id+':'+(session.access_token||'').slice(0,16)):'';
+      if(k===lastSyncedKey&&event!=='USER_UPDATED')return;
+      lastSyncedKey=k;
+      syncUser(session);
+    });
+  }
+  initSupabase();
 })();
 </script>
 
@@ -863,7 +1666,7 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
     B('شو ناتج الأمر؟','What is the output?','convert((7*x + 3)/(x^2 + 3*x + 2), parfrac, x);',['11/(x + 2) - 4/(x + 1)','4/(x + 2) - 11/(x + 1)','7/(x + 1) + 3/(x + 2)','11/(x + 1) - 4/(x + 2)'],0,'بالتفكيك: A/(x+1) + B/(x+2) مع A = -4 و B = 11.','Decomposing gives A/(x+1) + B/(x+2) with A = -4 and B = 11.')
   ];
   var S={ph:'intro',i:0,qs:[],score:0,streak:0,maxStreak:0,right:0,ans:[],done:false,sel:-1,left:TIME,timer:null,newBest:false,pts:0,ok:false};
-  function bestGet(){try{return +localStorage.getItem(KEY)||0}catch(e){return 0}}
+  function bestGet(){var loc=0;try{loc=+localStorage.getItem(KEY)||0}catch(e){}var rem=(window.OMEGA&&OMEGA.quizBest)?OMEGA.quizBest():0;return Math.max(loc,rem)}
   function bestSet(v){try{localStorage.setItem(KEY,String(v))}catch(e){}}
   function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
   function start(){
@@ -890,7 +1693,9 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
     S.done=false;S.sel=-1;timer();render();
   }
   function finish(){
-    clearInterval(S.timer);S.ph='end';var b=bestGet();S.newBest=S.score>b;if(S.newBest)bestSet(S.score);render();
+    clearInterval(S.timer);S.ph='end';var b=bestGet();S.newBest=S.score>b;if(S.newBest)bestSet(S.score);
+    if(window.OMEGA&&OMEGA.user&&OMEGA.user()&&OMEGA.saveQuiz)OMEGA.saveQuiz(S.score,TOTAL);
+    render();
     if(S.right>=8&&!matchMedia('(prefers-reduced-motion:reduce)').matches)confetti();
   }
   function confetti(){
@@ -971,12 +1776,22 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
     var a2=el('a','btn',L('رجوع للمساق','Back to the course'));a2.href='#math291';a2.style.marginInlineStart='10px';b.appendChild(a2);
     c.appendChild(b);
   }
-  function render(){var c=$('qz');c.textContent='';if(S.ph==='intro')intro(c);else if(S.ph==='q')ques(c);else end(c)}
+  function render(){
+    var c=$('qz');c.textContent='';
+    if(window.OMEGA&&OMEGA.hasAccess&&!OMEGA.hasAccess('math291')){
+      var lk=el('div','lockbox');lk.appendChild(el('span','qbadge',L('مساق مدفوع','PAID COURSE')));
+      lk.appendChild(el('h3',null,L('هذا الاختبار متاح لمشتركي Math 291','This quiz is available to Math 291 subscribers')));
+      var ba=el('a','btn p',L('الذهاب لصفحة Math 291','Go to Math 291'));ba.href='#math291';ba.style.alignSelf='flex-start';lk.appendChild(ba);
+      c.appendChild(lk);return;
+    }
+    if(S.ph==='intro')intro(c);else if(S.ph==='q')ques(c);else end(c);
+  }
   function route(){
     if(location.hash==='#quiz'){clearInterval(S.timer);S.ph='intro';render()}
     else{clearInterval(S.timer);S.ph='intro'}
   }
   window.addEventListener('hashchange',route);
+  window.addEventListener('omega:state',function(){if(location.hash==='#quiz'&&(S.ph==='intro'||(window.OMEGA&&OMEGA.hasAccess&&!OMEGA.hasAccess('math291'))))render()});
   $('lang').addEventListener('click',function(){if(location.hash==='#quiz')render()});
   document.addEventListener('keydown',function(e){
     if(location.hash!=='#quiz'||S.ph!=='q')return;
@@ -1116,7 +1931,11 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
     var sv=el('button','btn p',L('احفظ النتيجة','Save result'));sv.type='button';
     sv.addEventListener('click',function(){
       if(!(window.OMEGA&&OMEGA.user())){msg.textContent=L('سجّل دخول أول، وبعدين اضغط احفظ.','Sign in first, then press Save.');OMEGA.open('in');return}
-      OMEGA.saveExam(score());msg.textContent=L('انحفظت النتيجة بحسابك.','Result saved to your account.');
+      sv.disabled=true;msg.textContent=L('جاري حفظ النتيجة...','Saving result...');
+      Promise.resolve(OMEGA.saveExam(score(),E.qs.length,E.used)).then(function(ok){
+        sv.disabled=false;
+        msg.textContent=ok?L('انحفظت النتيجة بحسابك.','Result saved to your account.'):L('تعذر حفظ النتيجة. جرّب مرة ثانية.','Could not save result. Try again.');
+      });
     });
     b.appendChild(sv);
     var rt=el('button','btn',L('محاولة جديدة','New attempt'));rt.type='button';rt.style.marginInlineStart='10px';rt.addEventListener('click',start);b.appendChild(rt);
@@ -1124,12 +1943,22 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
     b.appendChild(msg);
     c.appendChild(b);refresh();
   }
-  function render(){var c=$('xm');c.textContent='';E.tEl=null;if(E.ph==='intro')intro(c);else if(E.ph==='q')ques(c);else end(c)}
+  function render(){
+    var c=$('xm');c.textContent='';E.tEl=null;
+    if(window.OMEGA&&OMEGA.hasAccess&&!OMEGA.hasAccess('math291')){
+      var lk=el('div','lockbox');lk.appendChild(el('span','qbadge',L('مساق مدفوع','PAID COURSE')));
+      lk.appendChild(el('h3',null,L('اختبار الميد متاح لمشتركي Math 291','The midterm exam is available to Math 291 subscribers')));
+      var ba=el('a','btn p',L('الذهاب لصفحة Math 291','Go to Math 291'));ba.href='#math291';ba.style.alignSelf='flex-start';lk.appendChild(ba);
+      c.appendChild(lk);return;
+    }
+    if(E.ph==='intro')intro(c);else if(E.ph==='q')ques(c);else end(c);
+  }
   function route(){
     clearInterval(E.timer);E.ph='intro';E.refs=null;
     if(location.hash==='#exam')render();
   }
   window.addEventListener('hashchange',route);
+  window.addEventListener('omega:state',function(){if(location.hash==='#exam'&&(E.ph==='intro'||(window.OMEGA&&OMEGA.hasAccess&&!OMEGA.hasAccess('math291'))))render()});
   $('lang').addEventListener('click',function(){if(location.hash==='#exam')render()});
   route();
 })();
@@ -1584,6 +2413,12 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
   }
   function renderCmds(){
     var c=$('cf');if(!c)return;c.textContent='';
+    if(window.OMEGA&&OMEGA.hasAccess&&!OMEGA.hasAccess('math291')){
+      var lk=el('div','lockbox');lk.appendChild(el('span','qbadge',L('مساق مدفوع','PAID COURSE')));
+      lk.appendChild(el('h3',null,L('باحث الأوامر متاح لمشتركي Math 291','The command finder is available to Math 291 subscribers')));
+      var ba=el('a','btn p',L('الذهاب لصفحة Math 291','Go to Math 291'));ba.href='#math291';ba.style.alignSelf='flex-start';lk.appendChild(ba);
+      c.appendChild(lk);return;
+    }
     var top=el('div','vtop');
     var bk=el('a','btn',L('رجوع للمساق','Back to the course'));bk.href='#math291';top.appendChild(bk);c.appendChild(top);
     var hd=el('div','qi');
@@ -1618,6 +2453,12 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
   /* ===== library view ===== */
   function renderLib(){
     var c=$('lb');if(!c)return;c.textContent='';
+    if(window.OMEGA&&OMEGA.hasAccess&&!OMEGA.hasAccess('math291')){
+      var lk=el('div','lockbox');lk.appendChild(el('span','qbadge',L('مساق مدفوع','PAID COURSE')));
+      lk.appendChild(el('h3',null,L('مكتبة المساق متاحة لمشتركي Math 291','The course library is available to Math 291 subscribers')));
+      var ba=el('a','btn p',L('الذهاب لصفحة Math 291','Go to Math 291'));ba.href='#math291';ba.style.alignSelf='flex-start';lk.appendChild(ba);
+      c.appendChild(lk);return;
+    }
     var top=el('div','vtop');
     var bk=el('a','btn',L('رجوع للمساق','Back to the course'));bk.href='#math291';top.appendChild(bk);c.appendChild(top);
     var hd=el('div','qi');
@@ -1651,6 +2492,7 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
     else if(h==='#math291-library')renderLib();
   }
   window.addEventListener('hashchange',route);
+  window.addEventListener('omega:state',route);
   $('lang').addEventListener('click',function(){route()});
   document.addEventListener('keydown',function(e){
     if(location.hash!=='#math291-commands')return;
