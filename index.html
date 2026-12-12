@@ -382,9 +382,9 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
 .actop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
 .acard h4{margin:0;font:600 18px "Readex Pro",sans-serif}
 .aslg{font:600 12px ui-monospace,Menlo,Consolas,monospace;color:var(--mute);direction:ltr}
-.actrl{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.actrl{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);gap:10px;align-items:end}
 .afld label{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
-.ainp,.asel{width:100%;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 14px "Readex Pro",sans-serif}
+.ainp,.asel{width:100%;min-width:0;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:400 14px "Readex Pro",sans-serif;text-overflow:ellipsis}
 .ainp:focus-visible,.asel:focus-visible{outline:2px solid var(--c)}
 .qenr{border-radius:24px;padding:20px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);margin-bottom:18px;display:grid;gap:12px}
 .qenr h4{margin:0;font:600 17px "Readex Pro",sans-serif}
@@ -407,6 +407,32 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
 :root[data-theme="light"] .st.free,:root[data-theme="light"] .einfo span.ecrs,:root[data-theme="light"] .amsg{color:#0a7690}
 @media(max-width:860px){.stats.a4{grid-template-columns:1fr 1fr}.qgrid{grid-template-columns:1fr}}
 @media(max-width:540px){.actrl{grid-template-columns:1fr}}
+
+/* PHASE 1 CMS: dynamic course view, inline players, articles & migration log */
+body[data-view="dyncourse"] .hero,body[data-view="dyncourse"] .mq,body[data-view="dyncourse"] main{display:none}
+#dynCourse[hidden]{display:none}
+#dynCourse{padding-top:30px;position:relative;z-index:1}
+.lwrap{display:grid;gap:8px;min-width:0}
+.ls.lbtn{width:100%;text-align:start;font:inherit;cursor:pointer}
+.vframe{position:relative;width:100%;aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lart{flex:1;min-width:0}
+.lart summary.ls{list-style:none;cursor:pointer}
+.lart summary.ls::-webkit-details-marker{display:none}
+.lartb{margin-top:8px;padding:16px 20px;border-radius:18px;background:var(--glass);border:1px solid var(--line);color:var(--mute);white-space:pre-wrap;line-height:1.8}
+.lartb p{margin:0}
+.cmsgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+.cmsgrid .stat{padding:16px}
+.cmsgrid .stat b{font-size:26px}
+.lacts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mlog{border-radius:16px;padding:14px 16px;background:rgba(0,0,0,.22);border:1px solid var(--line);display:grid;gap:6px;font-size:13px;max-height:260px;overflow-y:auto}
+.mlog[hidden]{display:none}
+.mlogi{color:var(--c);line-height:1.5}
+.mlogi.err{color:var(--m)}
+.rbadge.inst{background:linear-gradient(110deg,#0ea5a0,var(--v))}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .mlog{background:rgba(21,14,58,.05)}:root:not([data-theme="dark"]) .mlogi{color:#0a7690}}
+:root[data-theme="light"] .mlog{background:rgba(21,14,58,.05)}
+:root[data-theme="light"] .mlogi{color:#0a7690}
 </style>
 </head>
 <body>
@@ -437,8 +463,8 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
     <div class="emb"><svg viewBox="0 0 40 40" role="img" aria-label="Omega"><use href="#om"/></svg></div>
   </div>
   <div class="cap">
-    <div class="nms"><div class="nm"><b>Omega</b><span data-en="The university courses platform">منصة المساقات الجامعية</span></div></div>
-    <p class="htl" data-en="Specialist teachers explain university courses clearly, step by step.">معلمون متخصصون بيشرحوا المساقات الجامعية بوضوح، خطوة بخطوة.</p>
+    <div class="nms"><div class="nm"><b>Omega</b><span data-cms="hero.subtitle" data-en="The university courses platform">منصة المساقات الجامعية</span></div></div>
+    <p class="htl" data-cms="hero.tagline" data-en="Specialist teachers explain university courses clearly, step by step.">معلمون متخصصون بيشرحوا المساقات الجامعية بوضوح، خطوة بخطوة.</p>
     <div class="btns"><button class="btn p" type="button" data-auth="up" data-en="Join as a student">سجّل كطالب</button><a class="btn" href="#work" data-en="Explore the platform">استكشف المنصة</a></div>
   </div>
 </header>
@@ -447,8 +473,8 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
 
 <main class="wrap">
 <section id="work">
-  <h2 class="rv" data-en="How Omega works">كيف بتشتغل Omega</h2>
-  <p class="sub rv" data-en="Teachers present structured explanations of university courses. Students watch, replay and practice at their own pace.">المعلمون بيقدموا شروحات مرتبة للمساقات الجامعية، والطالب بيشاهد ويعيد ويتدرب بالسرعة اللي تناسبه.</p>
+  <h2 class="rv" data-cms="work.title" data-en="How Omega works">كيف بتشتغل Omega</h2>
+  <p class="sub rv" data-cms="work.sub" data-en="Teachers present structured explanations of university courses. Students watch, replay and practice at their own pace.">المعلمون بيقدموا شروحات مرتبة للمساقات الجامعية، والطالب بيشاهد ويعيد ويتدرب بالسرعة اللي تناسبه.</p>
   <div class="bento">
     <div class="card k1 rv" style="--g:var(--v)"><span class="n">01</span><h3 data-en="Clear explanations">شروحات واضحة</h3><p data-en="Each lesson follows the real course syllabus, step by step.">كل درس بيتبع منهج المساق الفعلي خطوة بخطوة.</p></div>
     <div class="card k2 rv" style="--g:var(--m)"><span class="n">02</span><h3 data-en="Specialist teachers">معلمون متخصصون</h3><p data-en="Each subject taught by someone who knows it.">كل مادة بيشرحها شخص بيتقنها.</p></div>
@@ -458,8 +484,8 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
 </section>
 
 <section id="courses">
-  <h2 class="rv" data-en="Courses">المساقات</h2>
-  <p class="sub rv" data-en="Pick a course and start learning.">اختار مساق وابدأ التعلم.</p>
+  <h2 class="rv" data-cms="courses.title" data-en="Courses">المساقات</h2>
+  <p class="sub rv" data-cms="courses.sub" data-en="Pick a course and start learning.">اختار مساق وابدأ التعلم.</p>
   <div class="cgrid">
     <a class="cc3 rv" href="#math291" style="--g1:var(--v);--g2:var(--m)"><span class="bd" data-en="VIDEO COURSE · MAPLE">مساق فيديو · MAPLE</span><h3>Math 291</h3><p data-en="5 video labs, practice questions, a Command Finder and a 50-minute midterm exam.">5 فيديوهات لاب، أسئلة تدريبية، باحث أوامر، واختبار ميد 50 دقيقة.</p><span class="who"><img src="assets/bahaa.webp" alt=""><b>Bahaa Ghnimat</b></span><span class="go" data-en="Open course">افتح المساق</span></a>
     <a class="cc3 rv" href="#precalc" style="--g1:#0ea5a0;--g2:var(--v)"><span class="bd" data-en="VIDEO COURSE">مساق فيديو</span><h3>Pre Calculus</h3><p data-en="21 video lessons with progress tracking.">21 فيديو مع تتبع التقدم.</p><span class="who"><img src="assets/abdulrahman.jpg" alt=""><b>Abdulrahman Al-Jarrah</b></span><span class="go" data-en="Open course">افتح المساق</span></a>
@@ -512,7 +538,7 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
     </div>
 </section>
 
-<div class="cta rv"><h2 data-en="Learn it the clear way.">تعلّمها بالطريقة الواضحة.</h2><a class="btn" href="#work" data-en="Explore the platform">استكشف المنصة</a></div>
+<div class="cta rv"><h2 data-cms="cta.title" data-en="Learn it the clear way.">تعلّمها بالطريقة الواضحة.</h2><a class="btn" href="#work" data-en="Explore the platform">استكشف المنصة</a></div>
 </main>
 <div id="dash" class="wrap" hidden>
   <div class="dh"><div><h2 id="dHi"></h2><p id="dUni"></p></div><button class="btn" type="button" id="dOut"></button></div>
@@ -549,6 +575,7 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
   <div class="cg lsl" id="lessons2"></div>
   <p class="sub" id="c2more" style="margin-top:24px"></p>
 </div>
+<div id="dynCourse" class="wrap" hidden></div>
 <div id="quizv" class="wrap" hidden><div id="qz"></div></div>
 <div id="examv" class="wrap" hidden><div id="xm"></div></div>
 <div id="cmdv" class="wrap" hidden><div id="cf"></div></div>
@@ -603,6 +630,7 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-client.js"></script>
+<script src="omega-cms.js"></script>
 <script>
 (function(){
   var sb=(typeof omegaDB!=='undefined'&&omegaDB)?omegaDB:null;
@@ -705,15 +733,19 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
     realanalysis:{img:'assets/ali.webp',alt:'Ali Qananweh',badge:'REAL ANALYSIS',who:'Ali Qananweh',tags:['Real Analysis 1','Calculus 2','Number Theory','Set Theory'],more:['مساقات ثانية لعلي قريباً: Calculus 2 (مع عبد الرحمن) وNumber Theory وSet Theory.','More courses by Ali are coming soon: Calculus 2 (with Abdulrahman), Number Theory and Set Theory.']}
   };
   var COURSE=COURSES[0];
+  window.OMEGA_DEFAULTS=window.OMEGA_DEFAULTS||{};
+  window.OMEGA_DEFAULTS.LABS=LABS;window.OMEGA_DEFAULTS.COURSES=COURSES;window.OMEGA_DEFAULTS.C2=C2;window.OMEGA_DEFAULTS.PRE=PRE;window.OMEGA_DEFAULTS.RA=RA;
 
   function user(){return STATE.user}
   function isAdmin(){var u=user();return !!(u&&u.role==='admin')}
+  function isInstructor(){var u=user();return !!(u&&(u.role==='instructor'||u.role==='admin'))}
   function normSlug(s){
-    var k=String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+    if(window.OmegaCMS&&OmegaCMS.normSlug)return OmegaCMS.normSlug(s);
+    var raw=String(s||'').trim().toLowerCase(),k=raw.replace(/[^a-z0-9]/g,'');
     if(k==='math291'||k==='maple'||k==='math291maple')return 'math291';
     if(k==='precalc'||k==='precalculus')return 'precalc';
     if(k==='realanalysis'||k==='realanalysis1'||k==='real1')return 'realanalysis';
-    return k;
+    return raw;
   }
   function getDbCourse(cid){return STATE.courseBySlug[normSlug(cid)]||null}
   function isCoursePaid(cid){var dc=getDbCourse(cid);return !!(dc&&dc.is_paid)}
@@ -755,17 +787,30 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
 
   function loadCourses(){
     if(!sb)return Promise.resolve();
-    return sb.from('courses').select('id,slug,title,description,instructor_id,is_paid,price').order('title').then(function(res){
-      if(res.error){console.warn('Omega courses load:',res.error.message);return}
-      var rows=res.data||[];
-      STATE.dbCourses=rows;
+    var extCols='id,slug,title,description,instructor_id,is_paid,price,title_ar,title_en,description_ar,description_en,badge_ar,badge_en,status,gradient_from,gradient_to,playlist_url,display_order,features,reference_config,instructor_label,instructor_avatar';
+    var basicCols='id,slug,title,description,instructor_id,is_paid,price';
+    function applyRows(rows,hasExt){
+      STATE.dbCourses=rows||[];
       STATE.courseBySlug={};STATE.courseById={};
-      rows.forEach(function(r){
+      STATE.dbCourses.forEach(function(r){
         STATE.courseById[r.id]=r;
         var k=normSlug(r.slug||r.title);
         if(k)STATE.courseBySlug[k]=r;
+        if(r.slug)STATE.courseBySlug[String(r.slug).trim().toLowerCase()]=r;
       });
+      if(hasExt&&window.OmegaCMS&&OmegaCMS.renderHomeCourses){
+        OmegaCMS.renderHomeCourses(STATE.dbCourses);
+      }
       updateHomeBadges();
+    }
+    return sb.from('courses').select(extCols).order('display_order').order('title').then(function(res){
+      if(res.error){
+        return sb.from('courses').select(basicCols).order('title').then(function(fb){
+          if(fb.error){console.warn('Omega courses load:',fb.error.message);return}
+          applyRows(fb.data,false);
+        });
+      }
+      applyRows(res.data,true);
     }).catch(function(e){console.warn('Omega courses error:',e)});
   }
 
@@ -958,9 +1003,14 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
   window.OMEGA={
     user:user,
     isAdmin:isAdmin,
+    isInstructor:isInstructor,
     hasAccess:hasAccess,
     isCoursePaid:isCoursePaid,
     getDbCourse:getDbCourse,
+    getDbCourses:function(){return STATE.dbCourses.slice()},
+    buildLockBox:buildLockBox,
+    toggleWatch:toggleWatch,
+    refreshCourses:loadCourses,
     quizBest:function(){var u=user();return u?(Number(u.quizBest)||0):0},
     open:function(m){open(m||'in')},
     saveExam:function(scoreVal,totalQ,durSec){
@@ -1007,6 +1057,7 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
     if(u.w[id])delete u.w[id];else{u.w[id]=true;if(!isCoursePaid(targetCid))u.enr[targetCid]=true;touch(u)}
     if(!$('course').hidden)renderCourse();
     if(!$('course2').hidden)renderCourse2();
+    if(!$('dynCourse').hidden&&window.OmegaCMS){var pr=OmegaCMS.parseHash(location.hash);if(pr&&pr.slug)OmegaCMS.renderDynamicCourse($('dynCourse'),pr.slug)}
     persistProgress(u);
   }
 
@@ -1035,15 +1086,25 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
       if(!STATE.ready)return;
       location.hash='';open('in');return;
     }
-    var dash=h==='#dashboard'&&!!u,crs=h==='#math291',pc=h==='#precalc'||h==='#realanalysis',qz=h==='#quiz',ex=h==='#exam',cmd=h==='#math291-commands',lib=h==='#math291-library';
-    document.body.dataset.view=dash?'dash':crs?'course':pc?'course2':qz?'quiz':ex?'exam':cmd?'cmds':lib?'lib':'home';
-    $('dash').hidden=!dash;$('course').hidden=!crs;$('course2').hidden=!pc;$('quizv').hidden=!qz;$('examv').hidden=!ex;$('cmdv').hidden=!cmd;$('libv').hidden=!lib;
+    var parsed=(window.OmegaCMS&&OmegaCMS.parseHash)?OmegaCMS.parseHash(h):null;
+    var dash=h==='#dashboard'&&!!u;
+    var crs=h==='#math291';
+    var pc=h==='#precalc'||h==='#realanalysis';
+    var dync=!!(parsed&&parsed.view==='dyncourse');
+    var qz=h==='#quiz'||!!(parsed&&parsed.view==='quiz');
+    var ex=h==='#exam'||!!(parsed&&parsed.view==='exam');
+    var cmd=h==='#math291-commands'||!!(parsed&&parsed.view==='cmds');
+    var lib=h==='#math291-library'||!!(parsed&&parsed.view==='lib');
+    document.body.dataset.view=dash?'dash':crs?'course':pc?'course2':dync?'dyncourse':qz?'quiz':ex?'exam':cmd?'cmds':lib?'lib':'home';
+    $('dash').hidden=!dash;$('course').hidden=!crs;$('course2').hidden=!pc;$('dynCourse').hidden=!dync;$('quizv').hidden=!qz;$('examv').hidden=!ex;$('cmdv').hidden=!cmd;$('libv').hidden=!lib;
     texts();
     if(dash){
       render();
       if(isAdmin()&&!STATE.admin.loaded&&!STATE.admin.loading)loadAdminData();
-    }else if(crs)renderCourse();else if(pc)renderCourse2();
-    if(dash||crs||pc||qz||ex||cmd||lib)window.scrollTo(0,0);
+    }else if(crs)renderCourse();
+    else if(pc)renderCourse2();
+    else if(dync&&window.OmegaCMS)OmegaCMS.renderDynamicCourse($('dynCourse'),parsed.slug);
+    if(dash||crs||pc||dync||qz||ex||cmd||lib)window.scrollTo(0,0);
   }
 
   function buildLockBox(cid,courseName){
@@ -1112,6 +1173,29 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
       var hint=el('div','hint');hint.appendChild(el('span',null,L('سجّل دخول لتتابع تقدمك بالمساق وتحفظ نتائج الاختبار.','Sign in to track your progress and save your exam results.')));
       var hb=el('button','btn p',L('دخول','Sign in'));hb.type='button';hb.addEventListener('click',function(){open('in')});hint.appendChild(hb);box.appendChild(hint);
     }
+    if(window.OmegaCMS&&!OmegaCMS.getBundle('math291'))OmegaCMS.loadCourseBundle('math291');
+    var dbMods=(window.OmegaCMS&&OmegaCMS.getCourseModulesData)?OmegaCMS.getCourseModulesData('math291'):null;
+    if(dbMods&&dbMods.length){
+      var gIdx=0;
+      dbMods.forEach(function(m){
+        var g=el('section','lab');
+        g.appendChild(el('h3','lh',en()?m.en:m.ar));
+        var md=en()?(m.descEn||m.descAr):(m.descAr||m.descEn);
+        if(md)g.appendChild(el('p','qa',md));
+        m.lessons.forEach(function(ls){
+          var k=OmegaCMS.getLessonProgressKey(ls);
+          var on=!!(u&&u.w[k]);
+          g.appendChild(OmegaCMS.renderLessonBlock(ls,'math291',gIdx++,on,function(vid,cs){toggleWatch(vid,cs)}));
+        });
+        if(m.questions&&m.questions.length){
+          g.appendChild(el('h4','qh',L('أسئلة تدريبية','Practice questions')+' · '+m.questions.length));
+          m.questions.forEach(function(q,qi){g.appendChild(OmegaCMS.renderPracticeQuestion(q,qi))});
+        }
+        box.appendChild(g);
+      });
+      $('noLs').hidden=true;
+      return;
+    }
     LABS.forEach(function(lb){
       var g=el('section','lab'),done=u?lb.v.filter(function(v){return u.w[v]}).length:0;
       g.appendChild(el('h3','lh',L(lb.ar,lb.en)));
@@ -1162,6 +1246,29 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
     if(!u){
       var hint=el('div','hint');hint.appendChild(el('span',null,L('سجّل دخول لتتابع تقدمك بالمساق.','Sign in to track your progress in this course.')));
       var hb=el('button','btn p',L('دخول','Sign in'));hb.type='button';hb.addEventListener('click',function(){open('in')});hint.appendChild(hb);box.appendChild(hint);
+    }
+    if(window.OmegaCMS&&!OmegaCMS.getBundle(c.id))OmegaCMS.loadCourseBundle(c.id);
+    var dbMods2=(window.OmegaCMS&&OmegaCMS.getCourseModulesData)?OmegaCMS.getCourseModulesData(c.id):null;
+    if(dbMods2&&dbMods2.length){
+      var tot2=0,wat2=0;
+      dbMods2.forEach(function(m){m.lessons.forEach(function(ls){tot2++;if(u&&u.w[OmegaCMS.getLessonProgressKey(ls)])wat2++})});
+      if(tot2>0){$('pcProg').style.width=Math.round(wat2/tot2*100)+'%';$('pcProgT').textContent=wat2+' / '+tot2+' '+L('فيديوهات','videos')}
+      var idx2=0;
+      dbMods2.forEach(function(m){
+        var g=el('section','lab');
+        if(dbMods2.length>1)g.appendChild(el('h3','lh',en()?m.en:m.ar));
+        m.lessons.forEach(function(ls){
+          var k=OmegaCMS.getLessonProgressKey(ls);
+          var on=!!(u&&u.w[k]);
+          g.appendChild(OmegaCMS.renderLessonBlock(ls,c.id,idx2++,on,function(vid,cs){toggleWatch(vid,cs)}));
+        });
+        if(m.questions&&m.questions.length){
+          g.appendChild(el('h4','qh',L('أسئلة تدريبية','Practice questions')+' · '+m.questions.length));
+          m.questions.forEach(function(q,qi){g.appendChild(OmegaCMS.renderPracticeQuestion(q,qi))});
+        }
+        box.appendChild(g);
+      });
+      return;
     }
     c.v.forEach(function(v,i){
       var row=el('div','vrow'),a=el('a','ls');a.href='https://youtu.be/'+v;a.target='_blank';a.rel='noopener noreferrer';
@@ -1317,7 +1424,8 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
     var tabs=el('div','atabs');
     [
       ['courses',L('إدارة المساقات','Manage courses')+' ('+STATE.dbCourses.length+')'],
-      ['enrollments',L('اشتراكات الطلاب','Student enrollments')+' ('+A.enrollments.length+')']
+      ['enrollments',L('اشتراكات الطلاب','Student enrollments')+' ('+A.enrollments.length+')'],
+      ['engine',L('محرك المحتوى والترحيل','CMS & Migration')]
     ].forEach(function(t){
       var b=el('button','mk'+(A.tab===t[0]?' on':''),t[1]);b.type='button';
       b.addEventListener('click',function(){A.tab=t[0];renderAdmin()});
@@ -1355,8 +1463,8 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
         var f1=el('div','afld');
         f1.appendChild(el('label',null,L('نوع المساق','Access type')));
         var sel=el('select','asel');
-        var o1=el('option',null,L('مجاني (مفتوح للجميع)','Free (open)'));o1.value='0';
-        var o2=el('option',null,L('مدفوع (يتطلب تفعيل)','Paid (requires activation)'));o2.value='1';
+        var o1=el('option',null,L('مجاني · مفتوح','Free · Open'));o1.value='0';
+        var o2=el('option',null,L('مدفوع · باشتراك','Paid · Locked'));o2.value='1';
         sel.appendChild(o1);sel.appendChild(o2);sel.value=c.is_paid?'1':'0';
         f1.appendChild(sel);ctrl.appendChild(f1);
 
@@ -1374,6 +1482,11 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
         grid.appendChild(card);
       });
       sec.appendChild(grid);
+    }else if(A.tab==='engine'){
+      var eWrap=el('div',null);
+      sec.appendChild(eWrap);
+      if(window.OmegaCMS&&OmegaCMS.renderEngineTab)OmegaCMS.renderEngineTab(eWrap);
+      else eWrap.appendChild(el('div','empty',L('ملف omega-cms.js غير محمّل.','omega-cms.js is not loaded.')));
     }else{
       // Tab 2: Student Enrollments
       var profById={};
@@ -1489,6 +1602,7 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
     var u=user();if(!u)return;texts();
     var hi=$('dHi');hi.textContent=L('أهلاً ','Welcome, ')+u.name;
     if(isAdmin())hi.appendChild(el('span','rbadge','ADMIN'));
+    else if(isInstructor())hi.appendChild(el('span','rbadge inst','INSTRUCTOR'));
     $('dUni').textContent=u.uni?(u.uni+' · '+u.email):u.email;
     var tot=0,wat=0;COURSES.forEach(function(c){tot+=c.v.length;wat+=watched(u,c)});
     var enr=COURSES.filter(function(c){return u.enr[c.id]||u.enrStatus[c.id]==='active'||u.enrStatus[c.id]==='pending'});
@@ -1573,16 +1687,29 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
     auth.signOut().then(function(){$('dOut').disabled=false;location.hash='';view()});
   });
   $('lang').addEventListener('click',function(){
-    texts();updateHomeBadges();
+    texts();
+    if(window.OmegaCMS){
+      OmegaCMS.applySiteContent();
+      if(STATE.dbCourses.length&&STATE.dbCourses[0]&&'status' in STATE.dbCourses[0])OmegaCMS.renderHomeCourses(STATE.dbCourses);
+    }
+    updateHomeBadges();
     if(!$('dash').hidden)render();
     if(!$('course').hidden)renderCourse();
     if(!$('course2').hidden)renderCourse2();
+    if(!$('dynCourse').hidden&&window.OmegaCMS){var pr=OmegaCMS.parseHash(location.hash);if(pr&&pr.slug)OmegaCMS.renderDynamicCourse($('dynCourse'),pr.slug)}
   });
   window.addEventListener('hashchange',view);
+  window.addEventListener('omega:bundle',function(ev){
+    var sl=ev&&ev.detail?ev.detail.slug:'';
+    if(!$('course').hidden&&sl==='math291')renderCourse();
+    if(!$('course2').hidden&&(sl==='precalc'||sl==='realanalysis'))renderCourse2();
+    if(!$('dynCourse').hidden&&window.OmegaCMS){var pr=OmegaCMS.parseHash(location.hash);if(pr&&OmegaCMS.normSlug(pr.slug)===sl)OmegaCMS.renderDynamicCourse($('dynCourse'),pr.slug)}
+  });
 
   function initSupabase(){
     setMode('in');
     if(!sb){STATE.ready=true;view();return}
+    if(window.OmegaCMS&&OmegaCMS.loadSiteContent)OmegaCMS.loadSiteContent();
     loadCourses().then(function(){
       return sb.auth.getSession();
     }).then(function(res){
@@ -1665,38 +1792,43 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
     B('كيف بنولد رقم عشوائي من 1 إلى 1000؟','How do you generate a random integer from 1 to 1000?','',['rand(1..1000);','rand(1..1000)();','rand[1..1000]','random(1..1000)'],1,'القوسين الفاضيين () إجباريين.','The empty parentheses () are required.'),
     B('شو ناتج الأمر؟','What is the output?','convert((7*x + 3)/(x^2 + 3*x + 2), parfrac, x);',['11/(x + 2) - 4/(x + 1)','4/(x + 2) - 11/(x + 1)','7/(x + 1) + 3/(x + 2)','11/(x + 1) - 4/(x + 2)'],0,'بالتفكيك: A/(x+1) + B/(x+2) مع A = -4 و B = 11.','Decomposing gives A/(x+1) + B/(x+2) with A = -4 and B = 11.')
   ];
-  var S={ph:'intro',i:0,qs:[],score:0,streak:0,maxStreak:0,right:0,ans:[],done:false,sel:-1,left:TIME,timer:null,newBest:false,pts:0,ok:false};
+  window.OMEGA_DEFAULTS=window.OMEGA_DEFAULTS||{};window.OMEGA_DEFAULTS.QUIZ_BANK=BANK;
+  var CUR_SLUG='math291';
+  function activeQuizCfg(){var c=(window.OmegaCMS&&OmegaCMS.getQuizConfig)?OmegaCMS.getQuizConfig(CUR_SLUG):null;if(c&&c.bank&&c.bank.length)return c;if(CUR_SLUG==='math291')return {assessment:null,total:TOTAL,time:TIME,bank:BANK};return null}
+  var S={ph:'intro',i:0,qs:[],score:0,streak:0,maxStreak:0,right:0,ans:[],done:false,sel:-1,left:TIME,timer:null,newBest:false,pts:0,ok:false,total:TOTAL,time:TIME};
   function bestGet(){var loc=0;try{loc=+localStorage.getItem(KEY)||0}catch(e){}var rem=(window.OMEGA&&OMEGA.quizBest)?OMEGA.quizBest():0;return Math.max(loc,rem)}
   function bestSet(v){try{localStorage.setItem(KEY,String(v))}catch(e){}}
   function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
   function start(){
-    S.qs=shuffle(BANK).slice(0,TOTAL).map(function(q){return {q:q,order:shuffle(q.o.map(function(_,k){return k}))}});
+    var cfg=activeQuizCfg();if(!cfg)return;
+    S.total=cfg.total;S.time=cfg.time;
+    S.qs=shuffle(cfg.bank).slice(0,S.total).map(function(q){return {q:q,order:shuffle(q.o.map(function(_,k){return k}))}});
     S.i=0;S.score=0;S.streak=0;S.maxStreak=0;S.right=0;S.ans=[];S.done=false;S.sel=-1;S.ph='q';timer();render();
   }
   function timer(){
-    clearInterval(S.timer);var t0=Date.now();S.left=TIME;
-    S.timer=setInterval(function(){S.left=Math.max(0,TIME-(Date.now()-t0)/1000);upd();if(S.left<=0){clearInterval(S.timer);choose(-1)}},100);
+    clearInterval(S.timer);var t0=Date.now();S.left=S.time;
+    S.timer=setInterval(function(){S.left=Math.max(0,S.time-(Date.now()-t0)/1000);upd();if(S.left<=0){clearInterval(S.timer);choose(-1)}},100);
   }
   function upd(){
-    if(!S.tm)return;S.tm.style.setProperty('--p',String(S.left/TIME*100));S.tt.textContent=String(Math.ceil(S.left));
+    if(!S.tm)return;S.tm.style.setProperty('--p',String(S.left/S.time*100));S.tt.textContent=String(Math.ceil(S.left));
     S.tm.className='tm'+(S.left<=5?' low':'');
   }
   function choose(k){
     if(S.done||S.ph!=='q')return;S.done=true;clearInterval(S.timer);
     var cur=S.qs[S.i],ok=k>=0&&cur.order[k]===cur.q.a,pts=0;
-    if(ok){S.streak++;S.maxStreak=Math.max(S.maxStreak,S.streak);pts=100+Math.round(50*S.left/TIME)+Math.min(100,20*(S.streak-1));S.score+=pts;S.right++}else S.streak=0;
+    if(ok){S.streak++;S.maxStreak=Math.max(S.maxStreak,S.streak);pts=100+Math.round(50*S.left/S.time)+Math.min(100,20*(S.streak-1));S.score+=pts;S.right++}else S.streak=0;
     S.sel=k;S.pts=pts;S.ok=ok;S.ans.push({ok:ok,pts:pts});render();
   }
   function next(){
     S.i++;
-    if(S.i>=TOTAL){finish();return}
+    if(S.i>=S.total){finish();return}
     S.done=false;S.sel=-1;timer();render();
   }
   function finish(){
     clearInterval(S.timer);S.ph='end';var b=bestGet();S.newBest=S.score>b;if(S.newBest)bestSet(S.score);
-    if(window.OMEGA&&OMEGA.user&&OMEGA.user()&&OMEGA.saveQuiz)OMEGA.saveQuiz(S.score,TOTAL);
+    if(window.OMEGA&&OMEGA.user&&OMEGA.user()&&OMEGA.saveQuiz)OMEGA.saveQuiz(S.score,S.total);
     render();
-    if(S.right>=8&&!matchMedia('(prefers-reduced-motion:reduce)').matches)confetti();
+    if(S.right>=Math.ceil(S.total*.8)&&!matchMedia('(prefers-reduced-motion:reduce)').matches)confetti();
   }
   function confetti(){
     var w=el('div','cf');w.setAttribute('aria-hidden','true');
@@ -1706,10 +1838,11 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
   }
   function countUp(n,to){var t0=performance.now();(function f(t){var p=Math.min(1,(t-t0)/1200);n.textContent=String(Math.round(to*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(f)})(t0)}
   function intro(c){
+    var cfg=activeQuizCfg(),ass=cfg&&cfg.assessment;
     var b=el('div','qi');
-    b.appendChild(el('span','qbadge','MIDTERM QUIZ'));
-    b.appendChild(el('h2',null,L('اختبار الميد التفاعلي','Interactive Midterm Quiz')));
-    b.appendChild(el('p','sub',L('10 أسئلة عشوائية من مراجعة Maple. 20 ثانية لكل سؤال.','10 random questions from the Maple review. 20 seconds each.')));
+    b.appendChild(el('span','qbadge',(ass&&ass.badge)||'QUICK QUIZ'));
+    b.appendChild(el('h2',null,ass?(en()?(ass.title_en||ass.title_ar):(ass.title_ar||ass.title_en)):L('اختبار الميد التفاعلي','Interactive Midterm Quiz')));
+    b.appendChild(el('p','sub',ass?(en()?(ass.description_en||ass.description_ar||''):(ass.description_ar||ass.description_en||'')):L('10 أسئلة عشوائية من مراجعة Maple. 20 ثانية لكل سؤال.','10 random questions from the Maple review. 20 seconds each.')));
     var ul=el('ul','rules');
     [L('100 نقطة لكل إجابة صحيحة','100 points per correct answer'),L('حتى 50 نقطة إضافية للسرعة','Up to 50 bonus points for speed'),L('حتى 100 نقطة إضافية للإجابات الصحيحة المتتالية','Up to 100 bonus points for a streak of correct answers')].forEach(function(t){ul.appendChild(el('li',null,t))});
     b.appendChild(ul);
@@ -1721,13 +1854,13 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
   function ques(c){
     var cur=S.qs[S.i],q=cur.q;
     var top=el('div','qtop'),l=el('div','ql');
-    l.appendChild(el('span','qc',(S.i+1)+' / '+TOTAL));
+    l.appendChild(el('span','qc',(S.i+1)+' / '+S.total));
     l.appendChild(el('span','qsc',L('النقاط ','Score ')+S.score));
     if(S.streak>1)l.appendChild(el('span','qstk',L('سلسلة ×','Streak ×')+S.streak));
     top.appendChild(l);
     var tm=el('div','tm'),tt=el('span',null,String(Math.ceil(S.left)));tm.appendChild(tt);S.tm=tm;S.tt=tt;top.appendChild(tm);
     c.appendChild(top);upd();
-    var pb=el('div','pbq'),pi=el('i');pi.style.width=(S.i/TOTAL*100)+'%';pb.appendChild(pi);c.appendChild(pb);
+    var pb=el('div','pbq'),pi=el('i');pi.style.width=(S.i/S.total*100)+'%';pb.appendChild(pi);c.appendChild(pb);
     c.appendChild(el('h3','qq2',P(q.q)));
     if(q.c)c.appendChild(el('pre','cd',q.c));
     var ops=el('div','opts');
@@ -1743,7 +1876,7 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
       var fb=el('div','fb '+(S.ok?'yes':'no'));
       fb.appendChild(el('b',null,S.ok?L('صح! +','Correct! +')+S.pts:(S.sel<0?L('انتهى الوقت','Time is up'):L('مش دقيق','Not quite'))));
       fb.appendChild(el('p',null,P(q.w)));
-      var nb=el('button','btn p',S.i+1>=TOTAL?L('شوف النتيجة','See results'):L('السؤال التالي','Next question'));nb.type='button';nb.addEventListener('click',next);fb.appendChild(nb);
+      var nb=el('button','btn p',S.i+1>=S.total?L('شوف النتيجة','See results'):L('السؤال التالي','Next question'));nb.type='button';nb.addEventListener('click',next);fb.appendChild(nb);
       c.appendChild(fb);
     }
   }
@@ -1759,7 +1892,7 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
     b.appendChild(el('h2',null,rank()));
     if(S.newBest&&S.score>0)b.appendChild(el('p','bestl',L('رقم قياسي جديد!','New personal best!')));
     var st=el('div','chips2');
-    [S.right+' / '+TOTAL+' '+L('صحيحة','correct'),L('أطول سلسلة ','Best streak ')+S.maxStreak,L('أفضل نتيجة ','Best ')+bestGet()].forEach(function(t){st.appendChild(el('span',null,t))});
+    [S.right+' / '+S.total+' '+L('صحيحة','correct'),L('أطول سلسلة ','Best streak ')+S.maxStreak,L('أفضل نتيجة ','Best ')+bestGet()].forEach(function(t){st.appendChild(el('span',null,t))});
     b.appendChild(st);
     var rv=el('div','rv2');
     S.qs.forEach(function(it,i){
@@ -1776,25 +1909,43 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
     var a2=el('a','btn',L('رجوع للمساق','Back to the course'));a2.href='#math291';a2.style.marginInlineStart='10px';b.appendChild(a2);
     c.appendChild(b);
   }
+  function isQuizRoute(){var p=(window.OmegaCMS&&OmegaCMS.parseHash)?OmegaCMS.parseHash(location.hash):null;return location.hash==='#quiz'||!!(p&&p.view==='quiz')}
   function render(){
     var c=$('qz');c.textContent='';
-    if(window.OMEGA&&OMEGA.hasAccess&&!OMEGA.hasAccess('math291')){
+    var backHref=(window.OmegaCMS&&OmegaCMS.courseHash)?OmegaCMS.courseHash(CUR_SLUG):'#math291';
+    if(window.OMEGA&&OMEGA.hasAccess&&!OMEGA.hasAccess(CUR_SLUG)){
       var lk=el('div','lockbox');lk.appendChild(el('span','qbadge',L('مساق مدفوع','PAID COURSE')));
-      lk.appendChild(el('h3',null,L('هذا الاختبار متاح لمشتركي Math 291','This quiz is available to Math 291 subscribers')));
-      var ba=el('a','btn p',L('الذهاب لصفحة Math 291','Go to Math 291'));ba.href='#math291';ba.style.alignSelf='flex-start';lk.appendChild(ba);
+      lk.appendChild(el('h3',null,L('هذا الاختبار متاح لمشتركي المساق','This quiz is available to course subscribers')));
+      var ba=el('a','btn p',L('الذهاب لصفحة المساق','Go to course page'));ba.href=backHref;ba.style.alignSelf='flex-start';lk.appendChild(ba);
       c.appendChild(lk);return;
     }
+    if(!activeQuizCfg()){
+      if(window.OmegaCMS&&!OmegaCMS.getBundle(CUR_SLUG)){
+        c.appendChild(el('div','empty',L('جاري تحميل الكويز...','Loading quiz...')));
+        OmegaCMS.loadCourseBundle(CUR_SLUG);return;
+      }
+      var em=el('div','qi');em.appendChild(el('div','empty',L('لا توجد أسئلة كويز لهذا المساق بعد.','No quiz questions for this course yet.')));
+      var ba2=el('a','btn',L('رجوع للمساق','Back to course'));ba2.href=backHref;ba2.style.cssText='margin-top:14px;display:inline-block';em.appendChild(ba2);
+      c.appendChild(em);return;
+    }
     if(S.ph==='intro')intro(c);else if(S.ph==='q')ques(c);else end(c);
+    c.querySelectorAll('a[href="#math291"]').forEach(function(a){a.href=backHref});
   }
   function route(){
-    if(location.hash==='#quiz'){clearInterval(S.timer);S.ph='intro';render()}
-    else{clearInterval(S.timer);S.ph='intro'}
+    var p=(window.OmegaCMS&&OmegaCMS.parseHash)?OmegaCMS.parseHash(location.hash):null;
+    if(isQuizRoute()){
+      CUR_SLUG=(p&&p.slug)?OmegaCMS.normSlug(p.slug):'math291';
+      clearInterval(S.timer);S.ph='intro';
+      if(window.OmegaCMS&&!OmegaCMS.getBundle(CUR_SLUG))OmegaCMS.loadCourseBundle(CUR_SLUG);
+      render();
+    }else{clearInterval(S.timer);S.ph='intro'}
   }
   window.addEventListener('hashchange',route);
-  window.addEventListener('omega:state',function(){if(location.hash==='#quiz'&&(S.ph==='intro'||(window.OMEGA&&OMEGA.hasAccess&&!OMEGA.hasAccess('math291'))))render()});
-  $('lang').addEventListener('click',function(){if(location.hash==='#quiz')render()});
+  window.addEventListener('omega:state',function(){if(isQuizRoute()&&(S.ph==='intro'||(window.OMEGA&&OMEGA.hasAccess&&!OMEGA.hasAccess(CUR_SLUG))))render()});
+  window.addEventListener('omega:bundle',function(){if(isQuizRoute()&&S.ph==='intro')render()});
+  $('lang').addEventListener('click',function(){if(isQuizRoute())render()});
   document.addEventListener('keydown',function(e){
-    if(location.hash!=='#quiz'||S.ph!=='q')return;
+    if(!isQuizRoute()||S.ph!=='q')return;
     if(!S.done&&e.key>='1'&&e.key<='4'){choose(+e.key-1)}
     else if(S.done&&(e.key==='Enter'||e.key===' ')&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();next()}
   });
@@ -1815,7 +1966,21 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
   function norm(s){return String(s||'').replace(/[\s;]+/g,'')}
   function total(){return E.qs.reduce(function(a,q){return a+PTS[q.k]},0)}
   function score(){return E.qs.reduce(function(a,q,i){return a+PTS[q.k]*(E.mark[i]||0)},0)}
+  var EX_SLUG='math291';
+  function activeExamCfg(){
+    var c=(window.OmegaCMS&&OmegaCMS.getExamConfig)?OmegaCMS.getExamConfig(EX_SLUG):null;
+    if(c&&((c.pools.out.length+c.pools.err.length+c.pools.code.length)>0))return c;
+    return null;
+  }
   function build(){
+    var cfg=activeExamCfg();
+    if(cfg){
+      DUR=cfg.duration||50*60;PTS=cfg.pts||{out:4,err:4,code:8};CNT=cfg.cnt||{out:8,err:7,code:5};
+      var res=[];['out','err','code'].forEach(function(k){shuffle(cfg.pools[k]||[]).slice(0,CNT[k]).forEach(function(x){res.push(x)})});
+      return res;
+    }
+    if(EX_SLUG!=='math291')return [];
+    DUR=50*60;PTS={out:4,err:4,code:8};CNT={out:8,err:7,code:5};
     var pools={out:[],err:[],code:[]};
     (window.OMEGA_LABS||[]).forEach(function(lb,li){lb.q.forEach(function(q){pools[q[0]].push({k:q[0],p:q[1],c:q[2],a:q[3],n:q[4],lab:li})})});
     var out=[];['out','err','code'].forEach(function(k){shuffle(pools[k]).slice(0,CNT[k]).forEach(function(x){out.push(x)})});
@@ -1840,10 +2005,11 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
     E.ph='end';render();
   }
   function intro(c){
+    var cfg=activeExamCfg(),ass=cfg&&cfg.assessment;
     var b=el('div','qi');
-    b.appendChild(el('span','qbadge','MIDTERM EXAM'));
-    b.appendChild(el('h2',null,L('اختبار الميد: 50 دقيقة','Midterm Exam: 50 minutes')));
-    b.appendChild(el('p','sub',L('محاكاة لاختبار الميد بنفس أسلوب أسئلة السنوات والسلايد ومراجعة الميد.','A midterm simulation in the style of the past-year, slide and review questions.')));
+    b.appendChild(el('span','qbadge',(ass&&ass.badge)||'MIDTERM EXAM'));
+    b.appendChild(el('h2',null,ass?(en()?(ass.title_en||ass.title_ar):(ass.title_ar||ass.title_en)):L('اختبار الميد: 50 دقيقة','Midterm Exam: 50 minutes')));
+    b.appendChild(el('p','sub',ass?(en()?(ass.description_en||ass.description_ar||''):(ass.description_ar||ass.description_en||'')):L('محاكاة لاختبار الميد بنفس أسلوب أسئلة السنوات والسلايد ومراجعة الميد.','A midterm simulation in the style of the past-year, slide and review questions.')));
     var ul=el('ul','rules');
     [L('20 سؤال بالمجموع 100 علامة، والأسئلة بتتغير كل محاولة.','20 questions worth 100 marks in total, and the questions change on every attempt.'),
      L('8 أسئلة: اشرح الكود واكتب الناتج (4 علامات لكل سؤال).','8 questions: explain the code and write the result (4 marks each).'),
@@ -1943,23 +2109,41 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
     b.appendChild(msg);
     c.appendChild(b);refresh();
   }
+  function isExamRoute(){var p=(window.OmegaCMS&&OmegaCMS.parseHash)?OmegaCMS.parseHash(location.hash):null;return location.hash==='#exam'||!!(p&&p.view==='exam')}
   function render(){
     var c=$('xm');c.textContent='';E.tEl=null;
-    if(window.OMEGA&&OMEGA.hasAccess&&!OMEGA.hasAccess('math291')){
+    var backHref=(window.OmegaCMS&&OmegaCMS.courseHash)?OmegaCMS.courseHash(EX_SLUG):'#math291';
+    if(window.OMEGA&&OMEGA.hasAccess&&!OMEGA.hasAccess(EX_SLUG)){
       var lk=el('div','lockbox');lk.appendChild(el('span','qbadge',L('مساق مدفوع','PAID COURSE')));
-      lk.appendChild(el('h3',null,L('اختبار الميد متاح لمشتركي Math 291','The midterm exam is available to Math 291 subscribers')));
-      var ba=el('a','btn p',L('الذهاب لصفحة Math 291','Go to Math 291'));ba.href='#math291';ba.style.alignSelf='flex-start';lk.appendChild(ba);
+      lk.appendChild(el('h3',null,L('الاختبار متاح لمشتركي المساق','The exam is available to course subscribers')));
+      var ba=el('a','btn p',L('الذهاب لصفحة المساق','Go to course page'));ba.href=backHref;ba.style.alignSelf='flex-start';lk.appendChild(ba);
       c.appendChild(lk);return;
     }
+    if(EX_SLUG!=='math291'&&!activeExamCfg()){
+      if(window.OmegaCMS&&!OmegaCMS.getBundle(EX_SLUG)){
+        c.appendChild(el('div','empty',L('جاري تحميل الاختبار...','Loading exam...')));
+        OmegaCMS.loadCourseBundle(EX_SLUG);return;
+      }
+      var em=el('div','qi');em.appendChild(el('div','empty',L('لا توجد أسئلة اختبار لهذا المساق بعد.','No exam questions for this course yet.')));
+      var ba2=el('a','btn',L('رجوع للمساق','Back to course'));ba2.href=backHref;ba2.style.cssText='margin-top:14px;display:inline-block';em.appendChild(ba2);
+      c.appendChild(em);return;
+    }
     if(E.ph==='intro')intro(c);else if(E.ph==='q')ques(c);else end(c);
+    c.querySelectorAll('a[href="#math291"]').forEach(function(a){a.href=backHref});
   }
   function route(){
+    var p=(window.OmegaCMS&&OmegaCMS.parseHash)?OmegaCMS.parseHash(location.hash):null;
     clearInterval(E.timer);E.ph='intro';E.refs=null;
-    if(location.hash==='#exam')render();
+    if(isExamRoute()){
+      EX_SLUG=(p&&p.slug)?OmegaCMS.normSlug(p.slug):'math291';
+      if(window.OmegaCMS&&!OmegaCMS.getBundle(EX_SLUG))OmegaCMS.loadCourseBundle(EX_SLUG);
+      render();
+    }
   }
   window.addEventListener('hashchange',route);
-  window.addEventListener('omega:state',function(){if(location.hash==='#exam'&&(E.ph==='intro'||(window.OMEGA&&OMEGA.hasAccess&&!OMEGA.hasAccess('math291'))))render()});
-  $('lang').addEventListener('click',function(){if(location.hash==='#exam')render()});
+  window.addEventListener('omega:state',function(){if(isExamRoute()&&(E.ph==='intro'||(window.OMEGA&&OMEGA.hasAccess&&!OMEGA.hasAccess(EX_SLUG))))render()});
+  window.addEventListener('omega:bundle',function(){if(isExamRoute()&&E.ph==='intro')render()});
+  $('lang').addEventListener('click',function(){if(isExamRoute())render()});
   route();
 })();
 </script>
@@ -2311,6 +2495,7 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
      ['Lprint("Done");','lprint("Done");','الأمر بحروف صغيرة','The command is lowercase']])
   ];
   window.OMEGA_CMDS=CMDS;
+  window.OMEGA_DEFAULTS=window.OMEGA_DEFAULTS||{};window.OMEGA_DEFAULTS.LIBRARY=LIBRARY;window.OMEGA_DEFAULTS.CMDS=CMDS;
 
   /* ===== helpers ===== */
   var LABNAME={1:['لاب 1','Lab 1'],2:['لاب 2','Lab 2'],3:['لاب 3','Lab 3'],4:['لاب 4','Lab 4']};
@@ -2334,7 +2519,28 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
   }
 
   /* ===== command finder view ===== */
-  var F={q:'',lab:0,pkg:false,open:{}};
+  var F={q:'',lab:0,pkg:false,open:{},slug:'math291'};
+  function indexItem(c,i){
+    c.i=i;c.nn=nz(c.n);c.nc=compact(c.n);
+    c.kw=nz(c.n+' '+c.k);c.kc=compact(c.n+' '+c.k);
+    c.hay=nz([c.n,c.k,c.d[0],c.d[1],c.p?('with('+c.p+') '+c.p):''].concat((c.f||[]).map(function(f){return f[0]+' '+f[1]+' '+f[2]})).concat((c.m||[]).map(function(m){return m[0]+' '+m[1]})).join(' '));
+    c.hc=compact(c.hay);
+  }
+  function activeRefInfo(){
+    var d=(window.OmegaCMS&&OmegaCMS.getReferenceData)?OmegaCMS.getReferenceData(F.slug):null;
+    if(d&&d.items&&d.items.length){
+      d.items.forEach(function(c,i){if(c.hay==null)indexItem(c,i)});
+      return d;
+    }
+    if(F.slug==='math291')return {config:{badge:'MATH 291 · COMMANDS',title_ar:'باحث أوامر Maple',title_en:'Maple command finder',sub_ar:'كل أوامر المادة من اللاب 1 لـ 4: الصيغة، مثال بالناتج، والأخطاء الشائعة اللي بتيجي بالامتحان.',sub_en:'Every command from Labs 1 to 4: the form, an example with its output, and the common mistakes that come up in exams.',dep_ar:'بحتاج حزمة',dep_en:'Needs a package',dep_prefix:'with(',dep_suffix:')'},categories:LABNAME,items:CMDS};
+    return null;
+  }
+  function activeLibInfo(slug){
+    var d=(window.OmegaCMS&&OmegaCMS.getResources)?OmegaCMS.getResources(slug):null;
+    if(d&&d.length)return d;
+    if(slug==='math291')return LIBRARY;
+    return null;
+  }
   function match(c,q){
     if(!q)return 1;
     var toks=nz(q).split(/\s+/).filter(Boolean),s=0,qc=compact(q);
@@ -2350,8 +2556,9 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
     return s;
   }
   function results(){
+    var info=activeRefInfo(),items=info?info.items:[];
     var r=[];
-    CMDS.forEach(function(c){
+    items.forEach(function(c){
       if(F.lab&&c.l!==F.lab)return;if(F.pkg&&!c.p)return;
       var s=match(c,F.q);if(s>0)r.push({c:c,s:s});
     });
@@ -2364,8 +2571,9 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
     var h=el('button','cmh');h.type='button';h.setAttribute('aria-expanded',open?'true':'false');
     var t=el('div','cmt');
     var nm=el('code','cmn',c.n);nm.dir='ltr';t.appendChild(nm);
-    var bd=el('span','bdg',P(LABNAME[c.l]));t.appendChild(bd);
-    if(c.p){var pk=el('span','bdg pk','with('+c.p+')');pk.dir='ltr';t.appendChild(pk)}
+    var _inf=activeRefInfo(),_cats=(_inf&&_inf.categories)||LABNAME,_cfg=(_inf&&_inf.config)||{};
+    var bd=el('span','bdg',P(_cats[c.l]||['قسم '+c.l,'Section '+c.l]));t.appendChild(bd);
+    if(c.p){var _dp=(_cfg.dep_prefix!=null?_cfg.dep_prefix:'with(')+c.p+(_cfg.dep_suffix!=null?_cfg.dep_suffix:')');var pk=el('span','bdg pk',_dp);pk.dir='ltr';t.appendChild(pk)}
     h.appendChild(t);
     h.appendChild(el('p','cmd',P(c.d)));
     h.appendChild(el('span','chev','⌄'));
@@ -2402,8 +2610,9 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
   }
   function drawList(){
     var box=$('cfl');if(!box)return;box.textContent='';
+    var info=activeRefInfo(),tot=info?info.items.length:0;
     var r=results();
-    $('cfc').textContent=L('النتائج: ','Results: ')+r.length+' / '+CMDS.length;
+    $('cfc').textContent=L('النتائج: ','Results: ')+r.length+' / '+tot;
     if(!r.length){
       var e=el('div','empty');e.appendChild(el('b',null,L('ما لقينا أمر بهالاسم.','No command matches that.')));
       e.appendChild(el('p',null,L('جرّب اسم الأمر بالإنجليزي (مثل limit أو plot)، أو كلمة بالعربي مثل: نهاية، تكامل، رسم، مصفوفة.','Try the command name (such as limit or plot), or a word such as limit, integral, plot or array.')));
@@ -2413,18 +2622,27 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
   }
   function renderCmds(){
     var c=$('cf');if(!c)return;c.textContent='';
-    if(window.OMEGA&&OMEGA.hasAccess&&!OMEGA.hasAccess('math291')){
+    var backHref=(window.OmegaCMS&&OmegaCMS.courseHash)?OmegaCMS.courseHash(F.slug):'#math291';
+    if(window.OMEGA&&OMEGA.hasAccess&&!OMEGA.hasAccess(F.slug)){
       var lk=el('div','lockbox');lk.appendChild(el('span','qbadge',L('مساق مدفوع','PAID COURSE')));
-      lk.appendChild(el('h3',null,L('باحث الأوامر متاح لمشتركي Math 291','The command finder is available to Math 291 subscribers')));
-      var ba=el('a','btn p',L('الذهاب لصفحة Math 291','Go to Math 291'));ba.href='#math291';ba.style.alignSelf='flex-start';lk.appendChild(ba);
+      lk.appendChild(el('h3',null,L('هذه الأداة متاحة لمشتركي المساق','This tool is available to course subscribers')));
+      var ba=el('a','btn p',L('الذهاب لصفحة المساق','Go to course page'));ba.href=backHref;ba.style.alignSelf='flex-start';lk.appendChild(ba);
       c.appendChild(lk);return;
     }
+    var info=activeRefInfo();
+    if(!info){
+      if(window.OmegaCMS&&!OmegaCMS.getBundle(F.slug)){c.appendChild(el('div','empty',L('جاري التحميل...','Loading...')));OmegaCMS.loadCourseBundle(F.slug);return}
+      var top0=el('div','vtop');var bk0=el('a','btn',L('رجوع للمساق','Back to the course'));bk0.href=backHref;top0.appendChild(bk0);c.appendChild(top0);
+      c.appendChild(el('div','empty',L('لا توجد بنود مضافة في الباحث الذكي لهذا المساق بعد.','No items added to the smart finder for this course yet.')));
+      return;
+    }
+    var cfg=info.config||{};
     var top=el('div','vtop');
-    var bk=el('a','btn',L('رجوع للمساق','Back to the course'));bk.href='#math291';top.appendChild(bk);c.appendChild(top);
+    var bk=el('a','btn',L('رجوع للمساق','Back to the course'));bk.href=backHref;top.appendChild(bk);c.appendChild(top);
     var hd=el('div','qi');
-    hd.appendChild(el('span','qbadge','MATH 291 · COMMANDS'));
-    hd.appendChild(el('h2',null,L('باحث أوامر Maple','Maple command finder')));
-    hd.appendChild(el('p','sub',L('كل أوامر المادة من اللاب 1 لـ 4: الصيغة، مثال بالناتج، والأخطاء الشائعة اللي بتيجي بالامتحان.','Every command from Labs 1 to 4: the form, an example with its output, and the common mistakes that come up in exams.')));
+    hd.appendChild(el('span','qbadge',cfg.badge||'SMART FINDER'));
+    hd.appendChild(el('h2',null,en()?(cfg.title_en||cfg.title_ar||'Smart finder'):(cfg.title_ar||cfg.title_en||'الباحث الذكي')));
+    hd.appendChild(el('p','sub',en()?(cfg.sub_en||cfg.sub_ar||''):(cfg.sub_ar||cfg.sub_en||'')));
     c.appendChild(hd);
     var sb=el('div','srch');
     var lab=el('label','sr-only',L('ابحث عن أمر','Search for a command'));lab.htmlFor='cfq';sb.appendChild(lab);
@@ -2437,12 +2655,12 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
     var kb=el('kbd','kbh','/');kb.setAttribute('aria-hidden','true');sb.appendChild(kb);
     c.appendChild(sb);
     var fl=el('div','fchips');fl.setAttribute('role','group');fl.setAttribute('aria-label',L('تصفية حسب اللاب','Filter by lab'));
-    [[0,L('الكل','All')],[1,P(LABNAME[1])],[2,P(LABNAME[2])],[3,P(LABNAME[3])],[4,P(LABNAME[4])]].forEach(function(o){
+    [[0,L('الكل','All')]].concat(Object.keys((info&&info.categories)||LABNAME).sort(function(a,b){return (+a)-(+b)}).map(function(k){return [+k,P(((info&&info.categories)||LABNAME)[k])]})).forEach(function(o){
       var b=el('button','mk'+(F.lab===o[0]?' on':''),o[1]);b.type='button';b.setAttribute('aria-pressed',F.lab===o[0]?'true':'false');
       b.addEventListener('click',function(){F.lab=o[0];fl.querySelectorAll('.mk[data-l]').forEach(function(x){var on=+x.dataset.l===F.lab;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false')});drawList()});
       b.dataset.l=o[0];fl.appendChild(b);
     });
-    var pb=el('button','mk'+(F.pkg?' on':''),L('بحتاج حزمة','Needs a package'));pb.type='button';pb.setAttribute('aria-pressed',F.pkg?'true':'false');
+    var pb=el('button','mk'+(F.pkg?' on':''),en()?(cfg.dep_en||'Needs a package'):(cfg.dep_ar||'بحتاج حزمة'));pb.type='button';pb.setAttribute('aria-pressed',F.pkg?'true':'false');
     pb.addEventListener('click',function(){F.pkg=!F.pkg;pb.classList.toggle('on',F.pkg);pb.setAttribute('aria-pressed',F.pkg?'true':'false');drawList()});
     fl.appendChild(pb);c.appendChild(fl);
     var cnt=el('p','cfc');cnt.id='cfc';cnt.setAttribute('aria-live','polite');c.appendChild(cnt);
@@ -2453,21 +2671,29 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
   /* ===== library view ===== */
   function renderLib(){
     var c=$('lb');if(!c)return;c.textContent='';
-    if(window.OMEGA&&OMEGA.hasAccess&&!OMEGA.hasAccess('math291')){
+    var backHref=(window.OmegaCMS&&OmegaCMS.courseHash)?OmegaCMS.courseHash(F.slug):'#math291';
+    if(window.OMEGA&&OMEGA.hasAccess&&!OMEGA.hasAccess(F.slug)){
       var lk=el('div','lockbox');lk.appendChild(el('span','qbadge',L('مساق مدفوع','PAID COURSE')));
-      lk.appendChild(el('h3',null,L('مكتبة المساق متاحة لمشتركي Math 291','The course library is available to Math 291 subscribers')));
-      var ba=el('a','btn p',L('الذهاب لصفحة Math 291','Go to Math 291'));ba.href='#math291';ba.style.alignSelf='flex-start';lk.appendChild(ba);
+      lk.appendChild(el('h3',null,L('مكتبة المساق متاحة لمشتركي المساق','The course library is available to course subscribers')));
+      var ba=el('a','btn p',L('الذهاب لصفحة المساق','Go to course page'));ba.href=backHref;ba.style.alignSelf='flex-start';lk.appendChild(ba);
       c.appendChild(lk);return;
     }
     var top=el('div','vtop');
-    var bk=el('a','btn',L('رجوع للمساق','Back to the course'));bk.href='#math291';top.appendChild(bk);c.appendChild(top);
+    var bk=el('a','btn',L('رجوع للمساق','Back to the course'));bk.href=backHref;top.appendChild(bk);c.appendChild(top);
+    var items=activeLibInfo(F.slug);
+    if(!items){
+      if(window.OmegaCMS&&!OmegaCMS.getBundle(F.slug)){c.appendChild(el('div','empty',L('جاري تحميل المكتبة...','Loading library...')));OmegaCMS.loadCourseBundle(F.slug);return}
+      c.appendChild(el('div','empty',L('لا توجد ملفات في مكتبة هذا المساق بعد.','No files in this course library yet.')));
+      return;
+    }
+    var dc=(window.OMEGA&&OMEGA.getDbCourse)?OMEGA.getDbCourse(F.slug):null;
     var hd=el('div','qi');
-    hd.appendChild(el('span','qbadge','MATH 291 · LIBRARY'));
+    hd.appendChild(el('span','qbadge',(dc?String(dc.title||dc.slug).toUpperCase():'MATH 291')+' · LIBRARY'));
     hd.appendChild(el('h2',null,L('مكتبة المساق','Course library')));
     hd.appendChild(el('p','sub',L('ملفات اللابات والمراجعة والملخصات. افتحها بالمتصفح أو نزّلها على جهازك.','Lab files, the review and the summaries. Open them in the browser or download them.')));
     c.appendChild(hd);
     var g=el('div','lbg');
-    LIBRARY.forEach(function(it){
+    items.forEach(function(it){
       var a=el('article','lbc');
       var cv=el('a','lbi');cv.href=it.f;cv.target='_blank';cv.rel='noopener';cv.setAttribute('aria-label',L('افتح ','Open ')+P(it.t));
       var im=el('img');im.src=it.img;im.alt='';im.loading='lazy';im.width=360;im.height=270;cv.appendChild(im);
@@ -2482,20 +2708,32 @@ body[data-view="course2"] .hero,body[data-view="course2"] .mq,body[data-view="co
       bd.appendChild(r);a.appendChild(bd);g.appendChild(a);
     });
     c.appendChild(g);
-    var tip=el('div','hint');tip.appendChild(el('span',null,L('بدك تراجع أمر بسرعة؟ جرّب باحث الأوامر.','Need to check a command fast? Try the command finder.')));
-    var tb=el('a','btn p',L('باحث الأوامر','Command finder'));tb.href='#math291-commands';tip.appendChild(tb);c.appendChild(tip);
+    var _hasRef=F.slug==='math291'||!!(dc&&dc.features&&dc.features.reference);
+    if(_hasRef){var tip=el('div','hint');tip.appendChild(el('span',null,L('بدك تراجع بسرعة؟ جرّب الباحث الذكي للمساق.','Need a quick lookup? Try the course smart finder.')));
+    var tb=el('a','btn p',L('الباحث الذكي','Smart finder'));tb.href=(window.OmegaCMS&&OmegaCMS.toolHash)?OmegaCMS.toolHash(F.slug,'commands'):'#math291-commands';tip.appendChild(tb);c.appendChild(tip);}
   }
 
   function route(){
     var h=location.hash;
-    if(h==='#math291-commands')renderCmds();
-    else if(h==='#math291-library')renderLib();
+    var p=(window.OmegaCMS&&OmegaCMS.parseHash)?OmegaCMS.parseHash(h):null;
+    if(h==='#math291-commands'||(p&&p.view==='cmds')){
+      var ns=(p&&p.slug)?OmegaCMS.normSlug(p.slug):'math291';
+      if(ns!==F.slug){F.slug=ns;F.q='';F.lab=0;F.pkg=false;F.open={}}
+      if(window.OmegaCMS&&!OmegaCMS.getBundle(F.slug))OmegaCMS.loadCourseBundle(F.slug);
+      renderCmds();
+    }else if(h==='#math291-library'||(p&&p.view==='lib')){
+      F.slug=(p&&p.slug)?OmegaCMS.normSlug(p.slug):'math291';
+      if(window.OmegaCMS&&!OmegaCMS.getBundle(F.slug))OmegaCMS.loadCourseBundle(F.slug);
+      renderLib();
+    }
   }
   window.addEventListener('hashchange',route);
   window.addEventListener('omega:state',route);
+  window.addEventListener('omega:bundle',route);
   $('lang').addEventListener('click',function(){route()});
   document.addEventListener('keydown',function(e){
-    if(location.hash!=='#math291-commands')return;
+    var p=(window.OmegaCMS&&OmegaCMS.parseHash)?OmegaCMS.parseHash(location.hash):null;
+    if(location.hash!=='#math291-commands'&&!(p&&p.view==='cmds'))return;
     var t=document.activeElement&&document.activeElement.tagName;
     if(e.key==='/'&&t!=='INPUT'&&t!=='TEXTAREA'){var i=$('cfq');if(i){e.preventDefault();i.focus()}}
   });
