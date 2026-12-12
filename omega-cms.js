@@ -313,11 +313,9 @@
     var b=getBundle(slug);
     if(!b)return null;
     var quizAss=b.assessments.filter(function(a){return a.kind==='quiz'&&a.is_published!==false})[0]||null;
-    var mcqs=b.questions.filter(function(q){
-      if(q.is_published===false||q.q_type!=='mcq')return false;
-      if(quizAss)return q.assessment_id===quizAss.id;
-      return true;
-    });
+    var allMcqs=b.questions.filter(function(q){return q.is_published!==false&&q.q_type==='mcq'&&Array.isArray(q.options)&&q.options.length>=2});
+    var mcqs=quizAss?allMcqs.filter(function(q){return q.assessment_id===quizAss.id}):allMcqs;
+    if(!mcqs.length)mcqs=allMcqs;
     if(!mcqs.length)return null;
     var bank=mcqs.map(function(q){
       return {
@@ -340,33 +338,33 @@
     var b=getBundle(slug);
     if(!b)return null;
     var examAss=b.assessments.filter(function(a){return a.kind==='exam'&&a.is_published!==false})[0]||null;
+    var hasDedicated=!!(examAss&&b.questions.some(function(x){return x.is_published!==false&&x.q_type!=='mcq'&&x.assessment_id===examAss.id}));
     var qs=b.questions.filter(function(q){
-      if(q.is_published===false)return false;
-      if(q.q_type==='mcq')return false;
-      if(examAss&&b.questions.some(function(x){return x.assessment_id===examAss.id})){
-        return q.assessment_id===examAss.id;
-      }
-      return q.q_type==='out'||q.q_type==='err'||q.q_type==='code';
+      if(q.is_published===false||q.q_type==='mcq')return false;
+      if(hasDedicated)return q.assessment_id===examAss.id;
+      return !q.assessment_id&&(q.q_type==='out'||q.q_type==='err'||q.q_type==='code'||q.q_type==='essay');
     });
     if(!qs.length)return null;
-    var pools={out:[],err:[],code:[]};
+    var pools={out:[],err:[],code:[],essay:[]};
+    var cfg=(examAss&&examAss.config)||{};
+    var pts=Object.assign({out:4,err:4,code:8,essay:10},cfg.pts||{});
+    var cnt=Object.assign({out:8,err:7,code:5,essay:5},cfg.cnt||{});
     qs.forEach(function(q){
-      var k=(q.q_type==='out'||q.q_type==='err'||q.q_type==='code')?q.q_type:'code';
+      var k=(q.q_type==='out'||q.q_type==='err'||q.q_type==='code'||q.q_type==='essay')?q.q_type:'essay';
       pools[k].push({
         k:k,
         p:[q.prompt_ar||q.prompt_en||'',q.prompt_en||q.prompt_ar||''],
         c:q.code_snippet||'',
         a:q.answer_code||'',
         n:[q.explanation_ar||q.explanation_en||'',q.explanation_en||q.explanation_ar||''],
-        marks:Number(q.marks)||(k==='code'?8:4)
+        marks:(q.marks!=null&&Number(q.marks)>0)?Number(q.marks):(Number(pts[k])||4)
       });
     });
-    var cfg=(examAss&&examAss.config)||{};
     return {
       assessment:examAss,
       duration:((examAss&&examAss.duration_minutes)||50)*60,
-      pts:cfg.pts||{out:4,err:4,code:8},
-      cnt:cfg.cnt||{out:8,err:7,code:5},
+      pts:pts,
+      cnt:cnt,
       pools:pools
     };
   }
@@ -515,6 +513,35 @@
     d.appendChild(top);
     d.appendChild(el('p','qp',en()?(q.prompt_en||q.prompt_ar):(q.prompt_ar||q.prompt_en)));
     if(q.code_snippet)d.appendChild(el('pre','cd',q.code_snippet));
+
+    if(q.q_type==='mcq'&&Array.isArray(q.options)&&q.options.length>=2){
+      var ops=el('div','opts');ops.style.marginTop='10px';
+      var fb=el('div','fb');fb.hidden=true;
+      var cor=Number(q.correct_index)||0;
+      var btns=[];
+      q.options.forEach(function(o,oi){
+        var b=el('button','opt');b.type='button';
+        b.appendChild(el('span','kb',String(oi+1)));
+        var tx=el('span','ot'+(typeof o==='string'?' mono':''),P(o));b.appendChild(tx);
+        b.addEventListener('click',function(){
+          btns.forEach(function(x,xi){
+            x.disabled=true;
+            if(xi===cor)x.classList.add('good');
+            else if(xi===oi)x.classList.add('bad');
+            else x.classList.add('dim');
+          });
+          var ok=(oi===cor);
+          fb.hidden=false;fb.className='fb '+(ok?'yes':'no');fb.textContent='';
+          fb.appendChild(el('b',null,ok?L('إجابة صحيحة!','Correct!'):L('إجابة غير دقيقة','Not quite')));
+          var exp0=en()?(q.explanation_en||q.explanation_ar):(q.explanation_ar||q.explanation_en);
+          if(exp0)fb.appendChild(el('p',null,exp0));
+        });
+        btns.push(b);ops.appendChild(b);
+      });
+      d.appendChild(ops);d.appendChild(fb);
+      return d;
+    }
+
     var de=el('details','an');
     de.appendChild(el('summary',null,L('إظهار الجواب','Show answer')));
     var ab=el('div','ab');

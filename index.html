@@ -476,6 +476,21 @@ body[data-view="dyncourse"] .hero,body[data-view="dyncourse"] .mq,body[data-view
 :root[data-theme="light"] .subbox,:root[data-theme="light"] .lrow{background:rgba(21,14,58,.04)}
 :root[data-theme="light"] .subbox h5,:root[data-theme="light"] .cinst,:root[data-theme="light"] .ftag.on{color:#0a7690}
 @media(max-width:720px){.fgrid{grid-template-columns:1fr}}
+
+/* PHASE 3 ASSESSMENTS: question bank filters, MCQ option builder & attempt rows */
+.qfbar{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px;margin-bottom:14px}
+.qitem{gap:10px}
+.qoptsv{display:flex;gap:8px;flex-wrap:wrap}
+.qoptchip{padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--glass);font-size:12px;color:var(--mute);max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.qoptchip.ok{border-color:#2ee6a0;color:#2ee6a0;background:rgba(46,230,160,.14);font-weight:600}
+.moptrow{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center}
+.moptnum{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;cursor:pointer}
+.moptnum input{width:17px;height:17px;accent-color:var(--m);cursor:pointer;margin:0}
+.moptrow input[hidden]{display:none}
+.xa.essay{font-family:"Readex Pro",Tahoma,sans-serif;direction:inherit;text-align:start}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .qoptchip.ok{color:#0b8a5c;border-color:#0b8a5c}}
+:root[data-theme="light"] .qoptchip.ok{color:#0b8a5c;border-color:#0b8a5c}
+@media(max-width:720px){.qfbar{grid-template-columns:1fr}.moptrow{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -672,9 +687,10 @@ body[data-view="dyncourse"] .hero,body[data-view="dyncourse"] .mq,body[data-view
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-client.js?v=2"></script>
-<script src="omega-cms.js?v=2"></script>
-<script src="omega-admin.js?v=2"></script>
+<script src="supabase-client.js?v=3"></script>
+<script src="omega-cms.js?v=3"></script>
+<script src="omega-assessments.js?v=3"></script>
+<script src="omega-admin.js?v=3"></script>
 <script>
 (function(){
   var sb=(typeof omegaDB!=='undefined'&&omegaDB)?omegaDB:null;
@@ -1059,17 +1075,17 @@ body[data-view="dyncourse"] .hero,body[data-view="dyncourse"] .mq,body[data-view
     renderDash:function(){if(!$('dash').hidden)render()},
     quizBest:function(){var u=user();return u?(Number(u.quizBest)||0):0},
     open:function(m){open(m||'in')},
-    saveExam:function(scoreVal,totalQ,durSec){
+    saveExam:function(scoreVal,totalQ,durSec,courseSlug){
       var u=user();if(!u)return Promise.resolve(false);
+      var sl=normSlug(courseSlug||COURSE.id);
       var num=Number(scoreVal)||0;
-      u.exam.best=Math.max(Number(u.exam.best)||0,num);
-      u.exam.n=(u.exam.n||0)+1;
-      if(!isCoursePaid(COURSE.id))u.enr[COURSE.id]=true;
+      if(sl==='math291'){u.exam.best=Math.max(Number(u.exam.best)||0,num);u.exam.n=(u.exam.n||0)+1}
+      if(!isCoursePaid(sl))u.enr[sl]=true;
       touch(u);
       var p1=persistProgress(u);
       var p2=sb?sb.from('exam_attempts').insert({
         user_id:u.id,
-        course_slug:COURSE.id,
+        course_slug:sl,
         exam_type:'midterm',
         score:num,
         total_questions:Number(totalQ)||20,
@@ -1077,16 +1093,17 @@ body[data-view="dyncourse"] .hero,body[data-view="dyncourse"] .mq,body[data-view
       }).then(function(res){return !res.error}).catch(function(){return false}):Promise.resolve(false);
       return Promise.all([p1,p2]).then(function(arr){return !!(arr[0]||arr[1])});
     },
-    saveQuiz:function(scoreVal,totalQ){
+    saveQuiz:function(scoreVal,totalQ,courseSlug){
       var u=user();if(!u)return Promise.resolve(false);
+      var sl=normSlug(courseSlug||COURSE.id);
       var num=Number(scoreVal)||0;
-      u.quizBest=Math.max(Number(u.quizBest)||0,num);
-      if(!isCoursePaid(COURSE.id))u.enr[COURSE.id]=true;
+      if(sl==='math291')u.quizBest=Math.max(Number(u.quizBest)||0,num);
+      if(!isCoursePaid(sl))u.enr[sl]=true;
       touch(u);
       var p1=persistProgress(u);
       var p2=sb?sb.from('exam_attempts').insert({
         user_id:u.id,
-        course_slug:COURSE.id,
+        course_slug:sl,
         exam_type:'quiz',
         score:num,
         total_questions:Number(totalQ)||10,
@@ -1876,8 +1893,9 @@ body[data-view="dyncourse"] .hero,body[data-view="dyncourse"] .mq,body[data-view
   var CUR_SLUG='math291';
   function activeQuizCfg(){var c=(window.OmegaCMS&&OmegaCMS.getQuizConfig)?OmegaCMS.getQuizConfig(CUR_SLUG):null;if(c&&c.bank&&c.bank.length)return c;if(CUR_SLUG==='math291')return {assessment:null,total:TOTAL,time:TIME,bank:BANK};return null}
   var S={ph:'intro',i:0,qs:[],score:0,streak:0,maxStreak:0,right:0,ans:[],done:false,sel:-1,left:TIME,timer:null,newBest:false,pts:0,ok:false,total:TOTAL,time:TIME};
-  function bestGet(){var loc=0;try{loc=+localStorage.getItem(KEY)||0}catch(e){}var rem=(window.OMEGA&&OMEGA.quizBest)?OMEGA.quizBest():0;return Math.max(loc,rem)}
-  function bestSet(v){try{localStorage.setItem(KEY,String(v))}catch(e){}}
+  function bestKey(){return CUR_SLUG==='math291'?KEY:(KEY+'_'+CUR_SLUG)}
+  function bestGet(){var loc=0;try{loc=+localStorage.getItem(bestKey())||0}catch(e){}var rem=(CUR_SLUG==='math291'&&window.OMEGA&&OMEGA.quizBest)?OMEGA.quizBest():0;return Math.max(loc,rem)}
+  function bestSet(v){try{localStorage.setItem(bestKey(),String(v))}catch(e){}}
   function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
   function start(){
     var cfg=activeQuizCfg();if(!cfg)return;
@@ -1906,7 +1924,7 @@ body[data-view="dyncourse"] .hero,body[data-view="dyncourse"] .mq,body[data-view
   }
   function finish(){
     clearInterval(S.timer);S.ph='end';var b=bestGet();S.newBest=S.score>b;if(S.newBest)bestSet(S.score);
-    if(window.OMEGA&&OMEGA.user&&OMEGA.user()&&OMEGA.saveQuiz)OMEGA.saveQuiz(S.score,S.total);
+    if(window.OMEGA&&OMEGA.user&&OMEGA.user()&&OMEGA.saveQuiz)OMEGA.saveQuiz(S.score,S.total,CUR_SLUG);
     render();
     if(S.right>=Math.ceil(S.total*.8)&&!matchMedia('(prefers-reduced-motion:reduce)').matches)confetti();
   }
@@ -1961,9 +1979,11 @@ body[data-view="dyncourse"] .hero,body[data-view="dyncourse"] .mq,body[data-view
     }
   }
   function rank(){
-    var r=S.right;
-    if(r===10)return L('أسطورة Maple','Maple Legend');if(r>=8)return L('خبير Maple','Maple Master');
-    if(r>=6)return L('نجم صاعد','Rising Star');if(r>=4)return L('على الطريق','Getting There');return L('كمّل تدريب','Keep Practicing');
+    var pct=S.total?(S.right/S.total):0;
+    var dc=(window.OMEGA&&OMEGA.getDbCourse)?OMEGA.getDbCourse(CUR_SLUG):null;
+    var cn=(CUR_SLUG==='math291')?'Maple':(dc?(dc.title||dc.slug):CUR_SLUG);
+    if(pct>=1)return L('أسطورة '+cn,cn+' Legend');if(pct>=.8)return L('خبير '+cn,cn+' Master');
+    if(pct>=.6)return L('نجم صاعد','Rising Star');if(pct>=.4)return L('على الطريق','Getting There');return L('كمّل تدريب','Keep Practicing');
   }
   function end(c){
     var b=el('div','qi');
@@ -2039,31 +2059,39 @@ body[data-view="dyncourse"] .hero,body[data-view="dyncourse"] .mq,body[data-view
   function L(a,e){return en()?e:a}
   function P(x){return Array.isArray(x)?x[en()?1:0]:x}
   function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
-  var DUR=50*60,PTS={out:4,err:4,code:8},CNT={out:8,err:7,code:5};
-  var SEC={out:['اشرح الكود واكتب الناتج','Explain the code and write the result'],err:['اكتشف الخطأ وصححه','Find the error and fix it'],code:['اكتب الكود المطلوب','Write the required code']};
+  var DUR=50*60,PTS={out:4,err:4,code:8,essay:10},CNT={out:8,err:7,code:5,essay:5};
+  var TYPES=['out','err','code','essay'];
+  var SEC={
+    out:['اشرح الكود واكتب الناتج','Explain the code and write the result'],
+    err:['اكتشف الخطأ وصححه','Find the error and fix it'],
+    code:['اكتب الكود المطلوب','Write the required code'],
+    essay:['سؤال مقالي / برهان / حل مسألة','Essay / proof / problem solving']
+  };
   var E={ph:'intro',qs:[],ans:[],mark:[],auto:[],cur:0,t0:0,used:0,timer:null,tEl:null,saved:false,confirm:false,refs:null};
   function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
   function norm(s){return String(s||'').replace(/[\s;]+/g,'')}
-  function total(){return E.qs.reduce(function(a,q){return a+PTS[q.k]},0)}
-  function score(){return E.qs.reduce(function(a,q,i){return a+PTS[q.k]*(E.mark[i]||0)},0)}
+  function qPts(q){return (q&&q.marks!=null&&Number(q.marks)>0)?Number(q.marks):(Number(PTS[q.k])||4)}
+  function total(){return E.qs.reduce(function(a,q){return a+qPts(q)},0)}
+  function score(){return E.qs.reduce(function(a,q,i){return a+qPts(q)*(E.mark[i]||0)},0)}
   var EX_SLUG='math291';
   function activeExamCfg(){
     var c=(window.OmegaCMS&&OmegaCMS.getExamConfig)?OmegaCMS.getExamConfig(EX_SLUG):null;
-    if(c&&((c.pools.out.length+c.pools.err.length+c.pools.code.length)>0))return c;
+    if(c&&((c.pools.out.length+c.pools.err.length+c.pools.code.length+(c.pools.essay?c.pools.essay.length:0))>0))return c;
     return null;
   }
   function build(){
     var cfg=activeExamCfg();
     if(cfg){
-      DUR=cfg.duration||50*60;PTS=cfg.pts||{out:4,err:4,code:8};CNT=cfg.cnt||{out:8,err:7,code:5};
-      var res=[];['out','err','code'].forEach(function(k){shuffle(cfg.pools[k]||[]).slice(0,CNT[k]).forEach(function(x){res.push(x)})});
+      DUR=cfg.duration||50*60;PTS=Object.assign({out:4,err:4,code:8,essay:10},cfg.pts||{});CNT=Object.assign({out:8,err:7,code:5,essay:5},cfg.cnt||{});
+      var res=[];TYPES.forEach(function(k){var lim=Number(CNT[k])||0;if(lim>0)shuffle(cfg.pools[k]||[]).slice(0,lim).forEach(function(x){res.push(x)})});
+      if(!res.length){TYPES.forEach(function(k){shuffle(cfg.pools[k]||[]).forEach(function(x){res.push(x)})})}
       return res;
     }
     if(EX_SLUG!=='math291')return [];
-    DUR=50*60;PTS={out:4,err:4,code:8};CNT={out:8,err:7,code:5};
-    var pools={out:[],err:[],code:[]};
-    (window.OMEGA_LABS||[]).forEach(function(lb,li){lb.q.forEach(function(q){pools[q[0]].push({k:q[0],p:q[1],c:q[2],a:q[3],n:q[4],lab:li})})});
-    var out=[];['out','err','code'].forEach(function(k){shuffle(pools[k]).slice(0,CNT[k]).forEach(function(x){out.push(x)})});
+    DUR=50*60;PTS={out:4,err:4,code:8,essay:10};CNT={out:8,err:7,code:5,essay:0};
+    var pools={out:[],err:[],code:[],essay:[]};
+    (window.OMEGA_LABS||[]).forEach(function(lb,li){lb.q.forEach(function(q){pools[q[0]].push({k:q[0],p:q[1],c:q[2],a:q[3],n:q[4],marks:PTS[q[0]],lab:li})})});
+    var out=[];TYPES.forEach(function(k){shuffle(pools[k]).slice(0,CNT[k]).forEach(function(x){out.push(x)})});
     return out;
   }
   function start(){
@@ -2079,7 +2107,7 @@ body[data-view="dyncourse"] .hero,body[data-view="dyncourse"] .mq,body[data-view
   function submit(){
     if(E.ph!=='q')return;clearInterval(E.timer);E.used=Math.min(DUR,Math.floor((Date.now()-E.t0)/1000));
     E.qs.forEach(function(q,i){
-      var m=q.a&&q.k!=='code'&&E.ans[i].trim()&&norm(E.ans[i])===norm(q.a);
+      var m=q.a&&q.k!=='code'&&q.k!=='essay'&&E.ans[i].trim()&&norm(E.ans[i])===norm(q.a);
       E.auto[i]=!!m;if(m)E.mark[i]=1;
     });
     E.ph='end';render();
@@ -2090,14 +2118,21 @@ body[data-view="dyncourse"] .hero,body[data-view="dyncourse"] .mq,body[data-view
     b.appendChild(el('span','qbadge',(ass&&ass.badge)||'MIDTERM EXAM'));
     b.appendChild(el('h2',null,ass?(en()?(ass.title_en||ass.title_ar):(ass.title_ar||ass.title_en)):L('اختبار الميد: 50 دقيقة','Midterm Exam: 50 minutes')));
     b.appendChild(el('p','sub',ass?(en()?(ass.description_en||ass.description_ar||''):(ass.description_ar||ass.description_en||'')):L('محاكاة لاختبار الميد بنفس أسلوب أسئلة السنوات والسلايد ومراجعة الميد.','A midterm simulation in the style of the past-year, slide and review questions.')));
+    var previewQs=build();
+    var pTotalQ=previewQs.length,pTotalM=previewQs.reduce(function(acc,q){return acc+qPts(q)},0);
+    var pDurMin=Math.round((DUR||3000)/60);
+    var rulesList=[L(pTotalQ+' سؤال بالمجموع '+pTotalM+' علامة، والأسئلة بتتغير كل محاولة.',pTotalQ+' questions worth '+pTotalM+' marks in total, and questions shuffle on every attempt.')];
+    TYPES.forEach(function(k){
+      var sub=previewQs.filter(function(q){return q.k===k});
+      if(sub.length){
+        var pm=qPts(sub[0]);
+        rulesList.push(L(sub.length+' أسئلة: '+SEC[k][0]+' ('+pm+' علامات لكل سؤال).',sub.length+' questions: '+SEC[k][1]+' ('+pm+' marks each).'));
+      }
+    });
+    rulesList.push(L('اكتب إجاباتك بنفسك. بالنهاية بتشوف الإجابة النموذجية وبتصحح حالك، وبنعلّم تلقائياً الإجابات المطابقة تماماً.','Type your answers yourself. At the end you see the model answers and grade yourself; exact matches are marked automatically.'));
+    rulesList.push(L('بينتهي الوقت لحاله بعد '+pDurMin+' دقيقة ويسلّم الاختبار تلقائياً.','The exam submits automatically when '+pDurMin+' minutes are up.'));
     var ul=el('ul','rules');
-    [L('20 سؤال بالمجموع 100 علامة، والأسئلة بتتغير كل محاولة.','20 questions worth 100 marks in total, and the questions change on every attempt.'),
-     L('8 أسئلة: اشرح الكود واكتب الناتج (4 علامات لكل سؤال).','8 questions: explain the code and write the result (4 marks each).'),
-     L('7 أسئلة: اكتشف الخطأ وصححه (4 علامات لكل سؤال).','7 questions: find the error and fix it (4 marks each).'),
-     L('5 أسئلة: اكتب الكود المطلوب من الوصف (8 علامات لكل سؤال).','5 questions: write the code from a description (8 marks each).'),
-     L('اكتب إجاباتك بنفسك. بالنهاية بتشوف الإجابة النموذجية وبتصحح حالك، وبنعلّم تلقائياً الإجابات المطابقة تماماً.','Type your answers yourself. At the end you see the model answers and grade yourself; exact matches are marked automatically.'),
-     L('بينتهي الوقت لحاله بعد 50 دقيقة ويسلّم الاختبار تلقائياً.','The exam submits automatically when 50 minutes are up.')
-    ].forEach(function(t){ul.appendChild(el('li',null,t))});
+    rulesList.forEach(function(t){ul.appendChild(el('li',null,t))});
     b.appendChild(ul);
     var u=window.OMEGA&&OMEGA.user();
     if(u&&u.exam&&u.exam.best)b.appendChild(el('p','bestl',L('أفضل نتيجة لك: ','Your best score: ')+u.exam.best+' / 100'));
@@ -2123,11 +2158,11 @@ body[data-view="dyncourse"] .hero,body[data-view="dyncourse"] .mq,body[data-view
       b.addEventListener('click',function(){E.cur=i;render()});nav.appendChild(b);
     });c.appendChild(nav);
     var card=el('div','xc');
-    var th=el('div','qt');th.appendChild(el('span','qn',String(E.cur+1)));th.appendChild(el('span','qk',P(SEC[q.k])+' · '+PTS[q.k]+' '+L('علامات','marks')));card.appendChild(th);
+    var th=el('div','qt');th.appendChild(el('span','qn',String(E.cur+1)));th.appendChild(el('span','qk',P(SEC[q.k]||SEC.essay)+' · '+qPts(q)+' '+L('علامات','marks')));card.appendChild(th);
     card.appendChild(el('p','qp xq',P(q.p)));
     if(q.c)card.appendChild(el('pre','cd',q.c));
-    var ta=el('textarea','xa');ta.value=E.ans[E.cur];ta.rows=q.k==='code'?9:6;ta.spellcheck=false;ta.setAttribute('autocapitalize','off');ta.setAttribute('autocomplete','off');ta.dir='ltr';
-    ta.placeholder=q.k==='err'?L('اكتب الأمر الصحيح، وسبب الخطأ إذا بدك','Write the corrected command (and the reason if you like)'):q.k==='out'?L('اشرح الكود واكتب الناتج','Explain the code and write the output'):L('اكتب الأوامر هنا','Write the commands here');
+    var ta=el('textarea','xa'+(q.k==='essay'?' essay':''));ta.value=E.ans[E.cur];ta.rows=(q.k==='code'||q.k==='essay')?9:6;ta.spellcheck=(q.k==='essay');ta.setAttribute('autocapitalize','off');ta.setAttribute('autocomplete','off');ta.dir=(q.k==='essay')?'auto':'ltr';
+    ta.placeholder=q.k==='err'?L('اكتب الأمر الصحيح، وسبب الخطأ إذا بدك','Write the corrected command (and the reason if you like)'):q.k==='out'?L('اشرح الكود واكتب الناتج','Explain the code and write the output'):q.k==='essay'?L('اكتب الحل أو البرهان هنا...','Write your solution or proof here...'):L('اكتب الأوامر هنا','Write the commands here');
     ta.setAttribute('aria-label',L('إجابتك','Your answer'));
     ta.addEventListener('input',function(){E.ans[E.cur]=ta.value;var b=nav.children[E.cur];if(ta.value.trim())b.classList.add('dn');else b.classList.remove('dn');E.cntEl.textContent=answered()+' / '+E.qs.length+' '+L('تمت الإجابة','answered')});
     card.appendChild(ta);
@@ -2138,9 +2173,9 @@ body[data-view="dyncourse"] .hero,body[data-view="dyncourse"] .mq,body[data-view
   }
   function grade(s){return s>=90?L('ممتاز','Excellent'):s>=75?L('جيد جداً','Very good'):s>=60?L('جيد','Good'):s>=50?L('مقبول','Pass'):L('كمّل تدريب','Keep practicing')}
   function refresh(){
-    var R=E.refs;if(!R)return;var s=score();R.score.textContent=String(s);R.grade.textContent=grade(s/total()*100);
-    ['out','err','code'].forEach(function(k){var got=0,all=0;E.qs.forEach(function(q,i){if(q.k===k){all+=PTS[k];got+=PTS[k]*(E.mark[i]||0)}});R.sec[k].textContent=got+' / '+all});
-    E.qs.forEach(function(q,i){R.btn[i].forEach(function(b,j){var v=[1,.5,0][j],on=(E.mark[i]===v)||(E.mark[i]===undefined&&v===0&&false);b.className='mk'+(E.mark[i]===v?' on':'');b.setAttribute('aria-pressed',E.mark[i]===v?'true':'false')})});
+    var R=E.refs;if(!R)return;var s=score(),tot=total()||1;R.score.textContent=String(s);R.grade.textContent=grade(s/tot*100);
+    TYPES.forEach(function(k){if(!R.sec[k])return;var got=0,all=0;E.qs.forEach(function(q,i){if(q.k===k){var p_=qPts(q);all+=p_;got+=p_*(E.mark[i]||0)}});R.sec[k].textContent=got+' / '+all});
+    E.qs.forEach(function(q,i){R.btn[i].forEach(function(b,j){var v=[1,.5,0][j];b.className='mk'+(E.mark[i]===v?' on':'');b.setAttribute('aria-pressed',E.mark[i]===v?'true':'false')})});
   }
   function end(c){
     var R={btn:[],sec:{}};E.refs=R;
@@ -2150,14 +2185,14 @@ body[data-view="dyncourse"] .hero,body[data-view="dyncourse"] .mq,body[data-view
     var gr=el('h2',null,'');R.grade=gr;b.appendChild(gr);
     var mn=Math.floor(E.used/60),sc=E.used%60;
     var st=el('div','chips2');
-    ['out','err','code'].forEach(function(k){var sp=el('span',null,'');var lab=el('b',null,P(SEC[k])+': ');sp.appendChild(lab);var v=el('i',null,'');R.sec[k]=v;sp.appendChild(v);st.appendChild(sp)});
+    TYPES.forEach(function(k){if(!E.qs.some(function(q){return q.k===k}))return;var sp=el('span',null,'');var lab=el('b',null,P(SEC[k])+': ');sp.appendChild(lab);var v=el('i',null,'');R.sec[k]=v;sp.appendChild(v);st.appendChild(sp)});
     st.appendChild(el('span',null,L('الوقت المستغرق: ','Time used: ')+mn+':'+(sc<10?'0':'')+sc));
     b.appendChild(st);
     b.appendChild(el('p','bestl',L('صحّح حالك: لكل سؤال اختر كامل أو جزئي أو صفر بعد ما تقارن إجابتك بالإجابة النموذجية.','Grade yourself: for each question choose full, half or none after comparing your answer with the model answer.')));
     var rv=el('div','rv2 xrev');
     E.qs.forEach(function(q,i){
       var card=el('div','xr');
-      var th=el('div','qt');th.appendChild(el('span','qn',String(i+1)));th.appendChild(el('span','qk',P(SEC[q.k])+' · '+PTS[q.k]+' '+L('علامات','marks')+(E.auto[i]?' · '+L('مطابقة تلقائية','auto-matched'):'')));card.appendChild(th);
+      var th=el('div','qt');th.appendChild(el('span','qn',String(i+1)));th.appendChild(el('span','qk',P(SEC[q.k]||SEC.essay)+' · '+qPts(q)+' '+L('علامات','marks')+(E.auto[i]?' · '+L('مطابقة تلقائية','auto-matched'):'')));card.appendChild(th);
       card.appendChild(el('p','qp',P(q.p)));
       if(q.c)card.appendChild(el('pre','cd',q.c));
       card.appendChild(el('div','xl2',L('إجابتك','Your answer')));
@@ -2178,7 +2213,7 @@ body[data-view="dyncourse"] .hero,body[data-view="dyncourse"] .mq,body[data-view
     sv.addEventListener('click',function(){
       if(!(window.OMEGA&&OMEGA.user())){msg.textContent=L('سجّل دخول أول، وبعدين اضغط احفظ.','Sign in first, then press Save.');OMEGA.open('in');return}
       sv.disabled=true;msg.textContent=L('جاري حفظ النتيجة...','Saving result...');
-      Promise.resolve(OMEGA.saveExam(score(),E.qs.length,E.used)).then(function(ok){
+      Promise.resolve(OMEGA.saveExam(score(),E.qs.length,E.used,EX_SLUG)).then(function(ok){
         sv.disabled=false;
         msg.textContent=ok?L('انحفظت النتيجة بحسابك.','Result saved to your account.'):L('تعذر حفظ النتيجة. جرّب مرة ثانية.','Could not save result. Try again.');
       });
