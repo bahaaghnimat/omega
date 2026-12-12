@@ -366,6 +366,14 @@
       });
       acts.appendChild(bCnt);
 
+      var bAss=el('button','ebtn',L('الاختبارات والأسئلة','Quizzes & Bank'));bAss.type='button';
+      bAss.addEventListener('click',function(){
+        S.contentCourseId=c.id;
+        S.tab='assessments';
+        renderCurrent();
+      });
+      acts.appendChild(bAss);
+
       if(st!=='coming_soon'){
         var bPre=el('a','ebtn',L('معاينة ↗','Preview ↗'));bPre.href=coursePreviewHref(c);bPre.style.textDecoration='none';
         acts.appendChild(bPre);
@@ -1426,7 +1434,7 @@
     sec.hidden=false;sec.textContent='';
 
     var admin=isAdmin();
-    if(!admin&&S.tab!=='courses'&&S.tab!=='content')S.tab='courses';
+    if(!admin&&S.tab!=='courses'&&S.tab!=='content'&&S.tab!=='assessments')S.tab='courses';
 
     var hdr=el('div','admh');
     var hl=el('div',null);
@@ -1462,7 +1470,8 @@
     // Tabs
     var tabDefs=[
       ['courses',(admin?L('استوديو المساقات','Courses Studio'):L('مساقاتي','My Courses'))+' ('+mc.length+')'],
-      ['content',L('محرر الدروس والوحدات','Modules & Lessons')]
+      ['content',L('محرر الدروس والوحدات','Modules & Lessons')],
+      ['assessments',L('الاختبارات وبنك الأسئلة','Quizzes & Exams')]
     ];
     if(admin){
       tabDefs.push(['site',L('نصوص الموقع','Site Texts')]);
@@ -1488,6 +1497,20 @@
     sec.appendChild(body);
     if(S.tab==='courses')renderCoursesTab(body);
     else if(S.tab==='content')renderContentTab(body);
+    else if(S.tab==='assessments'){
+      if(window.OmegaAssessments&&OmegaAssessments.render){
+        OmegaAssessments.render(body,{
+          courses:mc,
+          courseId:S.contentCourseId,
+          onCourseChange:function(cid){S.contentCourseId=cid},
+          profiles:S.profiles,
+          setMsg:setMsg,
+          syncCourse:syncAfterCourseChange
+        });
+      }else{
+        body.appendChild(el('div','empty',L('ملف omega-assessments.js غير محمّل.','omega-assessments.js is not loaded.')));
+      }
+    }
     else if(S.tab==='site'&&admin)renderSiteTab(body);
     else if(S.tab==='enrollments'&&admin)renderEnrollmentsTab(body);
     else if(S.tab==='engine'&&admin){
@@ -1499,6 +1522,7 @@
   function reset(){
     S.loaded=false;S.loading=false;S.profiles=[];S.instructors=[];S.enrollments=[];S.siteRows=[];
     S.editingCourse=null;S.editingModule=null;S.editingLesson=null;S.batchOpen=false;S.msg='';
+    if(window.OmegaAssessments&&OmegaAssessments.reset)OmegaAssessments.reset();
   }
 
   window.OmegaAdmin={
