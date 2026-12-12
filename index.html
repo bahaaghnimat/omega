@@ -433,6 +433,49 @@ body[data-view="dyncourse"] .hero,body[data-view="dyncourse"] .mq,body[data-view
 @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .mlog{background:rgba(21,14,58,.05)}:root:not([data-theme="dark"]) .mlogi{color:#0a7690}}
 :root[data-theme="light"] .mlog{background:rgba(21,14,58,.05)}
 :root[data-theme="light"] .mlogi{color:#0a7690}
+
+/* PHASE 2 STUDIO: courses studio, content builder & site texts */
+.lsub{display:block;font-size:13px;color:var(--mute);font-weight:300;margin-top:2px}
+.stbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.cstud{position:relative;overflow:hidden;padding-top:26px}
+.cacc{position:absolute;top:0;left:0;right:0;height:5px}
+.cbadgs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.cinst{color:var(--c);font-size:13px;font-weight:600}
+.cdesc{margin:0;color:var(--mute);font-size:13px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ftags{display:flex;gap:6px;flex-wrap:wrap}
+.ftag{padding:2px 10px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid var(--line);color:var(--mute)}
+.ftag.on{border-color:rgba(0,229,255,.45);color:var(--c);background:rgba(0,229,255,.1)}
+.edbox{border-color:rgba(124,77,255,.55);box-shadow:0 18px 50px -24px rgba(124,77,255,.55)}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.afld.full{grid-column:1/-1}
+.atxt{resize:vertical;min-height:70px;line-height:1.6}
+.gprev{height:44px;border-radius:14px;display:flex;align-items:center;padding:0 16px;font:800 15px "Unbounded",sans-serif;color:#fff;direction:ltr}
+.subbox{border-radius:18px;padding:16px;background:rgba(0,0,0,.16);border:1px solid var(--line);display:grid;gap:10px}
+.subbox h5{margin:0;font:600 15px "Readex Pro",sans-serif;color:var(--c)}
+.edsub{border-color:rgba(0,229,255,.4);margin-top:10px}
+.chkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.achk{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--glass);font-size:13px;font-weight:600;cursor:pointer;color:var(--ink)}
+.achk input{width:17px;height:17px;accent-color:var(--m);cursor:pointer;margin:0}
+.cbar{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.cbar>.afld{flex:1;min-width:240px}
+.mstack{display:grid;gap:14px}
+.mcard{border-radius:24px;padding:20px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);display:grid;gap:12px}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.mtitle{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+.mtitle b{display:block;font-size:16px;font-weight:600}
+.mtitle small{display:block;font-size:12px;color:var(--mute)}
+.mempty{padding:12px 14px;border-radius:14px;border:1px dashed var(--line);color:var(--mute);font-size:13px}
+.llist{display:grid;gap:8px}
+.lrow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.14);border:1px solid var(--line)}
+.linfo{display:flex;align-items:flex-start;gap:10px;min-width:200px;flex:1}
+.lic{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--v),var(--m));color:#fff;display:grid;place-items:center;font-size:13px;flex:none}
+.lhead2{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.lhead2 b{font-size:14px;font-weight:600}
+.linfo small{display:block;font-size:12px;color:var(--mute);word-break:break-all}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) .subbox,:root:not([data-theme="dark"]) .lrow{background:rgba(21,14,58,.04)}:root:not([data-theme="dark"]) .subbox h5,:root:not([data-theme="dark"]) .cinst,:root:not([data-theme="dark"]) .ftag.on{color:#0a7690}}
+:root[data-theme="light"] .subbox,:root[data-theme="light"] .lrow{background:rgba(21,14,58,.04)}
+:root[data-theme="light"] .subbox h5,:root[data-theme="light"] .cinst,:root[data-theme="light"] .ftag.on{color:#0a7690}
+@media(max-width:720px){.fgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -629,8 +672,9 @@ body[data-view="dyncourse"] .hero,body[data-view="dyncourse"] .mq,body[data-view
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-client.js"></script>
-<script src="omega-cms.js"></script>
+<script src="supabase-client.js?v=2"></script>
+<script src="omega-cms.js?v=2"></script>
+<script src="omega-admin.js?v=2"></script>
 <script>
 (function(){
   var sb=(typeof omegaDB!=='undefined'&&omegaDB)?omegaDB:null;
@@ -858,6 +902,7 @@ body[data-view="dyncourse"] .hero,body[data-view="dyncourse"] .mq,body[data-view
       STATE.admin.loaded=false;
       STATE.admin.profiles=[];
       STATE.admin.enrollments=[];
+      if(window.OmegaAdmin&&OmegaAdmin.reset)OmegaAdmin.reset();
       lastSyncedKey='';
       STATE.ready=true;
       view();notifyState();
@@ -1011,6 +1056,7 @@ body[data-view="dyncourse"] .hero,body[data-view="dyncourse"] .mq,body[data-view
     buildLockBox:buildLockBox,
     toggleWatch:toggleWatch,
     refreshCourses:loadCourses,
+    renderDash:function(){if(!$('dash').hidden)render()},
     quizBest:function(){var u=user();return u?(Number(u.quizBest)||0):0},
     open:function(m){open(m||'in')},
     saveExam:function(scoreVal,totalQ,durSec){
@@ -1100,7 +1146,11 @@ body[data-view="dyncourse"] .hero,body[data-view="dyncourse"] .mq,body[data-view
     texts();
     if(dash){
       render();
-      if(isAdmin()&&!STATE.admin.loaded&&!STATE.admin.loading)loadAdminData();
+      if(window.OmegaAdmin&&isInstructor()){
+        if(!OmegaAdmin.isLoaded()&&!OmegaAdmin.isLoading())OmegaAdmin.load();
+      }else if(isAdmin()&&!STATE.admin.loaded&&!STATE.admin.loading){
+        loadAdminData();
+      }
     }else if(crs)renderCourse();
     else if(pc)renderCourse2();
     else if(dync&&window.OmegaCMS)OmegaCMS.renderDynamicCourse($('dynCourse'),parsed.slug);
@@ -1155,6 +1205,7 @@ body[data-view="dyncourse"] .hero,body[data-view="dyncourse"] .mq,body[data-view
   }
 
   function renderCourse(){
+    if(window.OmegaCMS&&OmegaCMS.syncCourseChrome)OmegaCMS.syncCourseChrome('math291');
     var u=user(),box=$('lessons');box.textContent='';
     var locked=!hasAccess('math291');
     $('course').classList.toggle('is-locked',locked);
@@ -1233,6 +1284,7 @@ body[data-view="dyncourse"] .hero,body[data-view="dyncourse"] .mq,body[data-view
     var tg=$('c2tags');tg.textContent='';m.tags.forEach(function(t){tg.appendChild(el('span',null,t))});
     var w=u?watched(u,c):0;
     $('pcProg').style.width=Math.round(w/c.v.length*100)+'%';$('pcProgT').textContent=w+' / '+c.v.length+' '+L('فيديوهات','videos');
+    if(window.OmegaCMS&&OmegaCMS.syncCourseChrome)OmegaCMS.syncCourseChrome(c.id);
     if(!hasAccess(c.id)){
       box.appendChild(buildLockBox(c.id,c.t));
       return;
@@ -1391,6 +1443,11 @@ body[data-view="dyncourse"] .hero,body[data-view="dyncourse"] .mq,body[data-view
   function renderAdmin(){
     var sec=$('adminSec');
     if(!sec)return;
+    if(window.OmegaAdmin&&OmegaAdmin.render){
+      if(!isInstructor()){sec.hidden=true;sec.textContent='';return}
+      OmegaAdmin.render(sec);
+      return;
+    }
     if(!isAdmin()){sec.hidden=true;sec.textContent='';return}
     sec.hidden=false;sec.textContent='';
     var A=STATE.admin;
@@ -1604,10 +1661,28 @@ body[data-view="dyncourse"] .hero,body[data-view="dyncourse"] .mq,body[data-view
     if(isAdmin())hi.appendChild(el('span','rbadge','ADMIN'));
     else if(isInstructor())hi.appendChild(el('span','rbadge inst','INSTRUCTOR'));
     $('dUni').textContent=u.uni?(u.uni+' · '+u.email):u.email;
+    var dynCourses=COURSES.slice();
+    var seenDash={};dynCourses.forEach(function(c){seenDash[c.id]=true});
+    STATE.dbCourses.forEach(function(dc){
+      var st=dc.status||'published';
+      var k=normSlug(dc.slug||dc.title);
+      if(st!=='published'||!k||seenDash[k])return;
+      seenDash[k]=true;
+      dynCourses.push({
+        id:k,
+        t:dc.title||dc.slug,
+        ar:dc.title_ar||'',
+        en:dc.title_en||'',
+        v:[],
+        r:(window.OmegaCMS&&OmegaCMS.courseHash)?OmegaCMS.courseHash(dc.slug):('#course/'+encodeURIComponent(dc.slug)),
+        ta:dc.instructor_label||'Omega',
+        te:dc.instructor_label||'Omega'
+      });
+    });
     var tot=0,wat=0;COURSES.forEach(function(c){tot+=c.v.length;wat+=watched(u,c)});
-    var enr=COURSES.filter(function(c){return u.enr[c.id]||u.enrStatus[c.id]==='active'||u.enrStatus[c.id]==='pending'});
-    var rest=COURSES.filter(function(c){return enr.indexOf(c)<0});
-    $('sC').textContent=COURSES.filter(function(c){return u.enr[c.id]&&u.enrStatus[c.id]!=='pending'}).length;
+    var enr=dynCourses.filter(function(c){return u.enr[c.id]||u.enrStatus[c.id]==='active'||u.enrStatus[c.id]==='pending'});
+    var rest=dynCourses.filter(function(c){return enr.indexOf(c)<0});
+    $('sC').textContent=dynCourses.filter(function(c){return u.enr[c.id]&&u.enrStatus[c.id]!=='pending'}).length;
     $('sL').textContent=wat+' / '+tot;$('sS').textContent=u.streak||0;
     $('sCl').textContent=L('مساقاتي','My courses');$('sLl').textContent=L('فيديوهات مشاهدة','Videos watched');$('sSl').textContent=L('أيام متواصلة','Day streak');
     $('hMy').textContent=L('مساقاتي','My courses');$('hEx').textContent=L('مساقات منشورة','Published courses');
@@ -1627,15 +1702,20 @@ body[data-view="dyncourse"] .hero,body[data-view="dyncourse"] .mq,body[data-view
           b.appendChild(el('span',null,L('تم إرسال طلبك وسيفتح المساق فور موافقة الإدارة.','Request sent. The course will open once approved.')));
           var a0=el('a','btn',L('عرض المساق','View course'));a0.href=c.r;b.appendChild(a0);
         }else{
-          var w=watched(u,c),p=el('div','pb'),i=el('i');i.style.width=Math.round(w/c.v.length*100)+'%';p.appendChild(i);b.appendChild(p);
-          b.appendChild(el('span',null,w+' / '+c.v.length+' '+L('فيديوهات','videos')+(c.id==='math291'&&u.exam.best?' · '+L('أفضل نتيجة اختبار: ','Best exam: ')+u.exam.best+' / 100':'')));
+          if(c.v.length){
+            var w=watched(u,c),p=el('div','pb'),i=el('i');i.style.width=Math.round(w/c.v.length*100)+'%';p.appendChild(i);b.appendChild(p);
+            b.appendChild(el('span',null,w+' / '+c.v.length+' '+L('فيديوهات','videos')+(c.id==='math291'&&u.exam.best?' · '+L('أفضل نتيجة اختبار: ','Best exam: ')+u.exam.best+' / 100':'')));
+          }else{
+            var dcDesc=dc?(en()?(dc.description_en||dc.description_ar||''):(dc.description_ar||dc.description_en||'')):'';
+            if(dcDesc)b.appendChild(el('span',null,dcDesc));
+          }
           var r=el('div',null);r.style.cssText='display:flex;gap:8px;flex-wrap:wrap';
           var a1=el('a','btn p',L('تابع المساق','Continue'));a1.href=c.r;r.appendChild(a1);
           if(c.id==='math291'){var a2=el('a','btn',L('اختبار الميد (50 دقيقة)','Midterm exam (50 min)'));a2.href='#exam';r.appendChild(a2)}
           b.appendChild(r);
         }
       }else{
-        b.appendChild(el('span',null,c.v.length+' '+L('فيديوهات','videos')+(c.id==='math291'?L(' + أسئلة تدريبية + اختبار ميد',' + practice questions + midterm exam'):'')));
+        b.appendChild(el('span',null,c.v.length?(c.v.length+' '+L('فيديوهات','videos')+(c.id==='math291'?L(' + أسئلة تدريبية + اختبار ميد',' + practice questions + midterm exam'):'')):L('مساق جامعي منشور على Omega','Published course on Omega')));
         if(paid&&st==='revoked'&&!isAdmin()){
           b.appendChild(el('span',null,L('تواصل مع الإدارة لإعادة تفعيل الاشتراك.','Contact admin to reactivate.')));
         }else{
